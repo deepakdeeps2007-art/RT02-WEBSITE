@@ -1,0 +1,440 @@
+{
+  "selected_model_version": "v2.0-hybrid-logreg",
+  "selected_model_type": "hybrid_logreg",
+  "dataset": {
+    "source": "Synthetic RT-02 Corpus (seed=42)",
+    "total_records": 1000,
+    "train_count": 600,
+    "validation_count": 150,
+    "test_count": 250
+  },
+  "model_comparison_test": {
+    "rule_baseline": {
+      "sample_count": 250,
+      "cost_ratio": "1 wrong block (10x) = 10 missed frauds (1x)",
+      "wrong_block_cost": 10.0,
+      "missed_fraud_cost": 1.0,
+      "precision_abusive": 1.0,
+      "recall_abusive": 0.6286,
+      "recall_with_inspect": 0.6286,
+      "f1_abusive": 0.7719,
+      "macro_f1": 0.8713,
+      "roc_auc": 0.8143,
+      "pr_auc": 0.6806,
+      "fpr": 0.0,
+      "fnr": 0.3714,
+      "genuine_misclassification_rate": 0.0,
+      "raw_accuracy": 0.948,
+      "cost_weighted_accuracy": 0.9941,
+      "total_cost": 13.0,
+      "brier_score": 0.0562,
+      "confusion_matrix": {
+        "true_positive_escalate": 22,
+        "false_positive_wrong_block": 0,
+        "false_negative_missed_fraud": 13,
+        "true_negative_auto_approve": 215,
+        "inspect_abusive": 0,
+        "inspect_genuine": 0
+      },
+      "decision_distribution": {
+        "AUTO-APPROVE": 228,
+        "INSPECT": 0,
+        "ESCALATE": 22
+      },
+      "calibration_bins": [
+        {
+          "bin": "0-20%",
+          "mean_predicted": 0.1,
+          "observed_abusive_rate": 0.057,
+          "count": 228
+        },
+        {
+          "bin": "20-40%",
+          "mean_predicted": 0.3,
+          "observed_abusive_rate": 0.0,
+          "count": 0
+        },
+        {
+          "bin": "40-60%",
+          "mean_predicted": 0.5,
+          "observed_abusive_rate": 0.0,
+          "count": 0
+        },
+        {
+          "bin": "60-80%",
+          "mean_predicted": 0.75,
+          "observed_abusive_rate": 1.0,
+          "count": 22
+        },
+        {
+          "bin": "80-100%",
+          "mean_predicted": 0.9,
+          "observed_abusive_rate": 0.0,
+          "count": 0
+        }
+      ]
+    },
+    "v1_structured_logreg": {
+      "sample_count": 250,
+      "cost_ratio": "1 wrong block (10x) = 10 missed frauds (1x)",
+      "wrong_block_cost": 10.0,
+      "missed_fraud_cost": 1.0,
+      "precision_abusive": 1.0,
+      "recall_abusive": 0.8857,
+      "recall_with_inspect": 0.9714,
+      "f1_abusive": 0.9394,
+      "macro_f1": 0.9651,
+      "roc_auc": 1.0,
+      "pr_auc": 1.0,
+      "fpr": 0.0,
+      "fnr": 0.0286,
+      "genuine_misclassification_rate": 0.1628,
+      "raw_accuracy": 0.856,
+      "cost_weighted_accuracy": 0.9961,
+      "total_cost": 8.6,
+      "brier_score": 0.0103,
+      "confusion_matrix": {
+        "true_positive_escalate": 31,
+        "false_positive_wrong_block": 0,
+        "false_negative_missed_fraud": 1,
+        "true_negative_auto_approve": 180,
+        "inspect_abusive": 3,
+        "inspect_genuine": 35
+      },
+      "decision_distribution": {
+        "AUTO-APPROVE": 181,
+        "INSPECT": 38,
+        "ESCALATE": 31
+      },
+      "calibration_bins": [
+        {
+          "bin": "0-20%",
+          "mean_predicted": 0.0144,
+          "observed_abusive_rate": 0.0046,
+          "count": 216
+        },
+        {
+          "bin": "20-40%",
+          "mean_predicted": 0.3374,
+          "observed_abusive_rate": 1.0,
+          "count": 3
+        },
+        {
+          "bin": "40-60%",
+          "mean_predicted": 0.5,
+          "observed_abusive_rate": 0.0,
+          "count": 0
+        },
+        {
+          "bin": "60-80%",
+          "mean_predicted": 0.7311,
+          "observed_abusive_rate": 1.0,
+          "count": 5
+        },
+        {
+          "bin": "80-100%",
+          "mean_predicted": 0.9523,
+          "observed_abusive_rate": 1.0,
+          "count": 26
+        }
+      ]
+    },
+    "v2_hybrid_logreg": {
+      "sample_count": 250,
+      "cost_ratio": "1 wrong block (10x) = 10 missed frauds (1x)",
+      "wrong_block_cost": 10.0,
+      "missed_fraud_cost": 1.0,
+      "precision_abusive": 1.0,
+      "recall_abusive": 0.8857,
+      "recall_with_inspect": 0.9714,
+      "f1_abusive": 0.9394,
+      "macro_f1": 0.9651,
+      "roc_auc": 1.0,
+      "pr_auc": 1.0,
+      "fpr": 0.0,
+      "fnr": 0.0286,
+      "genuine_misclassification_rate": 0.1628,
+      "raw_accuracy": 0.856,
+      "cost_weighted_accuracy": 0.9961,
+      "total_cost": 8.6,
+      "brier_score": 0.0107,
+      "confusion_matrix": {
+        "true_positive_escalate": 31,
+        "false_positive_wrong_block": 0,
+        "false_negative_missed_fraud": 1,
+        "true_negative_auto_approve": 180,
+        "inspect_abusive": 3,
+        "inspect_genuine": 35
+      },
+      "decision_distribution": {
+        "AUTO-APPROVE": 181,
+        "INSPECT": 38,
+        "ESCALATE": 31
+      },
+      "calibration_bins": [
+        {
+          "bin": "0-20%",
+          "mean_predicted": 0.0143,
+          "observed_abusive_rate": 0.0046,
+          "count": 216
+        },
+        {
+          "bin": "20-40%",
+          "mean_predicted": 0.3247,
+          "observed_abusive_rate": 1.0,
+          "count": 3
+        },
+        {
+          "bin": "40-60%",
+          "mean_predicted": 0.5,
+          "observed_abusive_rate": 0.0,
+          "count": 0
+        },
+        {
+          "bin": "60-80%",
+          "mean_predicted": 0.7388,
+          "observed_abusive_rate": 1.0,
+          "count": 6
+        },
+        {
+          "bin": "80-100%",
+          "mean_predicted": 0.958,
+          "observed_abusive_rate": 1.0,
+          "count": 25
+        }
+      ]
+    },
+    "v2_hybrid_linearsvc": {
+      "sample_count": 250,
+      "cost_ratio": "1 wrong block (10x) = 10 missed frauds (1x)",
+      "wrong_block_cost": 10.0,
+      "missed_fraud_cost": 1.0,
+      "precision_abusive": 1.0,
+      "recall_abusive": 0.8857,
+      "recall_with_inspect": 0.9714,
+      "f1_abusive": 0.9394,
+      "macro_f1": 0.9651,
+      "roc_auc": 1.0,
+      "pr_auc": 1.0,
+      "fpr": 0.0,
+      "fnr": 0.0286,
+      "genuine_misclassification_rate": 0.1628,
+      "raw_accuracy": 0.856,
+      "cost_weighted_accuracy": 0.9961,
+      "total_cost": 8.6,
+      "brier_score": 0.012,
+      "confusion_matrix": {
+        "true_positive_escalate": 31,
+        "false_positive_wrong_block": 0,
+        "false_negative_missed_fraud": 1,
+        "true_negative_auto_approve": 180,
+        "inspect_abusive": 3,
+        "inspect_genuine": 35
+      },
+      "decision_distribution": {
+        "AUTO-APPROVE": 181,
+        "INSPECT": 38,
+        "ESCALATE": 31
+      },
+      "calibration_bins": [
+        {
+          "bin": "0-20%",
+          "mean_predicted": 0.0144,
+          "observed_abusive_rate": 0.0046,
+          "count": 216
+        },
+        {
+          "bin": "20-40%",
+          "mean_predicted": 0.2844,
+          "observed_abusive_rate": 1.0,
+          "count": 3
+        },
+        {
+          "bin": "40-60%",
+          "mean_predicted": 0.5,
+          "observed_abusive_rate": 0.0,
+          "count": 0
+        },
+        {
+          "bin": "60-80%",
+          "mean_predicted": 0.7076,
+          "observed_abusive_rate": 1.0,
+          "count": 5
+        },
+        {
+          "bin": "80-100%",
+          "mean_predicted": 0.953,
+          "observed_abusive_rate": 1.0,
+          "count": 26
+        }
+      ]
+    }
+  },
+  "validation_metrics": {
+    "v2_hybrid_logreg": {
+      "sample_count": 150,
+      "cost_ratio": "1 wrong block (10x) = 10 missed frauds (1x)",
+      "wrong_block_cost": 10.0,
+      "missed_fraud_cost": 1.0,
+      "precision_abusive": 1.0,
+      "recall_abusive": 0.8571,
+      "recall_with_inspect": 0.9524,
+      "f1_abusive": 0.9231,
+      "macro_f1": 0.9558,
+      "roc_auc": 0.9996,
+      "pr_auc": 0.9978,
+      "fpr": 0.0,
+      "fnr": 0.0476,
+      "genuine_misclassification_rate": 0.1085,
+      "raw_accuracy": 0.9,
+      "cost_weighted_accuracy": 0.9968,
+      "total_cost": 4.2,
+      "brier_score": 0.0121,
+      "confusion_matrix": {
+        "true_positive_escalate": 18,
+        "false_positive_wrong_block": 0,
+        "false_negative_missed_fraud": 1,
+        "true_negative_auto_approve": 115,
+        "inspect_abusive": 2,
+        "inspect_genuine": 14
+      },
+      "decision_distribution": {
+        "AUTO-APPROVE": 116,
+        "INSPECT": 16,
+        "ESCALATE": 18
+      },
+      "calibration_bins": [
+        {
+          "bin": "0-20%",
+          "mean_predicted": 0.0136,
+          "observed_abusive_rate": 0.0077,
+          "count": 130
+        },
+        {
+          "bin": "20-40%",
+          "mean_predicted": 0.3,
+          "observed_abusive_rate": 0.0,
+          "count": 0
+        },
+        {
+          "bin": "40-60%",
+          "mean_predicted": 0.5005,
+          "observed_abusive_rate": 1.0,
+          "count": 3
+        },
+        {
+          "bin": "60-80%",
+          "mean_predicted": 0.757,
+          "observed_abusive_rate": 1.0,
+          "count": 2
+        },
+        {
+          "bin": "80-100%",
+          "mean_predicted": 0.9714,
+          "observed_abusive_rate": 1.0,
+          "count": 15
+        }
+      ]
+    },
+    "v2_hybrid_linearsvc": {
+      "sample_count": 150,
+      "cost_ratio": "1 wrong block (10x) = 10 missed frauds (1x)",
+      "wrong_block_cost": 10.0,
+      "missed_fraud_cost": 1.0,
+      "precision_abusive": 1.0,
+      "recall_abusive": 0.8095,
+      "recall_with_inspect": 0.9524,
+      "f1_abusive": 0.8947,
+      "macro_f1": 0.9397,
+      "roc_auc": 1.0,
+      "pr_auc": 1.0,
+      "fpr": 0.0,
+      "fnr": 0.0476,
+      "genuine_misclassification_rate": 0.1085,
+      "raw_accuracy": 0.9,
+      "cost_weighted_accuracy": 0.9966,
+      "total_cost": 4.4,
+      "brier_score": 0.0146,
+      "confusion_matrix": {
+        "true_positive_escalate": 17,
+        "false_positive_wrong_block": 0,
+        "false_negative_missed_fraud": 1,
+        "true_negative_auto_approve": 115,
+        "inspect_abusive": 3,
+        "inspect_genuine": 14
+      },
+      "decision_distribution": {
+        "AUTO-APPROVE": 116,
+        "INSPECT": 17,
+        "ESCALATE": 17
+      },
+      "calibration_bins": [
+        {
+          "bin": "0-20%",
+          "mean_predicted": 0.0136,
+          "observed_abusive_rate": 0.0077,
+          "count": 130
+        },
+        {
+          "bin": "20-40%",
+          "mean_predicted": 0.2344,
+          "observed_abusive_rate": 1.0,
+          "count": 1
+        },
+        {
+          "bin": "40-60%",
+          "mean_predicted": 0.5468,
+          "observed_abusive_rate": 1.0,
+          "count": 2
+        },
+        {
+          "bin": "60-80%",
+          "mean_predicted": 0.665,
+          "observed_abusive_rate": 1.0,
+          "count": 2
+        },
+        {
+          "bin": "80-100%",
+          "mean_predicted": 0.9702,
+          "observed_abusive_rate": 1.0,
+          "count": 15
+        }
+      ]
+    }
+  },
+  "language_segmented_test": [
+    {
+      "language": "English",
+      "sample_count": 146,
+      "raw_accuracy": 0.8082,
+      "cost_weighted_accuracy": 0.995,
+      "precision_abusive": 1.0,
+      "recall_abusive": 0.95,
+      "recall_with_inspect": 0.95,
+      "fpr": 0.0,
+      "macro_f1": 0.9852
+    },
+    {
+      "language": "Hinglish / Transliterated Hindi",
+      "sample_count": 92,
+      "raw_accuracy": 0.913,
+      "cost_weighted_accuracy": 0.9972,
+      "precision_abusive": 1.0,
+      "recall_abusive": 0.8,
+      "recall_with_inspect": 1.0,
+      "fpr": 0.0,
+      "macro_f1": 0.9349
+    },
+    {
+      "language": "Mixed English-Hinglish",
+      "sample_count": 12,
+      "raw_accuracy": 1.0,
+      "cost_weighted_accuracy": 1.0,
+      "precision_abusive": 0.0,
+      "recall_abusive": 0.0,
+      "recall_with_inspect": 0.0,
+      "fpr": 0.0,
+      "macro_f1": 1.0
+    }
+  ]
+}

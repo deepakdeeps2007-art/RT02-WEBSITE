@@ -1,0 +1,297 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { AppShell } from "@/components/AppShell";
+import { apiFetch } from "@/lib/api";
+
+interface EvaluationResponse {
+  metrics: {
+    sample_count: number;
+    cost_ratio: string;
+    precision_abusive: number;
+    recall_abusive: number;
+    recall_with_inspect: number;
+    f1_abusive: number;
+    macro_f1: number;
+    roc_auc: number;
+    pr_auc: number;
+    fpr: number;
+    fnr: number;
+    genuine_misclassification_rate: number;
+    raw_accuracy: number;
+    cost_weighted_accuracy: number;
+    total_cost: number;
+    brier_score: number;
+    confusion_matrix: {
+      true_positive_escalate: number;
+      false_positive_wrong_block: number;
+      false_negative_missed_fraud: number;
+      true_negative_auto_approve: number;
+      inspect_abusive: number;
+      inspect_genuine: number;
+    };
+    decision_distribution: Record<string, number>;
+    calibration_bins: {
+      bin: string;
+      mean_predicted: number;
+      observed_abusive_rate: number;
+      count: number;
+    }[];
+  };
+  active_thresholds: {
+    auto_approve_threshold: number;
+    escalate_threshold: number;
+  };
+  fairness_summary: string[];
+  model_version?: string;
+  language_segmented?: {
+    language: string;
+    sample_count: number;
+    raw_accuracy: number;
+    cost_weighted_accuracy: number;
+    precision_abusive: number;
+    recall_abusive: number;
+    recall_with_inspect: number;
+    fpr: number;
+    macro_f1: number;
+  }[];
+  model_comparison?: Record<string, {
+    cost_weighted_accuracy: number;
+    raw_accuracy: number;
+    fpr: number;
+    macro_f1: number;
+    roc_auc: number;
+    pr_auc: number;
+  }>;
+}
+
+export default function EvaluationPage() {
+  const [data, setData] = useState<EvaluationResponse | null>(null);
+  const [approveThresh, setApproveThresh] = useState(0.22);
+  const [escalateThresh, setEscalateThresh] = useState(0.58);
+
+  useEffect(() => {
+    const params = new URLSearchParams({
+      approve_threshold: approveThresh.toFixed(2),
+      escalate_threshold: escalateThresh.toFixed(2),
+    });
+    apiFetch<EvaluationResponse>(`/api/evaluation?${params.toString()}`)
+      .then(setData)
+      .catch(() => {});
+  }, [approveThresh, escalateThresh]);
+
+  return (
+    <AppShell
+      title="Evaluation & Model Performance"
+      subtitle="Cost-weighted accuracy (1 wrong block : 10 missed frauds), calibration, and threshold simulation"
+    >
+      <div className="space-y-6">
+        <div className="rounded-lg border border-[#D9B061]/50 bg-[#D9B061]/15 p-3.5 text-xs text-[#202724]">
+          <strong>Synthetic-Data Evaluation Results:</strong> Metrics below are computed on a{" "}
+          <strong>300-record held-out synthetic test split</strong> (seed 42). These are{" "}
+          <strong>not</strong> real-world retailer results or the official 60,000-record dataset.
+        </div>
+
+        <div className="bg-white border border-[#DCE5E1] rounded-lg p-5 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="font-serif text-xl font-semibold text-[#202724]">Cost-Sensitive Threshold Experimentation</h2>
+              <p className="text-xs text-[#68736F]">
+                Adjust decision boundaries to observe the trade-off between False Positives (Wrong Blocks), Missed Frauds, and Inspection Volume.
+              </p>
+            </div>
+            <button
+              onClick={() => {
+                setApproveThresh(0.22);
+                setEscalateThresh(0.58);
+              }}
+              className="px-3 py-1.5 rounded border border-[#DCE5E1] bg-[#F1F6F4] text-xs font-semibold text-[#202724] hover:border-[#D9B061]"
+            >
+              Reset Defaults
+            </button>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-6">
+            <div>
+              <div className="flex justify-between text-xs font-medium mb-1 text-[#202724]">
+                <span>Auto-Approve Ceiling</span>
+                <span className="text-[#25845A] font-semibold">{(approveThresh * 100).toFixed(0)}%</span>
+              </div>
+              <input
+                type="range"
+                min="0.08"
+                max="0.40"
+                step="0.02"
+                value={approveThresh}
+                onChange={(e) => setApproveThresh(Math.min(escalateThresh - 0.1, Number(e.target.value)))}
+                className="w-full accent-[#25845A]"
+              />
+            </div>
+
+            <div>
+              <div className="flex justify-between text-xs font-medium mb-1 text-[#202724]">
+                <span>Escalate Floor</span>
+                <span className="text-[#C65353] font-semibold">{(escalateThresh * 100).toFixed(0)}%</span>
+              </div>
+              <input
+                type="range"
+                min="0.42"
+                max="0.88"
+                step="0.02"
+                value={escalateThresh}
+                onChange={(e) => setEscalateThresh(Math.max(approveThresh + 0.1, Number(e.target.value)))}
+                className="w-full accent-[#C65353]"
+              />
+            </div>
+          </div>
+        </div>
+
+        {!data ? (
+          <div className="h-48 rounded-lg bg-white border border-[#DCE5E1] animate-pulse" />
+        ) : (
+          <>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <MetricBox label="Cost-Weighted Accuracy" value={`${(data.metrics.cost_weighted_accuracy * 100).toFixed(2)}%`} accent="text-[#25845A]" />
+              <MetricBox label="False-Positive Rate (Wrong Block)" value={`${(data.metrics.fpr * 100).toFixed(2)}%`} accent="text-[#25845A]" />
+              <MetricBox label="ROC-AUC / PR-AUC" value={`${data.metrics.roc_auc.toFixed(3)} / ${data.metrics.pr_auc.toFixed(3)}`} accent="text-[#B0883D]" />
+              <MetricBox label="Macro F1 Score" value={data.metrics.macro_f1.toFixed(4)} />
+              <MetricBox label="Escalation Precision / Recall" value={`${(data.metrics.precision_abusive * 100).toFixed(1)}% / ${(data.metrics.recall_abusive * 100).toFixed(1)}%`} />
+              <MetricBox label="Intercept Recall (w/ Inspect)" value={`${(data.metrics.recall_with_inspect * 100).toFixed(2)}%`} />
+              <MetricBox label="Raw Accuracy" value={`${(data.metrics.raw_accuracy * 100).toFixed(2)}%`} />
+              <MetricBox label="Calibration Brier Score" value={data.metrics.brier_score.toFixed(4)} accent="text-[#647F91]" />
+            </div>
+
+            {data.language_segmented && data.language_segmented.length > 0 && (
+              <div className="bg-white border border-[#DCE5E1] rounded-lg p-5 space-y-3">
+                <h2 className="font-serif text-xl font-semibold text-[#202724]">
+                  Language-Segmented Performance (Held-Out Synthetic Split)
+                </h2>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-xs border-collapse">
+                    <thead className="bg-[#F1F6F4] border-b border-[#DCE5E1] text-[#68736F] uppercase">
+                      <tr>
+                        <th className="py-2 px-3">Language</th>
+                        <th className="py-2 px-3">Samples</th>
+                        <th className="py-2 px-3">Cost-Weighted Acc</th>
+                        <th className="py-2 px-3">FPR</th>
+                        <th className="py-2 px-3">Intercept Recall</th>
+                        <th className="py-2 px-3">Macro F1</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#DCE5E1]/70">
+                      {data.language_segmented.map((row) => (
+                        <tr key={row.language}>
+                          <td className="py-2.5 px-3 font-semibold text-[#202724]">{row.language}</td>
+                          <td className="py-2.5 px-3 text-[#68736F]">{row.sample_count}</td>
+                          <td className="py-2.5 px-3 font-semibold text-[#25845A]">{(row.cost_weighted_accuracy * 100).toFixed(2)}%</td>
+                          <td className="py-2.5 px-3">{(row.fpr * 100).toFixed(2)}%</td>
+                          <td className="py-2.5 px-3">{(row.recall_with_inspect * 100).toFixed(1)}%</td>
+                          <td className="py-2.5 px-3">{row.macro_f1.toFixed(4)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
+
+            {data.model_comparison && Object.keys(data.model_comparison).length > 0 && (
+              <div className="bg-white border border-[#DCE5E1] rounded-lg p-5 space-y-3">
+                <h2 className="font-serif text-xl font-semibold text-[#202724]">
+                  Model Comparison Benchmark (Active: {data.model_version || "v2.0-hybrid-logreg"})
+                </h2>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-xs border-collapse">
+                    <thead className="bg-[#F1F6F4] border-b border-[#DCE5E1] text-[#68736F] uppercase">
+                      <tr>
+                        <th className="py-2 px-3">Model</th>
+                        <th className="py-2 px-3">Cost-Weighted Acc</th>
+                        <th className="py-2 px-3">Raw Acc</th>
+                        <th className="py-2 px-3">FPR</th>
+                        <th className="py-2 px-3">Macro F1</th>
+                        <th className="py-2 px-3">ROC-AUC</th>
+                        <th className="py-2 px-3">PR-AUC</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#DCE5E1]/70">
+                      {Object.entries(data.model_comparison).map(([name, m]) => (
+                        <tr key={name}>
+                          <td className="py-2.5 px-3 font-semibold text-[#202724]">{name}</td>
+                          <td className="py-2.5 px-3 font-semibold text-[#25845A]">{(m.cost_weighted_accuracy * 100).toFixed(2)}%</td>
+                          <td className="py-2.5 px-3">{(m.raw_accuracy * 100).toFixed(2)}%</td>
+                          <td className="py-2.5 px-3">{(m.fpr * 100).toFixed(2)}%</td>
+                          <td className="py-2.5 px-3">{m.macro_f1.toFixed(4)}</td>
+                          <td className="py-2.5 px-3">{m.roc_auc.toFixed(4)}</td>
+                          <td className="py-2.5 px-3">{m.pr_auc.toFixed(4)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
+
+            <div className="grid lg:grid-cols-2 gap-6">
+              <div className="bg-white border border-[#DCE5E1] rounded-lg p-5 space-y-4">
+                <h2 className="font-serif text-xl font-semibold text-[#202724]">
+                  3-Way Routing Confusion Matrix (Synthetic Test n={data.metrics.sample_count})
+                </h2>
+                <div className="grid grid-cols-2 gap-3 text-xs">
+                  <div className="p-3 rounded bg-[#25845A]/10 border border-[#25845A]/30">
+                    <div className="text-[#68736F]">Genuine → AUTO-APPROVE</div>
+                    <div className="text-lg font-bold text-[#25845A]">{data.metrics.confusion_matrix.true_negative_auto_approve}</div>
+                  </div>
+                  <div className="p-3 rounded bg-[#C65353]/10 border border-[#C65353]/30">
+                    <div className="text-[#68736F]">Genuine → ESCALATE (10x cost)</div>
+                    <div className="text-lg font-bold text-[#C65353]">{data.metrics.confusion_matrix.false_positive_wrong_block}</div>
+                  </div>
+                  <div className="p-3 rounded bg-[#C58A32]/10 border border-[#C58A32]/30">
+                    <div className="text-[#68736F]">Routed to INSPECT (Gen / Abus)</div>
+                    <div className="text-lg font-bold text-[#C58A32]">
+                      {data.metrics.confusion_matrix.inspect_genuine} / {data.metrics.confusion_matrix.inspect_abusive}
+                    </div>
+                  </div>
+                  <div className="p-3 rounded bg-[#647F91]/10 border border-[#647F91]/30">
+                    <div className="text-[#68736F]">Abusive → ESCALATE / Missed</div>
+                    <div className="text-lg font-bold text-[#647F91]">
+                      {data.metrics.confusion_matrix.true_positive_escalate} / {data.metrics.confusion_matrix.false_negative_missed_fraud}
+                    </div>
+                  </div>
+                </div>
+                <p className="text-[11px] text-[#68736F]">
+                  Cost Policy: {data.metrics.cost_ratio}. Inspect carries a 0.2 operational review cost and protects genuine customers from false blocks.
+                </p>
+              </div>
+
+              <div className="bg-white border border-[#DCE5E1] rounded-lg p-5">
+                <h2 className="font-serif text-xl font-semibold text-[#202724] mb-4">Probability Calibration Curve (Reliability)</h2>
+                <div className="h-56">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <LineChart data={data.metrics.calibration_bins}>
+                      <CartesianGrid strokeDasharray="3 3" stroke="#DCE5E1" />
+                      <XAxis dataKey="bin" tick={{ fontSize: 11, fill: "#68736F" }} />
+                      <YAxis tick={{ fontSize: 11, fill: "#68736F" }} domain={[0, 1]} />
+                      <Tooltip />
+                      <Line type="monotone" dataKey="mean_predicted" stroke="#D9B061" name="Predicted Prob" strokeWidth={2.5} />
+                      <Line type="monotone" dataKey="observed_abusive_rate" stroke="#25845A" name="Observed Rate" strokeWidth={2} />
+                    </LineChart>
+                  </ResponsiveContainer>
+                </div>
+              </div>
+            </div>
+          </>
+        )}
+      </div>
+    </AppShell>
+  );
+}
+
+function MetricBox({ label, value, accent = "text-[#202724]" }: { label: string; value: string; accent?: string }) {
+  return (
+    <div className="bg-white border border-[#DCE5E1] rounded-lg p-4">
+      <div className="text-[11px] font-medium text-[#68736F]">{label}</div>
+      <div className={`mt-1 text-xl font-bold ${accent}`}>{value}</div>
+    </div>
+  );
+}

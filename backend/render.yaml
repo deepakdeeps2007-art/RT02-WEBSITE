@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: returniq-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: DEMO_MODE
+        value: "true"
+      - key: WRONG_BLOCK_COST
+        value: "10.0"
+      - key: MISSED_FRAUD_COST
+        value: "1.0"
