@@ -51,7 +51,7 @@ export default function FraudPatternsPage() {
     >
       <div className="space-y-6">
         {!data ? (
-          <div className="h-48 rounded-lg bg-[#FFFFFF] border border-[#E7E2D8] animate-pulse" />
+          <div className="h-48 rounded-lg bg-[#FFFFFF] border border-[#E5E0D5] animate-pulse" />
         ) : (
           <>
             <RiskConstellation3D
@@ -64,15 +64,15 @@ export default function FraudPatternsPage() {
 
             <div className="grid lg:grid-cols-2 gap-6">
               <div className="luxury-panel rounded-lg p-5 space-y-3">
-                <h2 className="font-serif text-xl font-semibold text-[#171717]">Repeated Identical Explanations</h2>
+                <h2 className="font-serif text-xl font-semibold text-[#20211F]">Repeated Identical Explanations</h2>
                 <p className="text-xs text-[#69716D]">
                   Identical text strings appearing across multiple submissions (signal only—not proof of fraud).
                 </p>
                 <div className="space-y-2">
                   {data.repeated_templates.map((t, idx) => (
-                    <div key={idx} className="flex items-center justify-between gap-3 p-2.5 rounded bg-[#F8F8F4] border border-[#E7E2D8] text-xs">
-                      <span className="text-[#171717] truncate">&ldquo;{t.reason_text}&rdquo;</span>
-                      <span className="shrink-0 font-mono font-semibold text-[#171717] bg-[#FFFFFF] px-2 py-0.5 rounded border border-[#F4D9A0]">
+                    <div key={idx} className="flex items-center justify-between gap-3 p-2.5 rounded bg-[#F8F6F0] border border-[#E5E0D5] text-xs">
+                      <span className="text-[#20211F] truncate">&ldquo;{t.reason_text}&rdquo;</span>
+                      <span className="shrink-0 font-mono font-semibold text-[#20211F] bg-[#FFFFFF] px-2 py-0.5 rounded border border-[#B4A58F]">
                         {t.occurrences}x
                       </span>
                     </div>
@@ -81,10 +81,10 @@ export default function FraudPatternsPage() {
               </div>
 
               <div className="luxury-panel rounded-lg p-5 space-y-3">
-                <h2 className="font-serif text-xl font-semibold text-[#171717]">Category-Level Risk Distribution</h2>
+                <h2 className="font-serif text-xl font-semibold text-[#20211F]">Category-Level Risk Distribution</h2>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs border-collapse">
-                    <thead className="bg-[#F8F8F4] border-b border-[#E7E2D8] text-[#69716D] uppercase font-mono text-[10px]">
+                    <thead className="bg-[#F8F6F0] border-b border-[#E5E0D5] text-[#69716D] uppercase font-mono text-[10px]">
                       <tr>
                         <th className="py-2 px-3">Category</th>
                         <th className="py-2 px-3">Total</th>
@@ -93,14 +93,14 @@ export default function FraudPatternsPage() {
                         <th className="py-2 px-3">Esc. Rate</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#E7E2D8]">
+                    <tbody className="divide-y divide-[#E5E0D5]">
                       {data.category_risk_patterns.map((c) => (
                         <tr key={c.category}>
-                          <td className="py-2.5 px-3 font-medium text-[#171717]">{c.category}</td>
+                          <td className="py-2.5 px-3 font-medium text-[#20211F]">{c.category}</td>
                           <td className="py-2.5 px-3 font-mono text-[#69716D]">{c.total}</td>
                           <td className="py-2.5 px-3 font-mono text-[#C18A35] font-medium">{c.inspect}</td>
                           <td className="py-2.5 px-3 font-mono text-[#C34D4D] font-medium">{c.escalated}</td>
-                          <td className="py-2.5 px-3 font-mono font-semibold text-[#171717]">{c.escalation_rate_pct}%</td>
+                          <td className="py-2.5 px-3 font-mono font-semibold text-[#20211F]">{c.escalation_rate_pct}%</td>
                         </tr>
                       ))}
                     </tbody>
@@ -112,11 +112,11 @@ export default function FraudPatternsPage() {
             <div className="luxury-panel rounded-lg p-5 space-y-3">
               <div className="flex items-center gap-2">
                 <ShieldAlert className="h-5 w-5 text-[#C34D4D]" />
-                <h2 className="font-serif text-xl font-semibold text-[#171717]">Prioritized Investigation Queue</h2>
+                <h2 className="font-serif text-xl font-semibold text-[#20211F]">Prioritized Investigation Queue</h2>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
-                  <thead className="bg-[#F8F8F4] border-b border-[#E7E2D8] text-[#69716D] uppercase font-mono text-[10px]">
+                  <thead className="bg-[#F8F6F0] border-b border-[#E5E0D5] text-[#69716D] uppercase font-mono text-[10px]">
                     <tr>
                       <th className="py-2.5 px-3">Return ID</th>
                       <th className="py-2.5 px-3">Risk</th>
@@ -126,15 +126,15 @@ export default function FraudPatternsPage() {
                       <th className="py-2.5 px-3">Status</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E7E2D8]">
+                  <tbody className="divide-y divide-[#E5E0D5]">
                     {data.alert_queue.map((a) => (
-                      <tr key={a.request_code} className="hover:bg-[#F8F8F4]">
+                      <tr key={a.request_code} className="hover:bg-[#F8F6F0]">
                         <td className="py-2.5 px-3 font-mono font-semibold">
-                          <Link href={`/returns/${a.request_code}`} className="text-[#171717] underline decoration-[#D9B061] hover:text-[#5B4632]">
+                          <Link href={`/returns/${a.request_code}`} className="text-[#20211F] underline decoration-[#D9B061] hover:text-[#3A3028]">
                             {a.request_code}
                           </Link>
                         </td>
-                        <td className="py-2.5 px-3 font-mono font-semibold text-[#171717]">{a.risk_score.toFixed(1)}</td>
+                        <td className="py-2.5 px-3 font-mono font-semibold text-[#20211F]">{a.risk_score.toFixed(1)}</td>
                         <td className="py-2.5 px-3 text-[#69716D] max-w-xs truncate">
                           {a.triggered_signals.join(" · ") || "Elevated composite probability"}
                         </td>

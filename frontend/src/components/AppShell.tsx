@@ -74,10 +74,10 @@ export function AppShell({
           <Link href="/" className="flex items-center gap-3 group">
             <ReturnIQBrandMark className="h-9 w-9 shrink-0" />
             <div>
-              <div className="font-serif font-bold text-xl tracking-wide text-[#171717] leading-none">
+              <div className="font-serif font-bold text-xl tracking-wide text-[#20211F] leading-none">
                 RETURNIQ
               </div>
-              <div className="font-mono text-[9px] text-[#5B4632] tracking-widest uppercase mt-1">
+              <div className="font-mono text-[9px] text-[#3A3028] tracking-widest uppercase mt-1">
                 ZENITH&apos;26 · RT-02
               </div>
             </div>
@@ -96,24 +96,24 @@ export function AppShell({
                 href={item.href}
                 className={`relative flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium transition-all focus:outline-none focus:ring-2 focus:ring-[#D9B061] ${
                   active
-                    ? "bg-[#F8F8F4] text-[#171717] border border-[#F4D9A0] shadow-[0_2px_10px_rgba(91,70,50,0.06)]"
-                    : "text-[#69716D] hover:bg-[#F8F8F4] hover:text-[#171717] border border-transparent"
+                    ? "bg-[#F8F6F0] text-[#20211F] border border-[#D9B061]/70 shadow-[0_2px_10px_rgba(32,39,36,0.06)]"
+                    : "text-[#69716D] hover:bg-[#F8F6F0] hover:text-[#20211F] border border-transparent"
                 }`}
               >
                 {active && (
                   <span className="absolute left-0 top-1.5 bottom-1.5 w-0.5 bg-[#D9B061] rounded-r" />
                 )}
-                <Icon className={`h-4 w-4 shrink-0 ${active ? "text-[#5B4632]" : "text-[#69716D]"}`} />
+                <Icon className={`h-4 w-4 shrink-0 ${active ? "text-[#B88A44]" : "text-[#87968A]"}`} />
                 <span>{item.label}</span>
               </Link>
             );
           })}
         </nav>
 
-        <div className="p-4 border-t border-[#E7E2D8] space-y-2">
-          <div className="rounded-md bg-[#F8F8F4] border border-[#F4D9A0] p-3">
-            <div className="flex items-center gap-2 font-mono text-[10px] font-semibold text-[#5B4632]">
-              <Activity className="h-3.5 w-3.5 text-[#D9B061]" />
+        <div className="p-4 border-t border-[#E5E0D5] space-y-2">
+          <div className="rounded-md bg-[#F8F6F0] border border-[#E5E0D5] p-3">
+            <div className="flex items-center gap-2 font-mono text-[10px] font-semibold text-[#3A3028]">
+              <Activity className="h-3.5 w-3.5 text-[#B88A44]" />
               <span>10:1 COST POLICY</span>
             </div>
             <p className="mt-1 text-[11px] text-[#69716D] leading-relaxed">
@@ -122,9 +122,9 @@ export function AppShell({
           </div>
           <Link
             href="/"
-            className="flex items-center gap-2 px-3 py-2 rounded-md text-xs text-[#69716D] hover:text-[#171717] hover:bg-[#F8F8F4] transition-colors"
+            className="flex items-center gap-2 px-3 py-2 rounded-md text-xs text-[#69716D] hover:text-[#20211F] hover:bg-[#F8F6F0] transition-colors"
           >
-            <Home className="h-3.5 w-3.5 text-[#5B4632]" />
+            <Home className="h-3.5 w-3.5 text-[#B88A44]" />
             <span>Editorial Home</span>
           </Link>
         </div>
@@ -212,12 +212,12 @@ export function AppShell({
               <span className="h-1.5 w-1.5 rounded-full bg-[#278768]" />
               MODEL ONLINE
             </span>
-            <span className="hidden md:inline-flex items-center rounded-md border border-[#F4D9A0] bg-[#F8F8F4] px-2.5 py-1 font-mono text-[11px] font-medium text-[#5B4632]">
+            <span className="hidden md:inline-flex items-center rounded-md border border-[#E5E0D5] bg-[#F8F6F0] px-2.5 py-1 font-mono text-[11px] font-medium text-[#3A3028]">
               UV ENGINEERS · ZE2K26152
             </span>
             <Link
               href="/settings"
-              className="p-2 rounded-md border border-[#E7E2D8] bg-[#FFFFFF] text-[#5B4632] hover:text-[#171717] hover:border-[#D9B061] transition-colors"
+              className="p-2 rounded-md border border-[#E5E0D5] bg-[#FFFFFF] text-[#3A3028] hover:text-[#20211F] hover:border-[#D9B061] transition-colors"
               aria-label="System Status and Settings"
             >
               <Settings className="h-4 w-4" />

@@ -8,7 +8,7 @@ const STAGES = [
     id: "request",
     title: "1. Return Request",
     icon: FileText,
-    color: "#252725",
+    color: "#F8F6F0",
     summary: "Customer submits order ID, item details, and free-text reason (English, Hinglish, or Hindi).",
     detail: "Ingests structured order metadata alongside messy, typo-prone multilingual text without penalising language.",
   },
@@ -16,7 +16,7 @@ const STAGES = [
     id: "features",
     title: "2. Order History + NLP",
     icon: Database,
-    color: "#69716D",
+    color: "#87968A",
     summary: "Extracts causal prior-return rates, tenure, discount/COD signals & word/char TF-IDF + grievance intent.",
     detail: "Strictly causal at request timestamp — zero future leakage. Normalises Hinglish & SMS abbreviations.",
   },
@@ -24,7 +24,7 @@ const STAGES = [
     id: "engineering",
     title: "3. Feature Engineering",
     icon: Sliders,
-    color: "#5B4632",
+    color: "#B4A58F",
     summary: "Combines 11+ structured behavioural signals with multilingual grievance patterns.",
     detail: "Constructs interaction features (e.g., high value + COD + prior return rate) while guarding new customers.",
   },
@@ -40,7 +40,7 @@ const STAGES = [
     id: "calibration",
     title: "5. Calibrated P(abusive)",
     icon: Scale,
-    color: "#C18A35",
+    color: "#B88A44",
     summary: "Platt / isotonic probability calibration ensures risk scores reflect true abusive likelihood.",
     detail: "Official validation Brier = 0.0439, ECE = 0.0170. Probability is treated as an estimate, never proof.",
   },
@@ -59,17 +59,17 @@ export function NeuralFlowPipeline() {
   const active = STAGES.find((s) => s.id === activeId) || STAGES[3];
 
   return (
-    <div className="luxury-panel rounded-xl p-5 sm:p-6 space-y-5">
+    <div className="rounded-xl bg-[#202724] border border-[#B88A44]/40 p-6 sm:p-8 space-y-6 shadow-[0_16px_44px_rgba(32,39,36,0.16)]">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <span className="font-mono text-[11px] uppercase tracking-widest text-[#5B4632]">
+          <span className="font-mono text-[11px] uppercase tracking-widest text-[#D9B061]">
             Interactive Architecture Flow
           </span>
-          <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#171717] mt-1">
+          <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#F8F6F0] mt-1">
             Return Intelligence Pipeline
           </h3>
         </div>
-        <span className="font-mono text-[11px] text-[#5B4632] bg-[#F8F8F4] border border-[#F4D9A0] px-3 py-1 rounded-full">
+        <span className="font-mono text-[11px] text-[#F8F6F0] bg-[#3A3028] border border-[#B88A44]/50 px-3 py-1 rounded-full">
           Click any node to inspect
         </span>
       </div>
@@ -85,51 +85,51 @@ export function NeuralFlowPipeline() {
                 onClick={() => setActiveId(stage.id)}
                 className={`w-full text-left rounded-lg p-3.5 transition-all border flex flex-col justify-between cursor-pointer ${
                   isSelected
-                    ? "bg-[#F8F8F4] border-[#D9B061] shadow-[0_4px_16px_rgba(91,70,50,0.1)]"
-                    : "bg-[#FFFFFF] border-[#E7E2D8] hover:border-[#F4D9A0]"
+                    ? "bg-[#3A3028] border-[#D9B061] shadow-[0_4px_18px_rgba(217,176,97,0.2)]"
+                    : "bg-[#202724]/90 border-[#B4A58F]/25 hover:border-[#B88A44]"
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
                   <div
                     className="h-8 w-8 rounded-md flex items-center justify-center border"
                     style={{
-                      borderColor: "#E5D1A8",
-                      backgroundColor: "#F8F8F4",
+                      borderColor: "rgba(217, 176, 97, 0.35)",
+                      backgroundColor: "rgba(58, 48, 40, 0.7)",
                       color: stage.color,
                     }}
                   >
                     <Icon className="h-4 w-4" />
                   </div>
                   <span
-                    className={`h-2 w-2 rounded-full ${isSelected ? "opacity-100" : "opacity-35"}`}
+                    className={`h-2 w-2 rounded-full ${isSelected ? "opacity-100" : "opacity-40"}`}
                     style={{ backgroundColor: stage.color }}
                   />
                 </div>
                 <div className="mt-3">
-                  <div className="font-mono text-[11px] font-semibold text-[#171717]">
+                  <div className="font-mono text-[11px] font-semibold text-[#F8F6F0]">
                     {stage.title}
                   </div>
-                  <p className="mt-1 text-[11px] text-[#69716D] leading-snug line-clamp-2">
+                  <p className="mt-1 text-[11px] text-[#B4A58F] leading-snug line-clamp-2">
                     {stage.summary}
                   </p>
                 </div>
               </button>
               {idx < STAGES.length - 1 && (
-                <ArrowRight className="hidden lg:block h-4 w-4 text-[#5B4632] shrink-0 self-center -mx-2 z-10" />
+                <ArrowRight className="hidden lg:block h-4 w-4 text-[#D9B061] shrink-0 self-center -mx-2 z-10" />
               )}
             </div>
           );
         })}
       </div>
 
-      <div className="rounded-lg bg-[#F8F8F4] border border-[#F4D9A0] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="rounded-lg bg-[#3A3028]/70 border border-[#B88A44]/45 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <div className="font-mono text-xs uppercase tracking-wider font-semibold" style={{ color: active.color }}>
             ACTIVE NODE // {active.title}
           </div>
-          <p className="text-sm text-[#171717] mt-1">{active.detail}</p>
+          <p className="text-sm text-[#F8F6F0] mt-1">{active.detail}</p>
         </div>
-        <div className="font-mono text-[11px] text-[#69716D] shrink-0">
+        <div className="font-mono text-[11px] text-[#B4A58F] shrink-0">
           Pipeline: <span className="text-[#278768] font-semibold">VERIFIED REAL CODE</span>
         </div>
       </div>

@@ -36,7 +36,7 @@ export function RiskConstellation3D(props: ConstellationProps) {
       id: "CATEGORIES",
       label: `Category Signals (${props.categoryCount})`,
       detail: `Highest flagged category rate: ${props.topCategory}.`,
-      color: 0x5b4632,
+      color: 0x3a3028,
       pos: [2.1, 0.75, 0.3] as [number, number, number],
     },
     {
@@ -83,7 +83,7 @@ export function RiskConstellation3D(props: ConstellationProps) {
                 new THREE.Vector3(0, 0, 0),
                 new THREE.Vector3(...n.pos),
               ]);
-              const lineMat = new THREE.LineBasicMaterial({ color: 0x5b4632, transparent: true, opacity: 0.65 });
+              const lineMat = new THREE.LineBasicMaterial({ color: 0xb88a44, transparent: true, opacity: 0.65 });
               g.add(new THREE.Line(lineGeo, lineMat));
             }
           });

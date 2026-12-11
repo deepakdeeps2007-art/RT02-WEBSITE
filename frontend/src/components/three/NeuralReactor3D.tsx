@@ -67,10 +67,10 @@ export function NeuralReactor3D() {
           const brainOuter = new THREE.Mesh(brainOuterGeo, brainOuterMat);
           chamber.add(brainOuter);
 
-          // Charcoal black central core
+          // Espresso central structure
           const brainInnerGeo = new THREE.OctahedronGeometry(0.72, 1);
           const brainInnerMat = new THREE.MeshStandardMaterial({
-            color: 0x171717,
+            color: 0x3a3028,
             roughness: 0.4,
             metalness: 0.35,
             wireframe: true,
@@ -78,22 +78,22 @@ export function NeuralReactor3D() {
           const brainInner = new THREE.Mesh(brainInnerGeo, brainInnerMat);
           chamber.add(brainInner);
 
-          // Mocha brown structural vertices
+          // Muted sage secondary details on sphere vertices
           const ptsGeo = new THREE.BufferGeometry();
           ptsGeo.setAttribute("position", brainOuterGeo.attributes.position.clone());
           const ptsMat = new THREE.PointsMaterial({
-            color: 0x5b4632,
+            color: 0x87968a,
             size: isMobile ? 0.08 : 0.065,
             transparent: true,
             opacity: 0.9,
           });
           chamber.add(new THREE.Points(ptsGeo, ptsMat));
 
-          // 3 Metallic orbital rings (Pale Champagne, Mocha Brown, Champagne Gold)
+          // 3 Metallic orbital rings (Antique Brass, Deep Charcoal, Champagne Gold)
           const ringSpecs = [
-            { r: 1.88, color: 0xf4d9a0, rx: 1.15, ry: 0.25, opacity: 0.9 },
-            { r: 2.15, color: 0x5b4632, rx: -0.78, ry: 0.72, opacity: 0.5 },
-            { r: 2.4, color: 0xd9b061, rx: 0.42, ry: -1.05, opacity: 0.75 },
+            { r: 1.88, color: 0xb88a44, rx: 1.15, ry: 0.25, opacity: 0.88 },
+            { r: 2.15, color: 0x202724, rx: -0.78, ry: 0.72, opacity: 0.45 },
+            { r: 2.4, color: 0xd9b061, rx: 0.42, ry: -1.05, opacity: 0.78 },
           ];
           const rings: THREE.Mesh[] = [];
           ringSpecs.forEach((s) => {
@@ -128,7 +128,7 @@ export function NeuralReactor3D() {
             [-2.0, 0.5, 0.6],
             [0.3, -1.75, 0.8],
           ];
-          const nodeColors = [0x171717, 0xd9b061, 0x5b4632, 0x278768];
+          const nodeColors = [0x202724, 0xd9b061, 0xb88a44, 0x87968a];
           const nodeMeshes: THREE.Mesh[] = [];
 
           REACTOR_SUBSYSTEMS.forEach((sub, idx) => {

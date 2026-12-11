@@ -102,12 +102,12 @@ export function CyberSceneCanvas({
       camera.position.set(0, 0.35, baseCamZ);
 
       // Warm studio lighting for luxury architectural sculptures
-      const ambient = new THREE.AmbientLight(0xfffaf0, 0.9);
+      const ambient = new THREE.AmbientLight(0xf8f6f0, 0.92);
       scene.add(ambient);
-      const keyLight = new THREE.DirectionalLight(0xf4d9a0, 1.15);
+      const keyLight = new THREE.DirectionalLight(0xd9b061, 1.15);
       keyLight.position.set(4, 6, 5);
       scene.add(keyLight);
-      const rimLight = new THREE.DirectionalLight(0x5b4632, 0.45);
+      const rimLight = new THREE.DirectionalLight(0x3a3028, 0.45);
       rimLight.position.set(-4, -3, -4);
       scene.add(rimLight);
 
@@ -242,7 +242,7 @@ export function CyberSceneCanvas({
     <div className="luxury-panel rounded-xl p-4 sm:p-5 space-y-3 relative overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <div className="font-mono text-[10px] uppercase tracking-widest text-[#5B4632] font-semibold">
+          <div className="font-mono text-[10px] uppercase tracking-widest text-[#B88A44] font-semibold">
             {title}
           </div>
           {subtitle && (
@@ -301,7 +301,7 @@ export function CyberSceneCanvas({
       ) : (
         <div
           ref={containerRef}
-          className={`w-full ${heightClass} rounded-lg bg-gradient-to-b from-[#F8F8F4] to-[#E7E2D8]/55 border border-[#E7E2D8] overflow-hidden select-none`}
+          className={`w-full ${heightClass} rounded-lg bg-gradient-to-b from-[#F8F6F0] to-[#E5E0D5]/55 border border-[#E5E0D5] overflow-hidden select-none`}
           aria-label={title}
         />
       )}
@@ -320,8 +320,8 @@ export function CyberSceneCanvas({
                 onClick={() => onSelect?.(c.id)}
                 className={`px-2.5 py-1 rounded font-mono text-[11px] transition-all border cursor-pointer ${
                   active
-                    ? "bg-[#171717] border-[#D9B061] text-[#FFFFFF] shadow-[0_2px_10px_rgba(91,70,50,0.18)]"
-                    : "bg-[#F8F8F4] border-[#E7E2D8] text-[#5B4632] hover:border-[#D9B061] hover:text-[#171717]"
+                    ? "bg-[#202724] border-[#D9B061] text-[#F8F6F0] shadow-[0_2px_10px_rgba(32,39,36,0.16)]"
+                    : "bg-[#F8F6F0] border-[#E5E0D5] text-[#3A3028] hover:border-[#B88A44] hover:text-[#20211F]"
                 }`}
               >
                 {c.label}

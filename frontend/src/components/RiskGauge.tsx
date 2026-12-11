@@ -21,7 +21,7 @@ export function RiskGauge({
         : "#278768";
 
   return (
-    <div className="flex flex-col items-center justify-center p-5 rounded-xl bg-[#F8F8F4] border border-[#E7E2D8]">
+    <div className="flex flex-col items-center justify-center p-5 rounded-xl bg-[#F8F6F0] border border-[#E5E0D5]">
       <div className="relative w-36 h-36 flex items-center justify-center">
         <svg className="w-36 h-36 -rotate-90" viewBox="0 0 128 128" aria-label="Calibrated abuse probability gauge">
           <circle
@@ -29,7 +29,7 @@ export function RiskGauge({
             cy="64"
             r={radius}
             fill="none"
-            stroke="#E7E2D8"
+            stroke="#E5E0D5"
             strokeWidth="10"
           />
           <circle

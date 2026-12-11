@@ -1,10 +1,17 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Inter, JetBrains_Mono } from "next/font/google";
+import { Cormorant_Garamond, Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
   variable: "--font-serif",
+  weight: ["500", "600", "700"],
+  display: "swap",
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space",
   weight: ["500", "600", "700"],
   display: "swap",
 });
@@ -37,9 +44,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`${cormorant.variable} ${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen bg-[#F1F6F4] text-[#171717] antialiased font-sans selection:bg-[#D9B061]/30 selection:text-[#171717]">
+      <body className="min-h-screen bg-[#F1F6F4] text-[#20211F] antialiased font-sans selection:bg-[#D9B061]/30 selection:text-[#20211F]">
         {children}
       </body>
     </html>

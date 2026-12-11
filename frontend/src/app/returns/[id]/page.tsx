@@ -154,13 +154,13 @@ export default function ReturnDetailPage({ params }: { params: Promise<{ id: str
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
             href="/returns"
-            className="inline-flex items-center gap-1.5 font-mono text-xs text-[#69716D] hover:text-[#171717]"
+            className="inline-flex items-center gap-1.5 font-mono text-xs text-[#69716D] hover:text-[#20211F]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Back to Return Scanner
           </Link>
           {data?.is_demo && (
-            <span className="font-mono text-[11px] px-3 py-1 rounded bg-[#F8F8F4] border border-[#F4D9A0] text-[#171717]">
+            <span className="font-mono text-[11px] px-3 py-1 rounded bg-[#F8F6F0] border border-[#B4A58F] text-[#20211F]">
               DEMO SCENARIO: {data.demo_scenario || data.request_code}
             </span>
           )}
@@ -173,7 +173,7 @@ export default function ReturnDetailPage({ params }: { params: Promise<{ id: str
         )}
 
         {loading || !data ? (
-          <div className="h-64 rounded-xl bg-[#FFFFFF] border border-[#E7E2D8] animate-pulse" />
+          <div className="h-64 rounded-xl bg-[#FFFFFF] border border-[#E5E0D5] animate-pulse" />
         ) : (
           <>
             <EvidenceGraph3D
@@ -202,24 +202,24 @@ export default function ReturnDetailPage({ params }: { params: Promise<{ id: str
                     <span className="font-mono text-xs text-[#69716D]">OPERATIONAL DECISION:</span>
                     <DecisionBadge decision={data.effective_decision} />
                   </div>
-                  <span className="font-mono text-[11px] text-[#5B4632]">
+                  <span className="font-mono text-[11px] text-[#3A3028]">
                     Model: {data.decision_engine.model_version || "v2.0-hybrid-logreg"} · Risk{" "}
                     {data.decision_engine.risk_score.toFixed(1)}/100
                   </span>
                 </div>
 
-                <p className="text-sm text-[#171717] leading-relaxed">
+                <p className="text-sm text-[#20211F] leading-relaxed">
                   {data.decision_engine.explanation_summary}
                 </p>
 
                 <div className="grid sm:grid-cols-2 gap-3 text-xs">
-                  <div className="p-3.5 rounded-lg bg-[#F8F8F4] border border-[#278768]/30 space-y-1.5">
+                  <div className="p-3.5 rounded-lg bg-[#F8F6F0] border border-[#278768]/30 space-y-1.5">
                     <div className="font-mono text-[10px] uppercase text-[#278768] font-semibold">Genuine Grievance Indicators</div>
                     {data.decision_engine.genuine_factors.length === 0 ? (
                       <div className="text-[#69716D]">None detected</div>
                     ) : (
                       data.decision_engine.genuine_factors.map((f, i) => (
-                        <div key={i} className="text-[#171717] flex items-start gap-1.5">
+                        <div key={i} className="text-[#20211F] flex items-start gap-1.5">
                           <CheckCircle2 className="h-3.5 w-3.5 text-[#278768] shrink-0 mt-0.5" />
                           <span>{f}</span>
                         </div>
@@ -227,13 +227,13 @@ export default function ReturnDetailPage({ params }: { params: Promise<{ id: str
                     )}
                   </div>
 
-                  <div className="p-3.5 rounded-lg bg-[#F8F8F4] border border-[#C34D4D]/30 space-y-1.5">
+                  <div className="p-3.5 rounded-lg bg-[#F8F6F0] border border-[#C34D4D]/30 space-y-1.5">
                     <div className="font-mono text-[10px] uppercase text-[#C34D4D] font-semibold">Risk Contributing Signals</div>
                     {data.decision_engine.risk_factors.length === 0 ? (
                       <div className="text-[#69716D]">No elevated risk signals</div>
                     ) : (
                       data.decision_engine.risk_factors.map((f, i) => (
-                        <div key={i} className="text-[#171717] flex items-start gap-1.5">
+                        <div key={i} className="text-[#20211F] flex items-start gap-1.5">
                           <AlertTriangle className="h-3.5 w-3.5 text-[#C18A35] shrink-0 mt-0.5" />
                           <span>{f}</span>
                         </div>
@@ -246,7 +246,7 @@ export default function ReturnDetailPage({ params }: { params: Promise<{ id: str
 
             <div className="grid lg:grid-cols-3 gap-5">
               <div className="luxury-panel rounded-xl p-5 space-y-3 text-xs">
-                <h3 className="font-serif text-lg font-semibold text-[#171717]">Customer Context</h3>
+                <h3 className="font-serif text-lg font-semibold text-[#20211F]">Customer Context</h3>
                 <InfoRow label="Customer ID" value={data.customer.external_id} mono />
                 <InfoRow label="Tenure" value={`${data.customer.tenure_days} days (${data.customer.segment})`} />
                 <InfoRow label="Prior Orders" value={String(data.customer.prior_order_count)} mono />
@@ -258,7 +258,7 @@ export default function ReturnDetailPage({ params }: { params: Promise<{ id: str
               </div>
 
               <div className="luxury-panel rounded-xl p-5 space-y-3 text-xs">
-                <h3 className="font-serif text-lg font-semibold text-[#171717]">Order &amp; Product</h3>
+                <h3 className="font-serif text-lg font-semibold text-[#20211F]">Order &amp; Product</h3>
                 <InfoRow label="Product" value={`${data.product.name} (${data.product.sku})`} />
                 <InfoRow label="Category" value={`${data.product.category} / ${data.product.sub_category}`} />
                 <InfoRow label="Order Value" value={`₹${data.order.order_value.toLocaleString()}`} mono />
@@ -269,8 +269,8 @@ export default function ReturnDetailPage({ params }: { params: Promise<{ id: str
               </div>
 
               <div className="luxury-panel rounded-xl p-5 space-y-3 text-xs">
-                <h3 className="font-serif text-lg font-semibold text-[#171717]">Multilingual NLP</h3>
-                <div className="p-3 rounded bg-[#F8F8F4] border border-[#F4D9A0] italic text-[#171717]">
+                <h3 className="font-serif text-lg font-semibold text-[#20211F]">Multilingual NLP</h3>
+                <div className="p-3 rounded bg-[#F8F6F0] border border-[#B4A58F] italic text-[#20211F]">
                   &ldquo;{data.text_intelligence.original_text}&rdquo;
                 </div>
                 <InfoRow label="Language" value={data.text_intelligence.detected_language} />
@@ -284,7 +284,7 @@ export default function ReturnDetailPage({ params }: { params: Promise<{ id: str
 
             {data.decision_engine.feature_contributions.length > 0 && (
               <div className="luxury-panel rounded-xl p-5 space-y-3">
-                <h3 className="font-serif text-lg font-semibold text-[#171717]">
+                <h3 className="font-serif text-lg font-semibold text-[#20211F]">
                   Model Feature Contributions (Log-Odds Attribution)
                 </h3>
                 <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
@@ -293,10 +293,10 @@ export default function ReturnDetailPage({ params }: { params: Promise<{ id: str
                     return (
                       <div
                         key={fc.feature}
-                        className="p-3 rounded-lg bg-[#F8F8F4] border border-[#E7E2D8] flex items-center justify-between gap-2"
+                        className="p-3 rounded-lg bg-[#F8F6F0] border border-[#E5E0D5] flex items-center justify-between gap-2"
                       >
                         <div>
-                          <div className="font-medium text-[#171717]">{fc.label}</div>
+                          <div className="font-medium text-[#20211F]">{fc.label}</div>
                           <div className="font-mono text-[10px] text-[#69716D]">value: {fc.value}</div>
                         </div>
                         <span
@@ -318,7 +318,7 @@ export default function ReturnDetailPage({ params }: { params: Promise<{ id: str
               <div className="luxury-panel rounded-xl p-5 space-y-4">
                 <div className="flex items-center gap-2">
                   <MessageSquare className="h-4 w-4 text-[#D9B061]" />
-                  <h3 className="font-serif text-lg font-semibold text-[#171717]">
+                  <h3 className="font-serif text-lg font-semibold text-[#20211F]">
                     Human Review &amp; Override Controls
                   </h3>
                 </div>
@@ -327,7 +327,7 @@ export default function ReturnDetailPage({ params }: { params: Promise<{ id: str
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
                   placeholder="Enter analyst review note (original AI recommendation is preserved separately)..."
-                  className="w-full rounded-md bg-[#F8F8F4] border border-[#E7E2D8] p-3 text-xs text-[#171717] placeholder:text-[#69716D] focus:outline-none focus:border-[#D9B061]"
+                  className="w-full rounded-md bg-[#F8F6F0] border border-[#E5E0D5] p-3 text-xs text-[#20211F] placeholder:text-[#69716D] focus:outline-none focus:border-[#D9B061]"
                 />
                 <div className="flex flex-wrap gap-2">
                   <button
@@ -359,15 +359,15 @@ export default function ReturnDetailPage({ params }: { params: Promise<{ id: str
               </div>
 
               <div className="luxury-panel rounded-xl p-5 space-y-3">
-                <h3 className="font-serif text-lg font-semibold text-[#171717]">Audit &amp; Review History</h3>
+                <h3 className="font-serif text-lg font-semibold text-[#20211F]">Audit &amp; Review History</h3>
                 {data.reviews.length === 0 ? (
                   <p className="text-xs text-[#69716D]">No manual reviews logged yet for this request.</p>
                 ) : (
                   <div className="space-y-2 text-xs">
                     {data.reviews.map((r) => (
-                      <div key={r.id} className="p-3 rounded-lg bg-[#F8F8F4] border border-[#E7E2D8] space-y-1">
+                      <div key={r.id} className="p-3 rounded-lg bg-[#F8F6F0] border border-[#E5E0D5] space-y-1">
                         <div className="flex items-center justify-between">
-                          <span className="font-mono font-semibold text-[#171717]">
+                          <span className="font-mono font-semibold text-[#20211F]">
                             {r.final_human_decision} {r.is_override ? "(OVERRIDE)" : ""}
                           </span>
                           <span className="font-mono text-[#69716D]">{r.created_at.slice(0, 19).replace("T", " ")}</span>
@@ -388,9 +388,9 @@ export default function ReturnDetailPage({ params }: { params: Promise<{ id: str
 
 function InfoRow({ label, value, mono = false }: { label: string; value: string; mono?: boolean }) {
   return (
-    <div className="flex justify-between gap-2 py-1 border-b border-[#E7E2D8]">
+    <div className="flex justify-between gap-2 py-1 border-b border-[#E5E0D5]">
       <span className="text-[#69716D]">{label}</span>
-      <span className={`text-right text-[#171717] ${mono ? "font-mono" : ""}`}>{value}</span>
+      <span className={`text-right text-[#20211F] ${mono ? "font-mono" : ""}`}>{value}</span>
     </div>
   );
 }

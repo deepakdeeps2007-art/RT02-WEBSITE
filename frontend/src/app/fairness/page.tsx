@@ -101,7 +101,7 @@ export default function FairnessPage() {
         {official?.validation_score?.fairness && (
           <div className="luxury-panel rounded-lg p-5 space-y-3 border-l-4 border-l-[#D9B061]">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-serif text-xl font-semibold text-[#171717]">
+              <h2 className="font-serif text-xl font-semibold text-[#20211F]">
                 Official RT-02 Chronological Validation Fairness (n=13,025 genuine rows)
               </h2>
               <span className="font-mono text-xs px-2.5 py-1 rounded bg-[#278768]/10 text-[#278768] border border-[#278768]/30">
@@ -110,13 +110,13 @@ export default function FairnessPage() {
             </div>
             <div className="grid md:grid-cols-3 gap-4 text-xs">
               {Object.entries(official.validation_score.fairness).map(([k, v]) => (
-                <div key={k} className="p-3.5 rounded bg-[#F8F8F4] border border-[#E7E2D8] space-y-1.5">
-                  <div className="font-mono text-[11px] text-[#5B4632] font-semibold uppercase">{k.replace(/_/g, " ")}</div>
-                  <div className="text-[#171717]">
+                <div key={k} className="p-3.5 rounded bg-[#F8F6F0] border border-[#E5E0D5] space-y-1.5">
+                  <div className="font-mono text-[11px] text-[#3A3028] font-semibold uppercase">{k.replace(/_/g, " ")}</div>
+                  <div className="text-[#20211F]">
                     {v.group_a}: <strong>{(v.flag_rate_a * 100).toFixed(2)}%</strong> ({v.flagged_a}/{v.n_genuine_a})
                   </div>
                   <div className="text-[#69716D]">
-                    {v.group_b}: <strong className="text-[#171717]">{(v.flag_rate_b * 100).toFixed(2)}%</strong> ({v.flagged_b}/{v.n_genuine_b})
+                    {v.group_b}: <strong className="text-[#20211F]">{(v.flag_rate_b * 100).toFixed(2)}%</strong> ({v.flagged_b}/{v.n_genuine_b})
                   </div>
                   <div className="font-mono text-[11px] text-[#278768]">
                     Disparity Ratio: {v.disparity_ratio.toFixed(3)} · Score: {v.score.toFixed(4)}
@@ -128,11 +128,11 @@ export default function FairnessPage() {
         )}
 
         {!data ? (
-          <div className="h-48 rounded-lg bg-[#FFFFFF] border border-[#E7E2D8] animate-pulse" />
+          <div className="h-48 rounded-lg bg-[#FFFFFF] border border-[#E5E0D5] animate-pulse" />
         ) : (
           <>
             <div className="luxury-panel rounded-lg p-5 space-y-3">
-              <h2 className="font-serif text-xl font-semibold text-[#171717]">Evaluation Methodology (Local Held-Out Split)</h2>
+              <h2 className="font-serif text-xl font-semibold text-[#20211F]">Evaluation Methodology (Local Held-Out Split)</h2>
               <p className="text-xs text-[#69716D] leading-relaxed">{data.methodology}</p>
               <div className="flex flex-wrap gap-2">
                 {data.fairness_warnings.map((w, i) => (
@@ -151,21 +151,21 @@ export default function FairnessPage() {
             </div>
 
             <div className="luxury-panel rounded-lg p-5">
-              <h2 className="font-serif text-xl font-semibold text-[#171717] mb-4">
+              <h2 className="font-serif text-xl font-semibold text-[#20211F] mb-4">
                 Group-Wise False Positive Rate (%) — Wrong Block Monitor
               </h2>
               <div className="h-64">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={chartData}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#E7E2D8" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#E5E0D5" />
                     <XAxis dataKey="group" tick={{ fontSize: 10, fill: "#69716D" }} />
                     <YAxis tick={{ fontSize: 11, fill: "#69716D" }} domain={[0, 10]} />
                     <Tooltip
                       contentStyle={{
                         backgroundColor: "#FFFFFF",
-                        border: "1px solid #F4D9A0",
+                        border: "1px solid #B4A58F",
                         borderRadius: "8px",
-                        color: "#171717",
+                        color: "#20211F",
                         fontSize: "12px",
                       }}
                     />
@@ -176,7 +176,7 @@ export default function FairnessPage() {
             </div>
 
             <div className="luxury-panel rounded-lg p-5 space-y-2">
-              <h3 className="font-serif text-lg font-semibold text-[#171717]">Model Limitations &amp; Safeguards</h3>
+              <h3 className="font-serif text-lg font-semibold text-[#20211F]">Model Limitations &amp; Safeguards</h3>
               <ul className="space-y-1.5 text-xs text-[#69716D]">
                 {data.limitations.map((lim, i) => (
                   <li key={i} className="flex items-start gap-2">
@@ -196,18 +196,18 @@ export default function FairnessPage() {
 function GroupCard({ title, groups }: { title: string; groups: FairnessGroup[] }) {
   return (
     <div className="luxury-panel rounded-lg p-5 space-y-3">
-      <h3 className="font-serif text-lg font-semibold text-[#171717]">{title}</h3>
+      <h3 className="font-serif text-lg font-semibold text-[#20211F]">{title}</h3>
       <div className="space-y-2.5">
         {groups.map((g) => (
-          <div key={g.group} className="p-3 rounded-lg bg-[#F8F8F4] border border-[#E7E2D8] text-xs space-y-1.5">
-            <div className="flex justify-between font-semibold text-[#171717]">
+          <div key={g.group} className="p-3 rounded-lg bg-[#F8F6F0] border border-[#E5E0D5] text-xs space-y-1.5">
+            <div className="flex justify-between font-semibold text-[#20211F]">
               <span>{g.group}</span>
               <span className="font-mono text-[#69716D]">n={g.count}</span>
             </div>
             <div className="grid grid-cols-3 gap-2 text-[11px] font-mono">
               <div>FPR: <strong className="text-[#278768]">{(g.fpr * 100).toFixed(1)}%</strong></div>
-              <div>Prec: <strong className="text-[#171717]">{(g.precision * 100).toFixed(0)}%</strong></div>
-              <div>Rec: <strong className="text-[#5B4632]">{(g.recall * 100).toFixed(0)}%</strong></div>
+              <div>Prec: <strong className="text-[#20211F]">{(g.precision * 100).toFixed(0)}%</strong></div>
+              <div>Rec: <strong className="text-[#3A3028]">{(g.recall * 100).toFixed(0)}%</strong></div>
             </div>
           </div>
         ))}

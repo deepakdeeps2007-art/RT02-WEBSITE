@@ -63,7 +63,7 @@ export default function SettingsStatusPage() {
           status: health.model_trained ? "TRAINED" : "PENDING",
           detail: `Model ${health.model_version || "v2.0-hybrid-logreg"}`,
           color: 0x252725,
-          hex: "#252725",
+          hex: "#202724",
         },
         {
           id: "CALIBRATION",
@@ -87,7 +87,7 @@ export default function SettingsStatusPage() {
           status: health.database_connected ? "CONNECTED" : "OFFLINE",
           detail: `Engine: ${health.database_dialect.toUpperCase()}`,
           color: 0x171717,
-          hex: "#171717",
+          hex: "#20211F",
         },
       ]
     : [];
@@ -105,7 +105,7 @@ export default function SettingsStatusPage() {
         )}
 
         {!health ? (
-          <div className="h-40 rounded-lg bg-[#FFFFFF] border border-[#E7E2D8] animate-pulse" />
+          <div className="h-40 rounded-lg bg-[#FFFFFF] border border-[#E5E0D5] animate-pulse" />
         ) : (
           <>
             <SystemCore3D modules={modules} />
@@ -118,16 +118,16 @@ export default function SettingsStatusPage() {
                 accent={health.status === "ok" ? "text-[#278768]" : "text-[#C34D4D]"}
               />
               <StatusCard
-                icon={<Database className="h-5 w-5 text-[#252725]" />}
+                icon={<Database className="h-5 w-5 text-[#202724]" />}
                 label="Database Engine"
                 value={`${health.database_dialect.toUpperCase()} · ${health.database_connected ? "Connected" : "Offline"}`}
-                accent={health.database_connected ? "text-[#171717]" : "text-[#C34D4D]"}
+                accent={health.database_connected ? "text-[#20211F]" : "text-[#C34D4D]"}
               />
               <StatusCard
                 icon={<ShieldCheck className="h-5 w-5 text-[#D9B061]" />}
                 label="ML Model & Calibration"
                 value={health.model_trained && health.model_calibrated ? "Trained & Calibrated" : "Pending"}
-                accent="text-[#5B4632]"
+                accent="text-[#3A3028]"
               />
               <StatusCard
                 icon={<CheckCircle2 className="h-5 w-5 text-[#C18A35]" />}
@@ -140,7 +140,7 @@ export default function SettingsStatusPage() {
             <div className="luxury-panel rounded-xl p-5 space-y-4">
               <div className="flex items-center gap-2">
                 <Cpu className="h-4 w-4 text-[#D9B061]" />
-                <h2 className="font-serif text-xl font-semibold text-[#171717]">
+                <h2 className="font-serif text-xl font-semibold text-[#20211F]">
                   Active Policy &amp; Configuration (Read-Only Telemetry)
                 </h2>
               </div>
@@ -175,7 +175,7 @@ function StatusCard({
   icon,
   label,
   value,
-  accent = "text-[#171717]",
+  accent = "text-[#20211F]",
 }: {
   icon: React.ReactNode;
   label: string;
@@ -195,9 +195,9 @@ function StatusCard({
 
 function ConfigRow({ label, value }: { label: string; value: string }) {
   return (
-    <div className="p-3.5 rounded-lg bg-[#F8F8F4] border border-[#E7E2D8] flex justify-between gap-3">
+    <div className="p-3.5 rounded-lg bg-[#F8F6F0] border border-[#E5E0D5] flex justify-between gap-3">
       <span className="text-[#69716D]">{label}</span>
-      <span className="font-mono font-semibold text-[#171717] text-right">{value}</span>
+      <span className="font-mono font-semibold text-[#20211F] text-right">{value}</span>
     </div>
   );
 }

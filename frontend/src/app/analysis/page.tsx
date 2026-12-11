@@ -139,12 +139,12 @@ export default function AnalysisWorkbenchPage() {
         <div className="luxury-panel rounded-xl p-5 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="font-serif text-xl font-semibold text-[#171717]">4 Judge Demonstration Scenarios</h2>
+              <h2 className="font-serif text-xl font-semibold text-[#20211F]">4 Judge Demonstration Scenarios</h2>
               <p className="text-xs text-[#69716D]">
                 Pre-seeded synthetic cases routed through the live calibrated ML model.
               </p>
             </div>
-            <span className="font-mono text-[10px] px-2.5 py-1 rounded bg-[#F8F8F4] border border-[#F4D9A0] text-[#171717]">
+            <span className="font-mono text-[10px] px-2.5 py-1 rounded bg-[#F8F6F0] border border-[#B4A58F] text-[#20211F]">
               REAL INFERENCE OUTPUTS
             </span>
           </div>
@@ -153,19 +153,19 @@ export default function AnalysisWorkbenchPage() {
               <Link
                 key={s.request_code}
                 href={`/returns/${s.request_code}`}
-                className="p-3.5 rounded-lg bg-[#F8F8F4] border border-[#E7E2D8] hover:border-[#D9B061] transition-all flex flex-col justify-between gap-2"
+                className="p-3.5 rounded-lg bg-[#F8F6F0] border border-[#E5E0D5] hover:border-[#D9B061] transition-all flex flex-col justify-between gap-2"
               >
                 <div>
                   <div className="flex items-center justify-between gap-1">
-                    <span className="font-mono text-[11px] font-bold text-[#5B4632]">{s.request_code}</span>
+                    <span className="font-mono text-[11px] font-bold text-[#3A3028]">{s.request_code}</span>
                     <DecisionBadge decision={s.decision} />
                   </div>
-                  <div className="text-xs font-semibold text-[#171717] mt-1">{s.demo_scenario}</div>
+                  <div className="text-xs font-semibold text-[#20211F] mt-1">{s.demo_scenario}</div>
                   <p className="text-[11px] text-[#69716D] mt-1 line-clamp-2 italic">&ldquo;{s.reason_text}&rdquo;</p>
                 </div>
-                <div className="flex items-center justify-between text-[11px] font-mono text-[#69716D] pt-1 border-t border-[#E7E2D8]">
+                <div className="flex items-center justify-between text-[11px] font-mono text-[#69716D] pt-1 border-t border-[#E5E0D5]">
                   <span>₹{s.order_value.toLocaleString()}</span>
-                  <span className="inline-flex items-center gap-1 text-[#5B4632] font-semibold">
+                  <span className="inline-flex items-center gap-1 text-[#3A3028] font-semibold">
                     Inspect <ArrowRight className="h-3 w-3" />
                   </span>
                 </div>
@@ -179,7 +179,7 @@ export default function AnalysisWorkbenchPage() {
           <form onSubmit={runAnalysis} className="lg:col-span-7 luxury-panel rounded-xl p-5 space-y-4">
             <div className="flex items-center gap-2">
               <BrainCircuit className="h-5 w-5 text-[#D9B061]" />
-              <h2 className="font-serif text-xl font-semibold text-[#171717]">Live Return-Risk Analyzer</h2>
+              <h2 className="font-serif text-xl font-semibold text-[#20211F]">Live Return-Risk Analyzer</h2>
             </div>
 
             <div className="flex flex-wrap gap-1.5">
@@ -188,7 +188,7 @@ export default function AnalysisWorkbenchPage() {
                   type="button"
                   key={sc.label}
                   onClick={() => setReasonText(sc.text)}
-                  className="px-2.5 py-1 rounded bg-[#F8F8F4] border border-[#E7E2D8] text-[11px] font-medium text-[#252725] hover:border-[#D9B061]"
+                  className="px-2.5 py-1 rounded bg-[#F8F6F0] border border-[#E5E0D5] text-[11px] font-medium text-[#202724] hover:border-[#D9B061]"
                 >
                   {sc.label}
                 </button>
@@ -203,7 +203,7 @@ export default function AnalysisWorkbenchPage() {
                 <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="w-full rounded-md bg-[#F8F8F4] border border-[#E7E2D8] px-2.5 py-2 text-xs text-[#171717] focus:outline-none focus:border-[#D9B061]"
+                  className="w-full rounded-md bg-[#F8F6F0] border border-[#E5E0D5] px-2.5 py-2 text-xs text-[#20211F] focus:outline-none focus:border-[#D9B061]"
                 >
                   <option>Apparel</option>
                   <option>Ethnic Wear</option>
@@ -226,7 +226,7 @@ export default function AnalysisWorkbenchPage() {
                 <select
                   value={paymentMethod}
                   onChange={(e) => setPaymentMethod(e.target.value)}
-                  className="w-full rounded-md bg-[#F8F8F4] border border-[#E7E2D8] px-2.5 py-2 text-xs text-[#171717] focus:outline-none focus:border-[#D9B061]"
+                  className="w-full rounded-md bg-[#F8F6F0] border border-[#E5E0D5] px-2.5 py-2 text-xs text-[#20211F] focus:outline-none focus:border-[#D9B061]"
                 >
                   <option>UPI</option>
                   <option>Card</option>
@@ -241,7 +241,7 @@ export default function AnalysisWorkbenchPage() {
                 <input
                   value={reasonText}
                   onChange={(e) => setReasonText(e.target.value)}
-                  className="w-full rounded-md bg-[#F8F8F4] border border-[#E7E2D8] px-3 py-2 text-xs text-[#171717] focus:outline-none focus:border-[#D9B061]"
+                  className="w-full rounded-md bg-[#F8F6F0] border border-[#E5E0D5] px-3 py-2 text-xs text-[#20211F] focus:outline-none focus:border-[#D9B061]"
                 />
               </div>
             </div>
@@ -260,7 +260,7 @@ export default function AnalysisWorkbenchPage() {
             {!result ? (
               <div className="flex-1 flex flex-col items-center justify-center text-center py-10 space-y-2">
                 <BrainCircuit className="h-10 w-10 text-[#D9B061]" />
-                <div className="font-serif text-base font-semibold text-[#171717]">Awaiting Inference Query</div>
+                <div className="font-serif text-base font-semibold text-[#20211F]">Awaiting Inference Query</div>
                 <p className="text-xs text-[#69716D] max-w-xs">
                   Submit the form to score live multilingual text and order signals through the calibrated pipeline.
                 </p>
@@ -278,7 +278,7 @@ export default function AnalysisWorkbenchPage() {
                   probability={result.prediction.calibrated_probability}
                   decision={result.prediction.decision}
                 />
-                <p className="text-xs text-[#171717] leading-relaxed">
+                <p className="text-xs text-[#20211F] leading-relaxed">
                   {result.prediction.explanation_summary}
                 </p>
               </>
@@ -297,7 +297,7 @@ function InputField({ label, value, onChange }: { label: string; value: string; 
       <input
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full rounded-md bg-[#F8F8F4] border border-[#E7E2D8] px-2.5 py-2 text-xs text-[#171717] focus:outline-none focus:border-[#D9B061]"
+        className="w-full rounded-md bg-[#F8F6F0] border border-[#E5E0D5] px-2.5 py-2 text-xs text-[#20211F] focus:outline-none focus:border-[#D9B061]"
       />
     </div>
   );
@@ -322,7 +322,7 @@ function NumberField({
         step={step}
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="w-full rounded-md bg-[#F8F8F4] border border-[#E7E2D8] px-2.5 py-2 text-xs text-[#171717] focus:outline-none focus:border-[#D9B061]"
+        className="w-full rounded-md bg-[#F8F6F0] border border-[#E5E0D5] px-2.5 py-2 text-xs text-[#20211F] focus:outline-none focus:border-[#D9B061]"
       />
     </div>
   );

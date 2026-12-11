@@ -31,14 +31,14 @@ export function EvidenceGraph3D(props: EvidenceGraphProps) {
       id: "TENURE",
       label: "Customer History",
       detail: `Tenure ${props.customerTenureDays}d · ${props.priorOrdersCount} prior orders · ${(props.priorReturnRate * 100).toFixed(0)}% return rate.`,
-      color: 0x171717,
+      color: 0x202724,
       pos: [-2.1, 0.9, 0.3] as [number, number, number],
     },
     {
       id: "PRODUCT",
       label: "Order & Product",
       detail: `₹${props.orderValue.toLocaleString()} in ${props.category}.`,
-      color: 0x5b4632,
+      color: 0xb88a44,
       pos: [2.1, 0.85, 0.2] as [number, number, number],
     },
     {
@@ -86,7 +86,7 @@ export function EvidenceGraph3D(props: EvidenceGraphProps) {
                 new THREE.Vector3(...n.pos),
               ]);
               const lineMat = new THREE.LineBasicMaterial({
-                color: 0x5b4632,
+                color: 0x3a3028,
                 transparent: true,
                 opacity: 0.45,
               });

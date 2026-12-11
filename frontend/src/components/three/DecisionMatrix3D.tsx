@@ -80,7 +80,7 @@ export function DecisionMatrix3D({ counts }: { counts: DecisionCounts }) {
           const group = new THREE.Group();
           root.add(group);
 
-          const grid = new THREE.GridHelper(6, 12, 0xd9b061, 0xe7e2d8);
+          const grid = new THREE.GridHelper(6, 12, 0xb88a44, 0xe5e0d5);
           grid.position.y = -1.25;
           group.add(grid);
 
@@ -109,7 +109,7 @@ export function DecisionMatrix3D({ counts }: { counts: DecisionCounts }) {
             bars.push(mesh);
 
             const wireGeo = new THREE.EdgesGeometry(geo);
-            const wireMat = new THREE.LineBasicMaterial({ color: 0x5b4632, transparent: true, opacity: 0.45 });
+            const wireMat = new THREE.LineBasicMaterial({ color: 0x3a3028, transparent: true, opacity: 0.45 });
             mesh.add(new THREE.LineSegments(wireGeo, wireMat));
           });
 

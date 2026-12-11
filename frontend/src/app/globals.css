@@ -2,17 +2,21 @@
 
 :root {
   --bg-arctic: #F1F6F4;
-  --bg-ivory: #F8F8F4;
+  --bg-warm-ivory: #F8F6F0;
   --bg-white: #FFFFFF;
-  --bg-warm-stone: #E7E2D8;
+  --bg-warm-stone: #E5E0D5;
 
   --gold-champagne: #D9B061;
-  --gold-pale: #F4D9A0;
-  --mocha-brown: #5B4632;
+  --antique-brass: #B88A44;
+  --soft-taupe: #B4A58F;
+  --muted-sage: #87968A;
+  --deep-charcoal: #202724;
+  --espresso-brown: #3A3028;
 
-  --ink-charcoal: #171717;
-  --ink-dark: #252725;
-  --ink-secondary: #69716D;
+  --text-primary: #20211F;
+  --text-secondary: #69716D;
+  --text-muted: #898D87;
+  --text-light: #F8F6F0;
 
   --status-approve: #278768;
   --status-inspect: #C18A35;
@@ -22,7 +26,7 @@
 @layer base {
   body {
     background-color: var(--bg-arctic);
-    color: var(--ink-charcoal);
+    color: var(--text-primary);
     font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
   }
 }
@@ -33,7 +37,7 @@
 }
 
 .font-heading {
-  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-space), var(--font-inter), system-ui, sans-serif;
 }
 
 .font-mono {
@@ -44,8 +48,8 @@
 .luxury-grid,
 .cyber-grid {
   background-image:
-    linear-gradient(to right, rgba(91, 70, 50, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(91, 70, 50, 0.035) 1px, transparent 1px);
+    linear-gradient(to right, rgba(32, 39, 36, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(32, 39, 36, 0.035) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
@@ -53,8 +57,8 @@
 .luxury-panel,
 .neural-panel {
   background-color: #FFFFFF;
-  border: 1px solid #E7E2D8;
-  box-shadow: 0 6px 24px rgba(23, 23, 23, 0.045);
+  border: 1px solid #E5E0D5;
+  box-shadow: 0 6px 24px rgba(32, 39, 36, 0.045), 0 1px 2px rgba(184, 138, 68, 0.06);
 }
 
 .luxury-panel:hover,
@@ -63,16 +67,16 @@
 }
 
 .gold-accent-btn {
-  background-color: #171717;
-  color: #FFFFFF;
-  border: 1px solid #171717;
+  background-color: #202724;
+  color: #F8F6F0;
+  border: 1px solid #202724;
   transition: all 0.2s ease;
 }
 
 .gold-accent-btn:hover {
-  background-color: #5B4632;
+  background-color: #3A3028;
   border-color: #D9B061;
-  box-shadow: 0 6px 20px rgba(91, 70, 50, 0.18);
+  box-shadow: 0 8px 22px rgba(217, 176, 97, 0.24);
 }
 
 @media (prefers-reduced-motion: reduce) {

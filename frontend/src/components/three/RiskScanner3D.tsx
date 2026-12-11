@@ -65,7 +65,7 @@ export function RiskScanner3D({ item }: { item: ScannableReturnRow | null }) {
           scanner.add(r1);
 
           const r2Geo = new THREE.TorusGeometry(2.05, 0.012, 8, 72);
-          const r2Mat = new THREE.MeshBasicMaterial({ color: 0x5b4632, transparent: true, opacity: 0.5 });
+          const r2Mat = new THREE.MeshBasicMaterial({ color: 0x3a3028, transparent: true, opacity: 0.5 });
           const r2 = new THREE.Mesh(r2Geo, r2Mat);
           r2.rotation.y = Math.PI / 3;
           scanner.add(r2);
@@ -75,7 +75,7 @@ export function RiskScanner3D({ item }: { item: ScannableReturnRow | null }) {
             [1.9, 0.5, -0.4],
             [0.2, -1.25, 0.9],
           ];
-          const satColors = [0x171717, 0xd9b061, 0x5b4632];
+          const satColors = [0x202724, 0xd9b061, 0xb88a44];
           const sats: THREE.Mesh[] = [];
 
           nodes.slice(1).forEach((n, i) => {
