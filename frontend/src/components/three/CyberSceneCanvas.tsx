@@ -19,6 +19,7 @@ interface CyberSceneCanvasProps {
   title: string;
   subtitle?: string;
   heightClass?: string;
+  cameraPosition?: [number, number, number];
   selectedId?: string | null;
   onSelect?: (id: string) => void;
   fallbackVisual?: React.ReactNode;
@@ -52,6 +53,7 @@ export function CyberSceneCanvas({
   title,
   subtitle,
   heightClass = "h-[300px] sm:h-[360px]",
+  cameraPosition = [0, 0.35, 6.2],
   selectedId = null,
   onSelect,
   fallbackVisual,
@@ -97,18 +99,21 @@ export function CyberSceneCanvas({
       const isMobile = width < 400 || window.innerWidth < 768;
 
       const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
-      const baseCamZ = 6.2;
-      camera.position.set(0, 0.35, baseCamZ);
+      const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
+      const baseCamZ = cameraPosition[2];
+      camera.position.set(cameraPosition[0], cameraPosition[1], cameraPosition[2]);
+      camera.lookAt(0, 0, 0);
 
       // Warm studio lighting for luxury architectural sculptures
-      const ambient = new THREE.AmbientLight(0xf8f6f0, 0.92);
+      const hemi = new THREE.HemisphereLight(0xf8f6f0, 0x3a3028, 0.85);
+      scene.add(hemi);
+      const ambient = new THREE.AmbientLight(0xf8f6f0, 0.45);
       scene.add(ambient);
-      const keyLight = new THREE.DirectionalLight(0xd9b061, 1.15);
+      const keyLight = new THREE.DirectionalLight(0xfff5e0, 1.35);
       keyLight.position.set(4, 6, 5);
       scene.add(keyLight);
-      const rimLight = new THREE.DirectionalLight(0x3a3028, 0.45);
-      rimLight.position.set(-4, -3, -4);
+      const rimLight = new THREE.DirectionalLight(0xd9b061, 0.75);
+      rimLight.position.set(-4, 2, -4);
       scene.add(rimLight);
 
       renderer = new THREE.WebGLRenderer({
@@ -215,6 +220,11 @@ export function CyberSceneCanvas({
         frameId = requestAnimationFrame(animate);
         const elapsed = clock.getElapsedTime();
         camera.position.z += (baseCamZ / zoomRef.current - camera.position.z) * 0.1;
+        camera.lookAt(0, 0, 0);
+        if (!isDragging) {
+          dragOffsetRef.current.rx *= 0.96;
+          dragOffsetRef.current.ry *= 0.96;
+        }
         root.rotation.y += (dragOffsetRef.current.ry + hoverParallax.x - root.rotation.y) * 0.08;
         root.rotation.x += (dragOffsetRef.current.rx + hoverParallax.y - root.rotation.x) * 0.08;
         built.onUpdate?.(elapsed, selectedRef.current, hoveredRef.current);
