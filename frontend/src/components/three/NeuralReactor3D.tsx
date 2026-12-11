@@ -9,7 +9,7 @@ const REACTOR_SUBSYSTEMS = [
     id: "BRAIN_CORE",
     label: "Neural Core",
     metric: "43,068 Train Rows",
-    desc: "Hybrid structured + multilingual TF-IDF neural decision chamber trained on chronological Saffron Retail Group returns.",
+    desc: "Hybrid structured + multilingual TF-IDF intelligence engine trained on chronological Saffron Retail Group returns.",
   },
   {
     id: "NLP_CHAMBER",
@@ -38,66 +38,66 @@ export function NeuralReactor3D() {
   return (
     <div className="space-y-3">
       <CyberSceneCanvas
-        title="AI NEURAL REACTOR // HOLOGRAPHIC CHAMBER"
-        subtitle="Drag to rotate · Scroll/buttons to zoom · Click chamber nodes to inspect"
+        title="ARCHITECTURAL INTELLIGENCE CORE // INTERACTIVE 3D"
+        subtitle="Drag to rotate · Scroll/buttons to zoom · Click nodes to inspect subsystems"
         heightClass="h-[340px] sm:h-[400px]"
         selectedId={selected}
         onSelect={setSelected}
         controls={REACTOR_SUBSYSTEMS.map((s) => ({ id: s.id, label: s.label }))}
         fallbackVisual={
-          <svg viewBox="0 0 260 260" className="w-60 h-60" aria-label="Cyberpunk Neural Reactor">
-            <circle cx="130" cy="130" r="102" fill="none" stroke="#FF2BD6" strokeOpacity="0.45" strokeWidth="1.5" strokeDasharray="8 5" />
-            <circle cx="130" cy="130" r="76" fill="none" stroke="#B026FF" strokeOpacity="0.6" strokeWidth="1.5" />
-            <polygon points="130,44 205,88 205,172 130,216 55,172 55,88" fill="#B026FF" fillOpacity="0.14" stroke="#FF2BD6" strokeWidth="1.8" />
-            <circle cx="130" cy="130" r="24" fill="#FF2BD6" fillOpacity="0.25" stroke="#EDE7FF" strokeWidth="1.5" />
+          <svg viewBox="0 0 260 260" className="w-60 h-60" aria-label="Luxury Neural Intelligence Core">
+            <circle cx="130" cy="130" r="102" fill="none" stroke="#D9B061" strokeOpacity="0.6" strokeWidth="1.4" strokeDasharray="8 5" />
+            <circle cx="130" cy="130" r="76" fill="none" stroke="#252725" strokeOpacity="0.45" strokeWidth="1.2" />
+            <polygon points="130,44 205,88 205,172 130,216 55,172 55,88" fill="#FFFFFF" fillOpacity="0.85" stroke="#D9B061" strokeWidth="1.6" />
+            <circle cx="130" cy="130" r="24" fill="#171717" stroke="#D9B061" strokeWidth="1.5" />
           </svg>
         }
         buildScene={({ root, isMobile, interactiveMeshes }) => {
           const chamber = new THREE.Group();
           root.add(chamber);
 
-          // Holographic neural brain core (dual icosahedrons)
+          // Precision champagne-gold wireframe sphere
           const brainOuterGeo = new THREE.IcosahedronGeometry(1.32, isMobile ? 1 : 2);
           const brainOuterMat = new THREE.MeshBasicMaterial({
-            color: 0xff2bd6,
+            color: 0xd9b061,
             wireframe: true,
             transparent: true,
-            opacity: 0.34,
+            opacity: 0.65,
           });
           const brainOuter = new THREE.Mesh(brainOuterGeo, brainOuterMat);
           chamber.add(brainOuter);
 
-          const brainInnerGeo = new THREE.OctahedronGeometry(0.74, 1);
-          const brainInnerMat = new THREE.MeshBasicMaterial({
-            color: 0xb026ff,
+          // Matte charcoal geometric core
+          const brainInnerGeo = new THREE.OctahedronGeometry(0.72, 1);
+          const brainInnerMat = new THREE.MeshStandardMaterial({
+            color: 0x252725,
+            roughness: 0.45,
+            metalness: 0.35,
             wireframe: true,
-            transparent: true,
-            opacity: 0.55,
           });
           const brainInner = new THREE.Mesh(brainInnerGeo, brainInnerMat);
           chamber.add(brainInner);
 
-          // Neural vertices
+          // Fine champagne-gold interconnected vertices
           const ptsGeo = new THREE.BufferGeometry();
           ptsGeo.setAttribute("position", brainOuterGeo.attributes.position.clone());
           const ptsMat = new THREE.PointsMaterial({
-            color: 0xede7ff,
-            size: isMobile ? 0.085 : 0.07,
+            color: 0x171717,
+            size: isMobile ? 0.08 : 0.065,
             transparent: true,
-            opacity: 0.95,
+            opacity: 0.88,
           });
           chamber.add(new THREE.Points(ptsGeo, ptsMat));
 
-          // 4 Orbital rings (Hot Pink, Laser Violet, Electric Blue, Neon Magenta)
+          // 3 Metallic orbital rings (Champagne Gold, Muted Gold, Dark Charcoal)
           const ringSpecs = [
-            { r: 1.88, color: 0xff2bd6, rx: 1.15, ry: 0.25, opacity: 0.55 },
-            { r: 2.15, color: 0xb026ff, rx: -0.78, ry: 0.72, opacity: 0.45 },
-            { r: 2.38, color: 0x2675ff, rx: 0.42, ry: -1.05, opacity: 0.38 },
-            { r: 2.6, color: 0xf000ff, rx: 1.52, ry: 0.0, opacity: 0.25 },
+            { r: 1.88, color: 0xd9b061, rx: 1.15, ry: 0.25, opacity: 0.85 },
+            { r: 2.15, color: 0x252725, rx: -0.78, ry: 0.72, opacity: 0.45 },
+            { r: 2.4, color: 0xb99552, rx: 0.42, ry: -1.05, opacity: 0.6 },
           ];
           const rings: THREE.Mesh[] = [];
           ringSpecs.forEach((s) => {
-            const rg = new THREE.TorusGeometry(s.r, 0.015, 8, 96);
+            const rg = new THREE.TorusGeometry(s.r, 0.014, 8, 96);
             const rm = new THREE.MeshBasicMaterial({
               color: s.color,
               transparent: true,
@@ -109,13 +109,13 @@ export function NeuralReactor3D() {
             rings.push(ring);
           });
 
-          // Holographic scanning plane ring
-          const scanGeo = new THREE.RingGeometry(1.55, 1.62, 64);
+          // Subtle horizontal calibration ring
+          const scanGeo = new THREE.RingGeometry(1.55, 1.6, 64);
           const scanMat = new THREE.MeshBasicMaterial({
-            color: 0xff2bd6,
+            color: 0xd9b061,
             side: THREE.DoubleSide,
             transparent: true,
-            opacity: 0.45,
+            opacity: 0.35,
           });
           const scanRing = new THREE.Mesh(scanGeo, scanMat);
           scanRing.rotation.x = Math.PI / 2;
@@ -128,15 +128,15 @@ export function NeuralReactor3D() {
             [-2.0, 0.5, 0.6],
             [0.3, -1.75, 0.8],
           ];
-          const nodeColors = [0xff2bd6, 0x2675ff, 0xff9f43, 0x32e6a1];
+          const nodeColors = [0x171717, 0xd9b061, 0xb99552, 0x278768];
           const nodeMeshes: THREE.Mesh[] = [];
 
           REACTOR_SUBSYSTEMS.forEach((sub, idx) => {
-            const g = idx === 0 ? new THREE.SphereGeometry(0.32, 20, 20) : new THREE.OctahedronGeometry(0.22, 0);
-            const m = new THREE.MeshBasicMaterial({
+            const g = idx === 0 ? new THREE.SphereGeometry(0.28, 20, 20) : new THREE.OctahedronGeometry(0.21, 0);
+            const m = new THREE.MeshStandardMaterial({
               color: nodeColors[idx],
-              transparent: true,
-              opacity: 0.9,
+              roughness: 0.35,
+              metalness: 0.5,
             });
             const mesh = new THREE.Mesh(g, m);
             mesh.position.set(...nodePositions[idx]);
@@ -146,11 +146,11 @@ export function NeuralReactor3D() {
             nodeMeshes.push(mesh);
           });
 
-          // Energy particles
-          const pCount = isMobile ? 80 : 190;
+          // Delicate floating gold particles
+          const pCount = isMobile ? 70 : 150;
           const pArr = new Float32Array(pCount * 3);
           for (let i = 0; i < pCount; i++) {
-            const r = 1.7 + Math.random() * 1.9;
+            const r = 1.7 + Math.random() * 1.85;
             const t = Math.random() * Math.PI * 2;
             const p = Math.acos(2 * Math.random() - 1);
             pArr[i * 3] = r * Math.sin(p) * Math.cos(t);
@@ -160,45 +160,44 @@ export function NeuralReactor3D() {
           const pGeo = new THREE.BufferGeometry();
           pGeo.setAttribute("position", new THREE.BufferAttribute(pArr, 3));
           const pMat = new THREE.PointsMaterial({
-            color: 0x2675ff,
+            color: 0xd9b061,
             size: 0.045,
             transparent: true,
-            opacity: 0.78,
+            opacity: 0.75,
           });
           const particles = new THREE.Points(pGeo, pMat);
           chamber.add(particles);
 
           return {
             onUpdate: (elapsed, selId, hovId) => {
-              chamber.rotation.y = elapsed * 0.16;
-              brainInner.rotation.y = -elapsed * 0.32;
-              const pulse = 1 + Math.sin(elapsed * 2.4) * 0.04;
+              chamber.rotation.y = elapsed * 0.14;
+              brainInner.rotation.y = -elapsed * 0.25;
+              const pulse = 1 + Math.sin(elapsed * 2.0) * 0.03;
               brainInner.scale.set(pulse, pulse, pulse);
-              scanRing.position.y = Math.sin(elapsed * 1.4) * 1.25;
-              rings[0].rotation.z += 0.004;
-              rings[1].rotation.z -= 0.003;
-              rings[2].rotation.x += 0.0025;
-              rings[3].rotation.y += 0.002;
-              particles.rotation.y = -elapsed * 0.08;
+              scanRing.position.y = Math.sin(elapsed * 1.2) * 1.15;
+              rings[0].rotation.z += 0.003;
+              rings[1].rotation.z -= 0.002;
+              rings[2].rotation.x += 0.002;
+              particles.rotation.y = -elapsed * 0.06;
 
               nodeMeshes.forEach((m) => {
                 const isActive = m.userData.nodeId === selId || m.userData.nodeId === hovId;
-                const s = isActive ? 1.38 : 1.0;
+                const s = isActive ? 1.35 : 1.0;
                 m.scale.lerp(new THREE.Vector3(s, s, s), 0.15);
-                m.rotation.y += 0.02;
+                m.rotation.y += 0.015;
               });
             },
           };
         }}
       />
 
-      <div className="neural-panel rounded-lg p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div className="luxury-panel rounded-lg p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">
         <div>
-          <span className="font-mono text-[#FF2BD6] font-semibold">{active.label}</span>
-          <span className="mx-2 text-[#766B87]">·</span>
-          <span className="text-[#F8F5FF]">{active.desc}</span>
+          <span className="font-mono text-[#B99552] font-semibold">{active.label}</span>
+          <span className="mx-2 text-[#69716D]">·</span>
+          <span className="text-[#171717]">{active.desc}</span>
         </div>
-        <span className="font-mono text-[11px] px-2.5 py-0.5 rounded bg-[#B026FF]/20 border border-[#B026FF]/40 text-[#EDE7FF]">
+        <span className="font-mono text-[11px] px-2.5 py-0.5 rounded bg-[#F8F8F4] border border-[#E5D1A8] text-[#171717]">
           {active.metric}
         </span>
       </div>

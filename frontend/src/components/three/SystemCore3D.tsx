@@ -20,7 +20,7 @@ export function SystemCore3D({ modules }: { modules: SystemModuleInfo[] }) {
   return (
     <div className="space-y-3">
       <CyberSceneCanvas
-        title="3D SYSTEM CONTROL CHAMBER // LIVE ARCHITECTURE HEALTH"
+        title="3D SYSTEM ARCHITECTURE CORE // LIVE TELEMETRY"
         subtitle="Select any connected module to inspect live backend health, calibration state, and cost policy"
         heightClass="h-[280px] sm:h-[320px]"
         selectedId={active?.id || null}
@@ -31,12 +31,12 @@ export function SystemCore3D({ modules }: { modules: SystemModuleInfo[] }) {
           const g = new THREE.Group();
           root.add(g);
 
-          const coreGeo = new THREE.TorusKnotGeometry(0.55, 0.16, 64, 12);
+          const coreGeo = new THREE.TorusKnotGeometry(0.55, 0.15, 64, 12);
           const coreMat = new THREE.MeshBasicMaterial({
-            color: 0xff2bd6,
+            color: 0xd9b061,
             wireframe: true,
             transparent: true,
-            opacity: 0.5,
+            opacity: 0.75,
           });
           const core = new THREE.Mesh(coreGeo, coreMat);
           g.add(core);
@@ -50,8 +50,8 @@ export function SystemCore3D({ modules }: { modules: SystemModuleInfo[] }) {
             const z = Math.sin(a) * r;
             const y = Math.cos(a * 2) * 0.4;
 
-            const geo = new THREE.BoxGeometry(0.36, 0.36, 0.36);
-            const mat = new THREE.MeshBasicMaterial({ color: mod.color, transparent: true, opacity: 0.9 });
+            const geo = new THREE.BoxGeometry(0.35, 0.35, 0.35);
+            const mat = new THREE.MeshStandardMaterial({ color: mod.color, roughness: 0.35, metalness: 0.4 });
             const m = new THREE.Mesh(geo, mat);
             m.position.set(x, y, z);
             m.userData.nodeId = mod.id;
@@ -63,18 +63,18 @@ export function SystemCore3D({ modules }: { modules: SystemModuleInfo[] }) {
               new THREE.Vector3(0, 0, 0),
               new THREE.Vector3(x, y, z),
             ]);
-            g.add(new THREE.Line(lineGeo, new THREE.LineBasicMaterial({ color: mod.color, transparent: true, opacity: 0.45 })));
+            g.add(new THREE.Line(lineGeo, new THREE.LineBasicMaterial({ color: 0x69716d, transparent: true, opacity: 0.5 })));
           });
 
           return {
             onUpdate: (elapsed, selId, hovId) => {
-              g.rotation.y = elapsed * 0.15;
-              core.rotation.x = elapsed * 0.28;
+              g.rotation.y = elapsed * 0.14;
+              core.rotation.x = elapsed * 0.22;
               meshes.forEach((m) => {
                 const isSel = m.userData.nodeId === selId || m.userData.nodeId === hovId;
                 const sc = isSel ? 1.4 : 1.0;
                 m.scale.lerp(new THREE.Vector3(sc, sc, sc), 0.15);
-                m.rotation.y += 0.02;
+                m.rotation.y += 0.018;
               });
             },
           };
@@ -82,15 +82,15 @@ export function SystemCore3D({ modules }: { modules: SystemModuleInfo[] }) {
       />
 
       {active && (
-        <div className="neural-panel rounded-lg p-3.5 text-xs flex flex-wrap items-center justify-between gap-2">
+        <div className="luxury-panel rounded-lg p-3.5 text-xs flex flex-wrap items-center justify-between gap-2">
           <div>
             <span className="font-mono font-semibold" style={{ color: active.hex }}>
               {active.label}
             </span>
-            <span className="mx-2 text-[#766B87]">·</span>
-            <span className="text-[#F8F5FF]">{active.detail}</span>
+            <span className="mx-2 text-[#69716D]">·</span>
+            <span className="text-[#171717]">{active.detail}</span>
           </div>
-          <span className="font-mono px-2.5 py-0.5 rounded bg-[#1B122B] border border-[#FF2BD6]/35 text-[#EDE7FF]">
+          <span className="font-mono px-2.5 py-0.5 rounded bg-[#F8F8F4] border border-[#E5D1A8] text-[#171717]">
             {active.status}
           </span>
         </div>

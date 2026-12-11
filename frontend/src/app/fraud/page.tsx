@@ -46,12 +46,12 @@ export default function FraudPatternsPage() {
 
   return (
     <AppShell
-      title="RISK INTELLIGENCE // 3D CONSTELLATION"
+      title="Risk Intelligence"
       subtitle="Evidence-based risk signals, repeated explanation clusters, and specialist queue (estimates only, not proof of guilt)"
     >
       <div className="space-y-6">
         {!data ? (
-          <div className="h-48 rounded-lg bg-[#130D20] border border-[#FF2BD6]/20 animate-pulse" />
+          <div className="h-48 rounded-lg bg-[#FFFFFF] border border-[#E8EDE9] animate-pulse" />
         ) : (
           <>
             <RiskConstellation3D
@@ -63,16 +63,16 @@ export default function FraudPatternsPage() {
             />
 
             <div className="grid lg:grid-cols-2 gap-6">
-              <div className="neural-panel rounded-lg p-5 space-y-3">
-                <h2 className="font-display text-lg font-semibold text-[#F8F5FF]">Repeated Identical Explanations</h2>
-                <p className="text-xs text-[#B7A9C8]">
+              <div className="luxury-panel rounded-lg p-5 space-y-3">
+                <h2 className="font-serif text-xl font-semibold text-[#171717]">Repeated Identical Explanations</h2>
+                <p className="text-xs text-[#69716D]">
                   Identical text strings appearing across multiple submissions (signal only—not proof of fraud).
                 </p>
                 <div className="space-y-2">
                   {data.repeated_templates.map((t, idx) => (
-                    <div key={idx} className="flex items-center justify-between gap-3 p-2.5 rounded bg-[#090611] border border-[#B026FF]/25 text-xs">
-                      <span className="text-[#F8F5FF] truncate">&ldquo;{t.reason_text}&rdquo;</span>
-                      <span className="shrink-0 font-mono font-semibold text-[#FF2BD6] bg-[#130D20] px-2 py-0.5 rounded border border-[#FF2BD6]/40">
+                    <div key={idx} className="flex items-center justify-between gap-3 p-2.5 rounded bg-[#F8F8F4] border border-[#E8EDE9] text-xs">
+                      <span className="text-[#171717] truncate">&ldquo;{t.reason_text}&rdquo;</span>
+                      <span className="shrink-0 font-mono font-semibold text-[#171717] bg-[#FFFFFF] px-2 py-0.5 rounded border border-[#E5D1A8]">
                         {t.occurrences}x
                       </span>
                     </div>
@@ -80,11 +80,11 @@ export default function FraudPatternsPage() {
                 </div>
               </div>
 
-              <div className="neural-panel rounded-lg p-5 space-y-3">
-                <h2 className="font-display text-lg font-semibold text-[#F8F5FF]">Category-Level Risk Distribution</h2>
+              <div className="luxury-panel rounded-lg p-5 space-y-3">
+                <h2 className="font-serif text-xl font-semibold text-[#171717]">Category-Level Risk Distribution</h2>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs border-collapse">
-                    <thead className="bg-[#090611] border-b border-[#FF2BD6]/20 text-[#B7A9C8] uppercase font-mono text-[10px]">
+                    <thead className="bg-[#F8F8F4] border-b border-[#E8EDE9] text-[#69716D] uppercase font-mono text-[10px]">
                       <tr>
                         <th className="py-2 px-3">Category</th>
                         <th className="py-2 px-3">Total</th>
@@ -93,14 +93,14 @@ export default function FraudPatternsPage() {
                         <th className="py-2 px-3">Esc. Rate</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-white/5">
+                    <tbody className="divide-y divide-[#E8EDE9]">
                       {data.category_risk_patterns.map((c) => (
                         <tr key={c.category}>
-                          <td className="py-2.5 px-3 font-medium text-[#F8F5FF]">{c.category}</td>
-                          <td className="py-2.5 px-3 font-mono text-[#B7A9C8]">{c.total}</td>
-                          <td className="py-2.5 px-3 font-mono text-[#FFB547] font-medium">{c.inspect}</td>
-                          <td className="py-2.5 px-3 font-mono text-[#FF426D] font-medium">{c.escalated}</td>
-                          <td className="py-2.5 px-3 font-mono font-semibold text-[#F8F5FF]">{c.escalation_rate_pct}%</td>
+                          <td className="py-2.5 px-3 font-medium text-[#171717]">{c.category}</td>
+                          <td className="py-2.5 px-3 font-mono text-[#69716D]">{c.total}</td>
+                          <td className="py-2.5 px-3 font-mono text-[#C18A35] font-medium">{c.inspect}</td>
+                          <td className="py-2.5 px-3 font-mono text-[#C34D4D] font-medium">{c.escalated}</td>
+                          <td className="py-2.5 px-3 font-mono font-semibold text-[#171717]">{c.escalation_rate_pct}%</td>
                         </tr>
                       ))}
                     </tbody>
@@ -109,14 +109,14 @@ export default function FraudPatternsPage() {
               </div>
             </div>
 
-            <div className="neural-panel rounded-lg p-5 space-y-3">
+            <div className="luxury-panel rounded-lg p-5 space-y-3">
               <div className="flex items-center gap-2">
-                <ShieldAlert className="h-5 w-5 text-[#FF426D]" />
-                <h2 className="font-display text-lg font-semibold text-[#F8F5FF]">Prioritized Investigation Queue</h2>
+                <ShieldAlert className="h-5 w-5 text-[#C34D4D]" />
+                <h2 className="font-serif text-xl font-semibold text-[#171717]">Prioritized Investigation Queue</h2>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
-                  <thead className="bg-[#090611] border-b border-[#FF2BD6]/20 text-[#B7A9C8] uppercase font-mono text-[10px]">
+                  <thead className="bg-[#F8F8F4] border-b border-[#E8EDE9] text-[#69716D] uppercase font-mono text-[10px]">
                     <tr>
                       <th className="py-2.5 px-3">Return ID</th>
                       <th className="py-2.5 px-3">Risk</th>
@@ -126,21 +126,21 @@ export default function FraudPatternsPage() {
                       <th className="py-2.5 px-3">Status</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-white/5">
+                  <tbody className="divide-y divide-[#E8EDE9]">
                     {data.alert_queue.map((a) => (
-                      <tr key={a.request_code} className="hover:bg-[#1B122B]/80">
+                      <tr key={a.request_code} className="hover:bg-[#F8F8F4]">
                         <td className="py-2.5 px-3 font-mono font-semibold">
-                          <Link href={`/returns/${a.request_code}`} className="text-[#FF2BD6] hover:underline">
+                          <Link href={`/returns/${a.request_code}`} className="text-[#171717] underline decoration-[#D9B061] hover:text-[#B99552]">
                             {a.request_code}
                           </Link>
                         </td>
-                        <td className="py-2.5 px-3 font-mono font-semibold text-[#F8F5FF]">{a.risk_score.toFixed(1)}</td>
-                        <td className="py-2.5 px-3 text-[#B7A9C8] max-w-xs truncate">
+                        <td className="py-2.5 px-3 font-mono font-semibold text-[#171717]">{a.risk_score.toFixed(1)}</td>
+                        <td className="py-2.5 px-3 text-[#69716D] max-w-xs truncate">
                           {a.triggered_signals.join(" · ") || "Elevated composite probability"}
                         </td>
-                        <td className="py-2.5 px-3 text-[#B7A9C8] max-w-xs truncate">{a.recommended_action}</td>
+                        <td className="py-2.5 px-3 text-[#69716D] max-w-xs truncate">{a.recommended_action}</td>
                         <td className="py-2.5 px-3"><DecisionBadge decision={a.decision} /></td>
-                        <td className="py-2.5 px-3 font-mono text-[#766B87]">{a.review_status}</td>
+                        <td className="py-2.5 px-3 font-mono text-[#69716D]">{a.review_status}</td>
                       </tr>
                     ))}
                   </tbody>

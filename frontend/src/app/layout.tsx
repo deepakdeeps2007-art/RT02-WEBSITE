@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { Orbitron, Inter, JetBrains_Mono } from "next/font/google";
+import { Cormorant_Garamond, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const orbitron = Orbitron({
+const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  variable: "--font-orbitron",
-  weight: ["500", "600", "700", "800"],
+  variable: "--font-serif",
+  weight: ["500", "600", "700"],
   display: "swap",
 });
 
@@ -24,9 +24,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "RETURNIQ — Full Cyberpunk AI Return Intelligence | ZENITH'26 RT-02",
+  title: "RETURNIQ — Intelligent Return Decisions | ZENITH'26 RT-02",
   description:
-    "The Future of Retail Return Intelligence. Explainable, cost-sensitive, multilingual AI platform by UV ENGINEERS (ZE2K26152).",
+    "Luxury enterprise AI retail return intelligence platform by UV ENGINEERS (ZE2K26152).",
 };
 
 export default function RootLayout({
@@ -37,9 +37,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${orbitron.variable} ${inter.variable} ${jetbrainsMono.variable} dark`}
+      className={`${cormorant.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen bg-[#05030A] text-[#F8F5FF] antialiased font-sans selection:bg-[#FF2BD6]/30 selection:text-[#F8F5FF]">
+      <body className="min-h-screen bg-[#F1F6F4] text-[#171717] antialiased font-sans selection:bg-[#D9B061]/30 selection:text-[#171717]">
         {children}
       </body>
     </html>

@@ -45,102 +45,102 @@ export default function SettingsStatusPage() {
           id: "FRONTEND",
           label: "Next.js UI",
           status: "ONLINE",
-          detail: "Cyberpunk 3D WebGL UI + 11 verified routes",
-          color: 0xff2bd6,
-          hex: "#FF2BD6",
+          detail: "Luxury Ivory & Gold 3D UI + 11 verified routes",
+          color: 0xd9b061,
+          hex: "#B99552",
         },
         {
           id: "BACKEND",
           label: "FastAPI",
           status: health.status === "ok" ? "CONNECTED" : "DEGRADED",
           detail: `${health.app} API v${health.version} (${health.problem_id})`,
-          color: 0x32e6a1,
-          hex: "#32E6A1",
+          color: 0x278768,
+          hex: "#278768",
         },
         {
           id: "ML_MODEL",
           label: "ML Engine",
           status: health.model_trained ? "TRAINED" : "PENDING",
           detail: `Model ${health.model_version || "v2.0-hybrid-logreg"}`,
-          color: 0xb026ff,
-          hex: "#B026FF",
+          color: 0x252725,
+          hex: "#252725",
         },
         {
           id: "CALIBRATION",
           label: "Calibration",
           status: health.model_calibrated ? "ACTIVE" : "PENDING",
           detail: "Platt scaling for calibrated P(abusive)",
-          color: 0x2675ff,
-          hex: "#2675FF",
+          color: 0xb99552,
+          hex: "#B99552",
         },
         {
           id: "POLICY",
           label: "10:1 Policy",
           status: "ENFORCED",
           detail: `Approve <= ${(health.auto_approve_threshold * 100).toFixed(0)}% · Escalate >= ${(health.escalate_threshold * 100).toFixed(0)}%`,
-          color: 0xff9f43,
-          hex: "#FF9F43",
+          color: 0xc18a35,
+          hex: "#C18A35",
         },
         {
           id: "DATABASE",
           label: "Database",
           status: health.database_connected ? "CONNECTED" : "OFFLINE",
           detail: `Engine: ${health.database_dialect.toUpperCase()}`,
-          color: 0xede7ff,
-          hex: "#EDE7FF",
+          color: 0x171717,
+          hex: "#171717",
         },
       ]
     : [];
 
   return (
     <AppShell
-      title="SYSTEM CONTROL // 3D ARCHITECTURE"
+      title="System Control & Status"
       subtitle="Live API connectivity, database health, ML calibration state, and cost policy configuration"
     >
       <div className="space-y-6">
         {error && (
-          <div className="rounded-lg border border-[#FF426D]/40 bg-[#FF426D]/10 p-4 text-xs text-[#FF426D]">
+          <div className="rounded-lg border border-[#C34D4D]/40 bg-[#C34D4D]/10 p-4 text-xs text-[#C34D4D]">
             Backend connection failed: {error}
           </div>
         )}
 
         {!health ? (
-          <div className="h-40 rounded-lg bg-[#130D20] border border-[#FF2BD6]/20 animate-pulse" />
+          <div className="h-40 rounded-lg bg-[#FFFFFF] border border-[#E8EDE9] animate-pulse" />
         ) : (
           <>
             <SystemCore3D modules={modules} />
 
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
               <StatusCard
-                icon={<Server className="h-5 w-5 text-[#32E6A1]" />}
+                icon={<Server className="h-5 w-5 text-[#278768]" />}
                 label="Backend API"
                 value={health.status === "ok" ? "Connected (OK)" : "Degraded"}
-                accent={health.status === "ok" ? "text-[#32E6A1]" : "text-[#FF426D]"}
+                accent={health.status === "ok" ? "text-[#278768]" : "text-[#C34D4D]"}
               />
               <StatusCard
-                icon={<Database className="h-5 w-5 text-[#2675FF]" />}
+                icon={<Database className="h-5 w-5 text-[#252725]" />}
                 label="Database Engine"
                 value={`${health.database_dialect.toUpperCase()} · ${health.database_connected ? "Connected" : "Offline"}`}
-                accent={health.database_connected ? "text-[#EDE7FF]" : "text-[#FF426D]"}
+                accent={health.database_connected ? "text-[#171717]" : "text-[#C34D4D]"}
               />
               <StatusCard
-                icon={<ShieldCheck className="h-5 w-5 text-[#B026FF]" />}
+                icon={<ShieldCheck className="h-5 w-5 text-[#D9B061]" />}
                 label="ML Model & Calibration"
                 value={health.model_trained && health.model_calibrated ? "Trained & Calibrated" : "Pending"}
-                accent="text-[#FF2BD6]"
+                accent="text-[#B99552]"
               />
               <StatusCard
-                icon={<CheckCircle2 className="h-5 w-5 text-[#FFB547]" />}
+                icon={<CheckCircle2 className="h-5 w-5 text-[#C18A35]" />}
                 label="Operating Mode"
                 value={health.demo_mode ? "Synthetic Demo Mode" : "Production Mode"}
-                accent="text-[#FFB547]"
+                accent="text-[#C18A35]"
               />
             </div>
 
-            <div className="neural-panel rounded-xl p-5 space-y-4">
+            <div className="luxury-panel rounded-xl p-5 space-y-4">
               <div className="flex items-center gap-2">
-                <Cpu className="h-4 w-4 text-[#FF2BD6]" />
-                <h2 className="font-display text-lg font-semibold text-[#F8F5FF]">
+                <Cpu className="h-4 w-4 text-[#D9B061]" />
+                <h2 className="font-serif text-xl font-semibold text-[#171717]">
                   Active Policy &amp; Configuration (Read-Only Telemetry)
                 </h2>
               </div>
@@ -159,7 +159,7 @@ export default function SettingsStatusPage() {
                   value={`Approve <= ${(health.auto_approve_threshold * 100).toFixed(0)}% · Escalate >= ${(health.escalate_threshold * 100).toFixed(0)}%`}
                 />
               </div>
-              <p className="text-[11px] text-[#766B87]">
+              <p className="text-[11px] text-[#69716D]">
                 Security notice: Environment secrets, database credentials, and API keys are never exposed in client
                 responses.
               </p>
@@ -175,7 +175,7 @@ function StatusCard({
   icon,
   label,
   value,
-  accent = "text-[#F8F5FF]",
+  accent = "text-[#171717]",
 }: {
   icon: React.ReactNode;
   label: string;
@@ -183,9 +183,9 @@ function StatusCard({
   accent?: string;
 }) {
   return (
-    <div className="neural-panel rounded-lg p-4 space-y-2">
+    <div className="luxury-panel rounded-lg p-4 space-y-2">
       <div className="flex items-center justify-between">
-        <span className="font-mono text-[10px] uppercase tracking-wider text-[#B7A9C8]">{label}</span>
+        <span className="font-mono text-[10px] uppercase tracking-wider text-[#69716D]">{label}</span>
         {icon}
       </div>
       <div className={`text-sm font-semibold font-mono ${accent}`}>{value}</div>
@@ -195,9 +195,9 @@ function StatusCard({
 
 function ConfigRow({ label, value }: { label: string; value: string }) {
   return (
-    <div className="p-3.5 rounded-lg bg-[#090611] border border-[#B026FF]/25 flex justify-between gap-3">
-      <span className="text-[#B7A9C8]">{label}</span>
-      <span className="font-mono font-semibold text-[#F8F5FF] text-right">{value}</span>
+    <div className="p-3.5 rounded-lg bg-[#F8F8F4] border border-[#E8EDE9] flex justify-between gap-3">
+      <span className="text-[#69716D]">{label}</span>
+      <span className="font-mono font-semibold text-[#171717] text-right">{value}</span>
     </div>
   );
 }

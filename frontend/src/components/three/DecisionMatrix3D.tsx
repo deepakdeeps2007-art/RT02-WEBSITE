@@ -21,8 +21,8 @@ export function DecisionMatrix3D({ counts }: { counts: DecisionCounts }) {
       label: "AUTO-APPROVE",
       value: counts.autoApprove,
       share: counts.total ? (counts.autoApprove / counts.total) * 100 : 0,
-      color: 0x32e6a1,
-      hex: "#32E6A1",
+      color: 0x278768,
+      hex: "#278768",
       note: "Low abusive risk — instant frictionless refund protecting genuine shoppers.",
     },
     {
@@ -30,8 +30,8 @@ export function DecisionMatrix3D({ counts }: { counts: DecisionCounts }) {
       label: "INSPECT",
       value: counts.inspect,
       share: counts.total ? (counts.inspect / counts.total) * 100 : 0,
-      color: 0xffb547,
-      hex: "#FFB547",
+      color: 0xc18a35,
+      hex: "#C18A35",
       note: "Mixed or ambiguous signals — routed for lightweight human verification.",
     },
     {
@@ -39,18 +39,18 @@ export function DecisionMatrix3D({ counts }: { counts: DecisionCounts }) {
       label: "ESCALATE",
       value: counts.escalate,
       share: counts.total ? (counts.escalate / counts.total) * 100 : 0,
-      color: 0xff426d,
-      hex: "#FF426D",
+      color: 0xc34d4d,
+      hex: "#C34D4D",
       note: "High calibrated P(abusive) — specialist review under 10:1 wrong-block safeguard.",
     },
     {
       id: "RISK_INDEX",
-      label: "MEAN RISK",
+      label: "HIGH-RISK SHARE",
       value: Math.round(counts.avgRiskScore),
       share: counts.avgRiskScore,
-      color: 0xff2bd6,
-      hex: "#FF2BD6",
-      note: `Average portfolio risk score (${counts.avgRiskScore.toFixed(1)}/100) across ${counts.total} filtered requests.`,
+      color: 0xd9b061,
+      hex: "#B99552",
+      note: `High-risk share (${counts.avgRiskScore.toFixed(1)}%) across ${counts.total} filtered requests.`,
     },
   ];
 
@@ -59,7 +59,7 @@ export function DecisionMatrix3D({ counts }: { counts: DecisionCounts }) {
   return (
     <div className="space-y-3">
       <CyberSceneCanvas
-        title="3D HOLOGRAPHIC COMMAND MATRIX // LIVE ROUTING VOLUME"
+        title="3D ARCHITECTURAL DECISION MATRIX // LIVE ROUTING VOLUME"
         subtitle="Columns scale dynamically to live database counts · Click a column to inspect operational routing"
         heightClass="h-[280px] sm:h-[320px]"
         selectedId={selected}
@@ -69,9 +69,9 @@ export function DecisionMatrix3D({ counts }: { counts: DecisionCounts }) {
         fallbackVisual={
           <div className="grid grid-cols-4 gap-3 w-full max-w-lg text-center">
             {items.map((i) => (
-              <div key={i.id} className="p-3 rounded bg-[#130D20] border border-[#B026FF]/30">
+              <div key={i.id} className="p-3 rounded bg-[#FFFFFF] border border-[#E5D1A8]">
                 <div className="font-mono text-[10px]" style={{ color: i.hex }}>{i.label}</div>
-                <div className="font-mono text-lg font-bold text-[#F8F5FF] mt-1">{i.value}</div>
+                <div className="font-mono text-lg font-bold text-[#171717] mt-1">{i.value}</div>
               </div>
             ))}
           </div>
@@ -80,8 +80,7 @@ export function DecisionMatrix3D({ counts }: { counts: DecisionCounts }) {
           const group = new THREE.Group();
           root.add(group);
 
-          // Holographic base grid platform
-          const grid = new THREE.GridHelper(6, 12, 0xff2bd6, 0x673bff);
+          const grid = new THREE.GridHelper(6, 12, 0xd9b061, 0xd8dfd9);
           grid.position.y = -1.25;
           group.add(grid);
 
@@ -95,10 +94,12 @@ export function DecisionMatrix3D({ counts }: { counts: DecisionCounts }) {
                 : Math.max(0.18, item.value / maxVal);
             const h = 0.55 + norm * 2.15;
             const geo = new THREE.BoxGeometry(0.78, h, 0.78);
-            const mat = new THREE.MeshBasicMaterial({
+            const mat = new THREE.MeshStandardMaterial({
               color: item.color,
+              roughness: 0.35,
+              metalness: 0.25,
               transparent: true,
-              opacity: 0.78,
+              opacity: 0.88,
             });
             const mesh = new THREE.Mesh(geo, mat);
             mesh.position.set(-2.1 + idx * 1.4, -1.25 + h / 2, 0);
@@ -108,36 +109,35 @@ export function DecisionMatrix3D({ counts }: { counts: DecisionCounts }) {
             bars.push(mesh);
 
             const wireGeo = new THREE.EdgesGeometry(geo);
-            const wireMat = new THREE.LineBasicMaterial({ color: 0xede7ff, transparent: true, opacity: 0.65 });
-            const wire = new THREE.LineSegments(wireGeo, wireMat);
-            mesh.add(wire);
+            const wireMat = new THREE.LineBasicMaterial({ color: 0x171717, transparent: true, opacity: 0.45 });
+            mesh.add(new THREE.LineSegments(wireGeo, wireMat));
           });
 
           return {
             onUpdate: (elapsed, selId, hovId) => {
-              group.rotation.y = Math.sin(elapsed * 0.35) * 0.22;
+              group.rotation.y = Math.sin(elapsed * 0.3) * 0.2;
               bars.forEach((b, idx) => {
                 const isSel = b.userData.nodeId === selId || b.userData.nodeId === hovId;
                 const targetScale = isSel ? 1.12 : 1.0;
                 b.scale.x += (targetScale - b.scale.x) * 0.14;
                 b.scale.z += (targetScale - b.scale.z) * 0.14;
-                b.position.y += Math.sin(elapsed * 2 + idx) * 0.0008;
+                b.position.y += Math.sin(elapsed * 2 + idx) * 0.0005;
               });
             },
           };
         }}
       />
 
-      <div className="neural-panel rounded-lg p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div className="luxury-panel rounded-lg p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">
         <div className="flex items-center gap-2.5">
           <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: active.hex }} />
           <span className="font-mono font-semibold" style={{ color: active.hex }}>
             {active.label}
           </span>
-          <span className="text-[#F8F5FF]">{active.note}</span>
+          <span className="text-[#171717]">{active.note}</span>
         </div>
-        <span className="font-mono text-[#EDE7FF]">
-          {active.id === "RISK_INDEX" ? `${active.value}/100` : `${active.value} (${active.share.toFixed(1)}%)`}
+        <span className="font-mono font-semibold text-[#171717]">
+          {active.id === "RISK_INDEX" ? `${active.value}%` : `${active.value} (${active.share.toFixed(1)}%)`}
         </span>
       </div>
     </div>

@@ -71,7 +71,7 @@ export default function AnalysisWorkbenchPage() {
 
   useEffect(() => {
     apiFetch<{ scenarios: DemoScenario[] }>("/api/demo-scenarios")
-      .then((res) => setScenarios(res.scenarios))
+      .then((res) => setScenarios(res.scenarios || []))
       .catch(() => {});
   }, []);
 
@@ -129,22 +129,22 @@ export default function AnalysisWorkbenchPage() {
 
   return (
     <AppShell
-      title="LIVE ANALYSIS // 3D FEATURE MANIFOLD"
-      subtitle="Run real-time calibrated ML inference & inspect feature-space coordinates in 3D"
+      title="Live Return Analysis"
+      subtitle="Run real-time calibrated ML inference & inspect 3D feature-space coordinates"
     >
       <div className="space-y-6">
         <FeatureSpace3D currentPoint={livePoint} scenarios={scenarioPoints} />
 
         {/* 4 Demo Scenarios */}
-        <div className="neural-panel rounded-xl p-5 space-y-3">
+        <div className="luxury-panel rounded-xl p-5 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="font-display text-lg font-semibold text-[#F8F5FF]">4 Judge Demonstration Scenarios</h2>
-              <p className="text-xs text-[#B7A9C8]">
+              <h2 className="font-serif text-xl font-semibold text-[#171717]">4 Judge Demonstration Scenarios</h2>
+              <p className="text-xs text-[#69716D]">
                 Pre-seeded synthetic cases routed through the live calibrated ML model.
               </p>
             </div>
-            <span className="font-mono text-[10px] px-2.5 py-1 rounded bg-[#FF2BD6]/15 border border-[#FF2BD6]/40 text-[#EDE7FF]">
+            <span className="font-mono text-[10px] px-2.5 py-1 rounded bg-[#F8F8F4] border border-[#E5D1A8] text-[#171717]">
               REAL INFERENCE OUTPUTS
             </span>
           </div>
@@ -153,19 +153,19 @@ export default function AnalysisWorkbenchPage() {
               <Link
                 key={s.request_code}
                 href={`/returns/${s.request_code}`}
-                className="p-3.5 rounded-lg bg-[#090611] border border-[#B026FF]/30 hover:border-[#FF2BD6] transition-all flex flex-col justify-between gap-2"
+                className="p-3.5 rounded-lg bg-[#F8F8F4] border border-[#E8EDE9] hover:border-[#D9B061] transition-all flex flex-col justify-between gap-2"
               >
                 <div>
                   <div className="flex items-center justify-between gap-1">
-                    <span className="font-mono text-[11px] font-bold text-[#FF2BD6]">{s.request_code}</span>
+                    <span className="font-mono text-[11px] font-bold text-[#B99552]">{s.request_code}</span>
                     <DecisionBadge decision={s.decision} />
                   </div>
-                  <div className="text-xs font-semibold text-[#F8F5FF] mt-1">{s.demo_scenario}</div>
-                  <p className="text-[11px] text-[#B7A9C8] mt-1 line-clamp-2 italic">&ldquo;{s.reason_text}&rdquo;</p>
+                  <div className="text-xs font-semibold text-[#171717] mt-1">{s.demo_scenario}</div>
+                  <p className="text-[11px] text-[#69716D] mt-1 line-clamp-2 italic">&ldquo;{s.reason_text}&rdquo;</p>
                 </div>
-                <div className="flex items-center justify-between text-[11px] font-mono text-[#766B87] pt-1 border-t border-white/5">
+                <div className="flex items-center justify-between text-[11px] font-mono text-[#69716D] pt-1 border-t border-[#E8EDE9]">
                   <span>₹{s.order_value.toLocaleString()}</span>
-                  <span className="inline-flex items-center gap-1 text-[#FF2BD6]">
+                  <span className="inline-flex items-center gap-1 text-[#B99552] font-semibold">
                     Inspect <ArrowRight className="h-3 w-3" />
                   </span>
                 </div>
@@ -176,10 +176,10 @@ export default function AnalysisWorkbenchPage() {
 
         {/* Live Return-Risk Analyzer */}
         <div className="grid lg:grid-cols-12 gap-6">
-          <form onSubmit={runAnalysis} className="lg:col-span-7 neural-panel rounded-xl p-5 space-y-4">
+          <form onSubmit={runAnalysis} className="lg:col-span-7 luxury-panel rounded-xl p-5 space-y-4">
             <div className="flex items-center gap-2">
-              <BrainCircuit className="h-5 w-5 text-[#FF2BD6]" />
-              <h2 className="font-display text-lg font-semibold text-[#F8F5FF]">Live Return-Risk Analyzer</h2>
+              <BrainCircuit className="h-5 w-5 text-[#D9B061]" />
+              <h2 className="font-serif text-xl font-semibold text-[#171717]">Live Return-Risk Analyzer</h2>
             </div>
 
             <div className="flex flex-wrap gap-1.5">
@@ -188,7 +188,7 @@ export default function AnalysisWorkbenchPage() {
                   type="button"
                   key={sc.label}
                   onClick={() => setReasonText(sc.text)}
-                  className="px-2.5 py-1 rounded bg-[#090611] border border-[#B026FF]/35 text-[11px] font-medium text-[#EDE7FF] hover:border-[#FF2BD6]"
+                  className="px-2.5 py-1 rounded bg-[#F8F8F4] border border-[#E8EDE9] text-[11px] font-medium text-[#252725] hover:border-[#D9B061]"
                 >
                   {sc.label}
                 </button>
@@ -199,11 +199,11 @@ export default function AnalysisWorkbenchPage() {
               <InputField label="Customer ID" value={customerId} onChange={setCustomerId} />
               <InputField label="Order ID" value={orderId} onChange={setOrderId} />
               <div>
-                <label className="block font-mono text-[10px] uppercase text-[#B7A9C8] mb-1">Category</label>
+                <label className="block font-mono text-[10px] uppercase text-[#69716D] mb-1">Category</label>
                 <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="w-full rounded-md bg-[#090611] border border-[#B026FF]/35 px-2.5 py-2 text-xs text-[#F8F5FF] focus:outline-none focus:border-[#FF2BD6]"
+                  className="w-full rounded-md bg-[#F8F8F4] border border-[#E8EDE9] px-2.5 py-2 text-xs text-[#171717] focus:outline-none focus:border-[#D9B061]"
                 >
                   <option>Apparel</option>
                   <option>Ethnic Wear</option>
@@ -222,11 +222,11 @@ export default function AnalysisWorkbenchPage() {
 
             <div className="grid sm:grid-cols-3 gap-3 text-xs">
               <div>
-                <label className="block font-mono text-[10px] uppercase text-[#B7A9C8] mb-1">Payment Method</label>
+                <label className="block font-mono text-[10px] uppercase text-[#69716D] mb-1">Payment Method</label>
                 <select
                   value={paymentMethod}
                   onChange={(e) => setPaymentMethod(e.target.value)}
-                  className="w-full rounded-md bg-[#090611] border border-[#B026FF]/35 px-2.5 py-2 text-xs text-[#F8F5FF] focus:outline-none focus:border-[#FF2BD6]"
+                  className="w-full rounded-md bg-[#F8F8F4] border border-[#E8EDE9] px-2.5 py-2 text-xs text-[#171717] focus:outline-none focus:border-[#D9B061]"
                 >
                   <option>UPI</option>
                   <option>Card</option>
@@ -235,13 +235,13 @@ export default function AnalysisWorkbenchPage() {
                 </select>
               </div>
               <div className="sm:col-span-2">
-                <label className="block font-mono text-[10px] uppercase text-[#B7A9C8] mb-1">
+                <label className="block font-mono text-[10px] uppercase text-[#69716D] mb-1">
                   Customer Complaint (English / Hinglish / Hindi)
                 </label>
                 <input
                   value={reasonText}
                   onChange={(e) => setReasonText(e.target.value)}
-                  className="w-full rounded-md bg-[#090611] border border-[#B026FF]/35 px-3 py-2 text-xs text-[#F8F5FF] focus:outline-none focus:border-[#FF2BD6]"
+                  className="w-full rounded-md bg-[#F8F8F4] border border-[#E8EDE9] px-3 py-2 text-xs text-[#171717] focus:outline-none focus:border-[#D9B061]"
                 />
               </div>
             </div>
@@ -249,19 +249,19 @@ export default function AnalysisWorkbenchPage() {
             <button
               type="submit"
               disabled={loading}
-              className="cyber-glow-btn px-5 py-2.5 rounded-md text-xs font-mono font-semibold text-[#F8F5FF] disabled:opacity-50 cursor-pointer"
+              className="gold-accent-btn px-5 py-2.5 rounded-md text-xs font-mono font-semibold disabled:opacity-50 cursor-pointer"
             >
               {loading ? "RUNNING INFERENCE..." : "RUN INFERENCE"}
             </button>
-            {error && <div className="text-xs text-[#FF426D]">{error}</div>}
+            {error && <div className="text-xs text-[#C34D4D]">{error}</div>}
           </form>
 
-          <div className="lg:col-span-5 neural-panel rounded-xl p-5 flex flex-col justify-between space-y-4">
+          <div className="lg:col-span-5 luxury-panel rounded-xl p-5 flex flex-col justify-between space-y-4">
             {!result ? (
               <div className="flex-1 flex flex-col items-center justify-center text-center py-10 space-y-2">
-                <BrainCircuit className="h-10 w-10 text-[#FF2BD6]/50" />
-                <div className="font-display text-sm text-[#F8F5FF]">Awaiting Inference Query</div>
-                <p className="text-xs text-[#B7A9C8] max-w-xs">
+                <BrainCircuit className="h-10 w-10 text-[#D9B061]" />
+                <div className="font-serif text-base font-semibold text-[#171717]">Awaiting Inference Query</div>
+                <p className="text-xs text-[#69716D] max-w-xs">
                   Submit the form to score live multilingual text and order signals through the calibrated pipeline.
                 </p>
               </div>
@@ -269,7 +269,7 @@ export default function AnalysisWorkbenchPage() {
               <>
                 <div className="flex items-center justify-between">
                   <DecisionBadge decision={result.prediction.decision} />
-                  <span className="font-mono text-xs text-[#B7A9C8]">
+                  <span className="font-mono text-xs text-[#69716D]">
                     {result.text_intelligence.detected_language} ·{" "}
                     {result.text_intelligence.predicted_grievance.replace(/_/g, " ")}
                   </span>
@@ -278,7 +278,7 @@ export default function AnalysisWorkbenchPage() {
                   probability={result.prediction.calibrated_probability}
                   decision={result.prediction.decision}
                 />
-                <p className="text-xs text-[#F8F5FF] leading-relaxed">
+                <p className="text-xs text-[#171717] leading-relaxed">
                   {result.prediction.explanation_summary}
                 </p>
               </>
@@ -293,11 +293,11 @@ export default function AnalysisWorkbenchPage() {
 function InputField({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
   return (
     <div>
-      <label className="block font-mono text-[10px] uppercase text-[#B7A9C8] mb-1">{label}</label>
+      <label className="block font-mono text-[10px] uppercase text-[#69716D] mb-1">{label}</label>
       <input
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full rounded-md bg-[#090611] border border-[#B026FF]/35 px-2.5 py-2 text-xs text-[#F8F5FF] focus:outline-none focus:border-[#FF2BD6]"
+        className="w-full rounded-md bg-[#F8F8F4] border border-[#E8EDE9] px-2.5 py-2 text-xs text-[#171717] focus:outline-none focus:border-[#D9B061]"
       />
     </div>
   );
@@ -316,13 +316,13 @@ function NumberField({
 }) {
   return (
     <div>
-      <label className="block font-mono text-[10px] uppercase text-[#B7A9C8] mb-1">{label}</label>
+      <label className="block font-mono text-[10px] uppercase text-[#69716D] mb-1">{label}</label>
       <input
         type="number"
         step={step}
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="w-full rounded-md bg-[#090611] border border-[#B026FF]/35 px-2.5 py-2 text-xs text-[#F8F5FF] focus:outline-none focus:border-[#FF2BD6]"
+        className="w-full rounded-md bg-[#F8F8F4] border border-[#E8EDE9] px-2.5 py-2 text-xs text-[#171717] focus:outline-none focus:border-[#D9B061]"
       />
     </div>
   );

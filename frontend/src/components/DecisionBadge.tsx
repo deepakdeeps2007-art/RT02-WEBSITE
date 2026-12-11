@@ -3,16 +3,16 @@ export function DecisionBadge({ decision }: { decision: string }) {
 
   const styles: Record<string, string> = {
     "AUTO-APPROVE":
-      "bg-[#32E6A1]/15 text-[#32E6A1] border border-[#32E6A1]/45 shadow-[0_0_12px_rgba(50,230,161,0.16)]",
+      "bg-[#278768]/10 text-[#278768] border border-[#278768]/35",
     INSPECT:
-      "bg-[#FFB547]/15 text-[#FFB547] border border-[#FFB547]/45 shadow-[0_0_12px_rgba(255,181,71,0.16)]",
+      "bg-[#C18A35]/10 text-[#C18A35] border border-[#C18A35]/35",
     ESCALATE:
-      "bg-[#FF426D]/15 text-[#FF426D] border border-[#FF426D]/45 shadow-[0_0_12px_rgba(255,66,109,0.2)]",
+      "bg-[#C34D4D]/10 text-[#C34D4D] border border-[#C34D4D]/35",
   };
 
   const cls =
     styles[normalized] ||
-    "bg-[#2675FF]/15 text-[#EDE7FF] border border-[#2675FF]/40";
+    "bg-[#E8EDE9] text-[#252725] border border-[#D9B061]/40";
 
   return (
     <span

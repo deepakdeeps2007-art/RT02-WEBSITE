@@ -101,6 +101,13 @@ export function CyberSceneCanvas({
       const baseCamZ = 6.2;
       camera.position.set(0, 0.35, baseCamZ);
 
+      // Warm studio lighting for luxury architectural sculptures
+      const ambient = new THREE.AmbientLight(0xfffaf0, 0.85);
+      scene.add(ambient);
+      const keyLight = new THREE.DirectionalLight(0xffe6b8, 1.1);
+      keyLight.position.set(4, 6, 5);
+      scene.add(keyLight);
+
       renderer = new THREE.WebGLRenderer({
         alpha: true,
         antialias: true,
@@ -229,26 +236,26 @@ export function CyberSceneCanvas({
   }, [sceneKey]);
 
   return (
-    <div className="neural-panel rounded-xl p-4 sm:p-5 space-y-3 relative overflow-hidden">
+    <div className="luxury-panel rounded-xl p-4 sm:p-5 space-y-3 relative overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <div className="font-mono text-[10px] uppercase tracking-widest text-[#FF2BD6]">
+          <div className="font-mono text-[10px] uppercase tracking-widest text-[#B99552] font-semibold">
             {title}
           </div>
           {subtitle && (
-            <p className="text-xs text-[#B7A9C8] mt-0.5">{subtitle}</p>
+            <p className="text-xs text-[#69716D] mt-0.5">{subtitle}</p>
           )}
         </div>
         <div className="flex items-center gap-1.5">
           {hoveredId && (
-            <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-[#FF2BD6]/15 border border-[#FF2BD6]/40 text-[#EDE7FF]">
+            <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-[#F8F8F4] border border-[#D9B061] text-[#171717]">
               NODE: {hoveredId}
             </span>
           )}
           <button
             type="button"
             onClick={() => setZoomScale((z) => Math.min(1.6, Number((z + 0.15).toFixed(2))))}
-            className="p-1.5 rounded bg-[#1B122B] border border-[#FF2BD6]/25 text-[#B7A9C8] hover:text-[#FF2BD6]"
+            className="p-1.5 rounded bg-[#F8F8F4] border border-[#E8EDE9] text-[#252725] hover:border-[#D9B061] hover:text-[#171717]"
             aria-label="Zoom in 3D view"
           >
             <ZoomIn className="h-3.5 w-3.5" />
@@ -256,7 +263,7 @@ export function CyberSceneCanvas({
           <button
             type="button"
             onClick={() => setZoomScale((z) => Math.max(0.7, Number((z - 0.15).toFixed(2))))}
-            className="p-1.5 rounded bg-[#1B122B] border border-[#FF2BD6]/25 text-[#B7A9C8] hover:text-[#FF2BD6]"
+            className="p-1.5 rounded bg-[#F8F8F4] border border-[#E8EDE9] text-[#252725] hover:border-[#D9B061] hover:text-[#171717]"
             aria-label="Zoom out 3D view"
           >
             <ZoomOut className="h-3.5 w-3.5" />
@@ -267,7 +274,7 @@ export function CyberSceneCanvas({
               setZoomScale(1);
               dragOffsetRef.current = { rx: 0, ry: 0 };
             }}
-            className="p-1.5 rounded bg-[#1B122B] border border-[#FF2BD6]/25 text-[#B7A9C8] hover:text-[#FF2BD6]"
+            className="p-1.5 rounded bg-[#F8F8F4] border border-[#E8EDE9] text-[#252725] hover:border-[#D9B061] hover:text-[#171717]"
             aria-label="Reset 3D camera"
           >
             <RotateCcw className="h-3.5 w-3.5" />
@@ -276,13 +283,13 @@ export function CyberSceneCanvas({
       </div>
 
       {fallback ? (
-        <div className={`w-full ${heightClass} flex items-center justify-center rounded-lg bg-[#090611] border border-[#B026FF]/25 p-4`}>
+        <div className={`w-full ${heightClass} flex items-center justify-center rounded-lg bg-[#F8F8F4] border border-[#E5D1A8] p-4`}>
           {fallbackVisual || (
             <div className="text-center space-y-2">
-              <div className="h-16 w-16 mx-auto rounded-full border-2 border-[#FF2BD6]/60 bg-[#B026FF]/15 flex items-center justify-center font-mono text-xs text-[#EDE7FF]">
+              <div className="h-16 w-16 mx-auto rounded-full border-2 border-[#D9B061] bg-[#FFFFFF] flex items-center justify-center font-mono text-xs text-[#171717]">
                 3D
               </div>
-              <p className="font-mono text-xs text-[#B7A9C8]">
+              <p className="font-mono text-xs text-[#69716D]">
                 Static / Reduced-Motion Mode Active — All interactive controls remain available below.
               </p>
             </div>
@@ -291,14 +298,14 @@ export function CyberSceneCanvas({
       ) : (
         <div
           ref={containerRef}
-          className={`w-full ${heightClass} rounded-lg bg-[#090611]/90 border border-[#B026FF]/25 overflow-hidden select-none`}
+          className={`w-full ${heightClass} rounded-lg bg-gradient-to-b from-[#F8F8F4] to-[#F1F6F4] border border-[#E5D1A8]/80 overflow-hidden select-none`}
           aria-label={title}
         />
       )}
 
       {controls && controls.length > 0 && (
         <div className="flex flex-wrap items-center gap-2 pt-1">
-          <span className="font-mono text-[10px] uppercase tracking-wider text-[#766B87]">
+          <span className="font-mono text-[10px] uppercase tracking-wider text-[#69716D]">
             Inspect Node:
           </span>
           {controls.map((c) => {
@@ -308,10 +315,10 @@ export function CyberSceneCanvas({
                 key={c.id}
                 type="button"
                 onClick={() => onSelect?.(c.id)}
-                className={`px-2.5 py-1 rounded font-mono text-[11px] transition-all border ${
+                className={`px-2.5 py-1 rounded font-mono text-[11px] transition-all border cursor-pointer ${
                   active
-                    ? "bg-[#FF2BD6]/20 border-[#FF2BD6] text-[#F8F5FF] shadow-[0_0_12px_rgba(255,43,214,0.28)]"
-                    : "bg-[#130D20] border-[#B026FF]/25 text-[#B7A9C8] hover:border-[#FF2BD6]/50 hover:text-[#F8F5FF]"
+                    ? "bg-[#171717] border-[#D9B061] text-[#FFFFFF] shadow-[0_2px_10px_rgba(217,176,97,0.22)]"
+                    : "bg-[#F8F8F4] border-[#E8EDE9] text-[#252725] hover:border-[#D9B061]"
                 }`}
               >
                 {c.label}

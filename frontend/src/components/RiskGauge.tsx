@@ -15,13 +15,13 @@ export function RiskGauge({
   const norm = decision.toUpperCase().replace(/_/g, "-");
   const strokeColor =
     norm === "ESCALATE"
-      ? "#FF426D"
+      ? "#C34D4D"
       : norm === "INSPECT"
-        ? "#FFB547"
-        : "#32E6A1";
+        ? "#C18A35"
+        : "#278768";
 
   return (
-    <div className="flex flex-col items-center justify-center p-4 rounded-xl bg-[#090611] border border-[#FF2BD6]/25">
+    <div className="flex flex-col items-center justify-center p-5 rounded-xl bg-[#F8F8F4] border border-[#E5D1A8]">
       <div className="relative w-36 h-36 flex items-center justify-center">
         <svg className="w-36 h-36 -rotate-90" viewBox="0 0 128 128" aria-label="Calibrated abuse probability gauge">
           <circle
@@ -29,7 +29,7 @@ export function RiskGauge({
             cy="64"
             r={radius}
             fill="none"
-            stroke="#1B122B"
+            stroke="#E8EDE9"
             strokeWidth="10"
           />
           <circle
@@ -46,15 +46,15 @@ export function RiskGauge({
           />
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-          <span className="font-mono text-2xl font-bold tabular-nums text-[#F8F5FF]">
+          <span className="font-mono text-2xl font-bold tabular-nums text-[#171717]">
             {pct.toFixed(1)}%
           </span>
-          <span className="font-mono text-[10px] tracking-wider uppercase text-[#B7A9C8]">
+          <span className="font-mono text-[10px] tracking-wider uppercase text-[#69716D]">
             P(abusive)
           </span>
         </div>
       </div>
-      <p className="mt-2 text-[11px] text-center text-[#766B87] leading-snug max-w-[230px]">
+      <p className="mt-2.5 text-[11px] text-center text-[#69716D] leading-snug max-w-[230px]">
         Calibrated probability estimate, not proof of abuse. Routed via 10:1 cost policy.
       </p>
     </div>

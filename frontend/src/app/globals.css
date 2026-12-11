@@ -1,93 +1,84 @@
 @import "tailwindcss";
 
 :root {
-  --bg-void: #05030A;
-  --bg-cyber: #090611;
-  --bg-purple-dark: #10091B;
-  --bg-panel: #130D20;
-  --bg-elevated: #1B122B;
+  --bg-arctic: #F1F6F4;
+  --bg-ivory: #F8F8F4;
+  --bg-white: #FFFFFF;
+  --bg-warm-grey: #E8EDE9;
 
-  --neon-pink: #FF2BD6;
-  --neon-magenta: #F000FF;
-  --neon-violet: #B026FF;
-  --electric-purple: #673BFF;
-  --electric-blue: #2675FF;
-  --cyber-red: #FF315A;
-  --neon-orange: #FF9F43;
-  --holo-white: #EDE7FF;
+  --gold-champagne: #D9B061;
+  --gold-muted: #B99552;
+  --border-gold: #E5D1A8;
 
-  --text-primary: #F8F5FF;
-  --text-secondary: #B7A9C8;
-  --text-muted: #766B87;
+  --ink-black: #171717;
+  --ink-charcoal: #252725;
+  --ink-secondary: #69716D;
 
-  --status-approve: #32E6A1;
-  --status-inspect: #FFB547;
-  --status-escalate: #FF426D;
+  --status-approve: #278768;
+  --status-inspect: #C18A35;
+  --status-escalate: #C34D4D;
 }
 
 @layer base {
   body {
-    background-color: var(--bg-void);
-    color: var(--text-primary);
+    background-color: var(--bg-arctic);
+    color: var(--ink-black);
     font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
   }
 }
 
-.font-display,
+.font-serif,
+.font-display {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
 .font-heading {
-  font-family: var(--font-orbitron), var(--font-inter), system-ui, sans-serif;
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
 }
 
 .font-mono {
   font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-/* Cyberpunk technical grid */
+/* Subtle architectural grid */
+.luxury-grid,
 .cyber-grid {
   background-image:
-    linear-gradient(to right, rgba(255, 43, 214, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(176, 38, 255, 0.06) 1px, transparent 1px);
-  background-size: 42px 42px;
+    linear-gradient(to right, rgba(23, 23, 23, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 23, 23, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
-/* Holographic glass panel */
+/* Refined white/ivory card surface */
+.luxury-panel,
 .neural-panel {
-  background: linear-gradient(145deg, rgba(19, 13, 32, 0.92), rgba(16, 9, 27, 0.86));
-  border: 1px solid rgba(255, 43, 214, 0.22);
-  box-shadow:
-    0 12px 36px rgba(0, 0, 0, 0.55),
-    inset 0 1px 0 rgba(237, 231, 255, 0.06);
-  backdrop-filter: blur(12px);
+  background-color: #FFFFFF;
+  border: 1px solid #E8EDE9;
+  box-shadow: 0 4px 20px rgba(23, 23, 23, 0.04);
 }
 
+.luxury-panel:hover,
 .neural-panel:hover {
-  border-color: rgba(255, 43, 214, 0.36);
+  border-color: #E5D1A8;
 }
 
-.cyber-glow-btn {
-  background: linear-gradient(90deg, #FF2BD6 0%, #B026FF 55%, #673BFF 100%);
-  box-shadow: 0 0 24px rgba(255, 43, 214, 0.38);
+.gold-accent-btn {
+  background-color: #171717;
+  color: #FFFFFF;
+  border: 1px solid #171717;
+  transition: all 0.2s ease;
 }
 
-.cyber-glow-btn:hover {
-  box-shadow: 0 0 32px rgba(240, 0, 255, 0.55);
-}
-
-/* Subtle scanline overlay */
-.scanline-overlay {
-  background: repeating-linear-gradient(
-    to bottom,
-    rgba(255, 43, 214, 0.025) 0px,
-    rgba(255, 43, 214, 0.025) 1px,
-    transparent 1px,
-    transparent 4px
-  );
+.gold-accent-btn:hover {
+  background-color: #252725;
+  border-color: #D9B061;
+  box-shadow: 0 6px 20px rgba(217, 176, 97, 0.22);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scanline-overlay,
   .animate-pulse,
-  .animate-spin {
+  .animate-spin,
+  .animate-bounce {
     animation: none !important;
   }
 }

@@ -20,7 +20,7 @@ export function MetricChamber3D({ stations }: { stations: EvalStation[] }) {
   return (
     <div className="space-y-3">
       <CyberSceneCanvas
-        title="3D MODEL INTELLIGENCE CHAMBER // CHRONOLOGICAL VALIDATION CORE"
+        title="3D MODEL PERFORMANCE CHAMBER // CHRONOLOGICAL VALIDATION CORE"
         subtitle="Click any orbiting metric station to inspect official evaluate.py metrics vs hidden-test boundary"
         heightClass="h-[280px] sm:h-[320px]"
         selectedId={active?.id || null}
@@ -31,10 +31,9 @@ export function MetricChamber3D({ stations }: { stations: EvalStation[] }) {
           const g = new THREE.Group();
           root.add(g);
 
-          // Central holographic model core
           const coreGeo = new THREE.IcosahedronGeometry(0.75, 1);
           const coreMat = new THREE.MeshBasicMaterial({
-            color: 0xb026ff,
+            color: 0xd9b061,
             wireframe: true,
             transparent: true,
             opacity: 0.75,
@@ -52,8 +51,8 @@ export function MetricChamber3D({ stations }: { stations: EvalStation[] }) {
             const z = Math.sin(angle) * r;
             const y = Math.sin(angle * 2) * 0.45;
 
-            const geo = new THREE.OctahedronGeometry(0.28, 0);
-            const mat = new THREE.MeshBasicMaterial({ color: st.color, transparent: true, opacity: 0.92 });
+            const geo = new THREE.OctahedronGeometry(0.26, 0);
+            const mat = new THREE.MeshStandardMaterial({ color: st.color, roughness: 0.35, metalness: 0.4 });
             const m = new THREE.Mesh(geo, mat);
             m.position.set(x, y, z);
             m.userData.nodeId = st.id;
@@ -65,18 +64,18 @@ export function MetricChamber3D({ stations }: { stations: EvalStation[] }) {
               new THREE.Vector3(0, 0, 0),
               new THREE.Vector3(x, y, z),
             ]);
-            g.add(new THREE.Line(lineGeo, new THREE.LineBasicMaterial({ color: st.color, transparent: true, opacity: 0.45 })));
+            g.add(new THREE.Line(lineGeo, new THREE.LineBasicMaterial({ color: 0x69716d, transparent: true, opacity: 0.5 })));
           });
 
           return {
             onUpdate: (elapsed, selId, hovId) => {
-              g.rotation.y = elapsed * 0.16;
-              core.rotation.x = elapsed * 0.25;
+              g.rotation.y = elapsed * 0.14;
+              core.rotation.x = elapsed * 0.2;
               meshes.forEach((m) => {
                 const isSel = m.userData.nodeId === selId || m.userData.nodeId === hovId;
                 const sc = isSel ? 1.45 : 1.0;
                 m.scale.lerp(new THREE.Vector3(sc, sc, sc), 0.15);
-                m.rotation.y += 0.025;
+                m.rotation.y += 0.02;
               });
             },
           };
@@ -84,14 +83,14 @@ export function MetricChamber3D({ stations }: { stations: EvalStation[] }) {
       />
 
       {active && (
-        <div className="neural-panel rounded-lg p-3.5 text-xs flex flex-wrap items-center justify-between gap-2">
+        <div className="luxury-panel rounded-lg p-3.5 text-xs flex flex-wrap items-center justify-between gap-2">
           <div>
             <span className="font-mono font-semibold" style={{ color: active.hex }}>
               {active.label}:
             </span>{" "}
-            <span className="text-[#F8F5FF]">{active.detail}</span>
+            <span className="text-[#171717]">{active.detail}</span>
           </div>
-          <span className="font-mono text-sm font-bold text-[#EDE7FF]">{active.value}</span>
+          <span className="font-mono text-sm font-bold text-[#171717]">{active.value}</span>
         </div>
       )}
     </div>

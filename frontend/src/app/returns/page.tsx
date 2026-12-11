@@ -73,16 +73,16 @@ export default function ReturnsListPage() {
 
   return (
     <AppShell
-      title="RETURN INVESTIGATION // SCANNER"
+      title="Return Investigation"
       subtitle="Interactive 3D risk scanner paired with searchable, filterable return triage queue"
     >
       <div className="space-y-5">
         <RiskScanner3D item={selectedRow} />
 
         {/* Controls */}
-        <div className="neural-panel rounded-lg p-4 flex flex-wrap items-center gap-3">
+        <div className="luxury-panel rounded-lg p-4 flex flex-wrap items-center gap-3">
           <div className="relative flex-1 min-w-[220px]">
-            <Search className="h-4 w-4 text-[#766B87] absolute left-3 top-2.5" />
+            <Search className="h-4 w-4 text-[#69716D] absolute left-3 top-2.5" />
             <input
               value={search}
               onChange={(e) => {
@@ -90,7 +90,7 @@ export default function ReturnsListPage() {
                 setPage(1);
               }}
               placeholder="Search Return ID, Customer, Product, or Reason..."
-              className="w-full pl-9 pr-3 py-2 text-xs bg-[#090611] border border-[#B026FF]/35 rounded-md text-[#F8F5FF] placeholder:text-[#766B87] focus:outline-none focus:border-[#FF2BD6]"
+              className="w-full pl-9 pr-3 py-2 text-xs bg-[#F8F8F4] border border-[#E8EDE9] rounded-md text-[#171717] placeholder:text-[#69716D] focus:outline-none focus:border-[#D9B061]"
             />
           </div>
 
@@ -100,7 +100,7 @@ export default function ReturnsListPage() {
               setDecision(e.target.value);
               setPage(1);
             }}
-            className="bg-[#090611] border border-[#B026FF]/35 rounded-md px-3 py-2 text-xs text-[#F8F5FF] focus:outline-none focus:border-[#FF2BD6]"
+            className="bg-[#F8F8F4] border border-[#E8EDE9] rounded-md px-3 py-2 text-xs text-[#171717] focus:outline-none focus:border-[#D9B061]"
           >
             <option value="ALL">All Decisions</option>
             <option value="AUTO-APPROVE">AUTO-APPROVE</option>
@@ -114,7 +114,7 @@ export default function ReturnsListPage() {
               setCategory(e.target.value);
               setPage(1);
             }}
-            className="bg-[#090611] border border-[#B026FF]/35 rounded-md px-3 py-2 text-xs text-[#F8F5FF] focus:outline-none focus:border-[#FF2BD6]"
+            className="bg-[#F8F8F4] border border-[#E8EDE9] rounded-md px-3 py-2 text-xs text-[#171717] focus:outline-none focus:border-[#D9B061]"
           >
             <option value="ALL">All Categories</option>
             <option value="Apparel">Apparel</option>
@@ -131,7 +131,7 @@ export default function ReturnsListPage() {
               setSortBy(sb);
               setSortDir(sd);
             }}
-            className="bg-[#090611] border border-[#B026FF]/35 rounded-md px-3 py-2 text-xs text-[#F8F5FF] focus:outline-none focus:border-[#FF2BD6]"
+            className="bg-[#F8F8F4] border border-[#E8EDE9] rounded-md px-3 py-2 text-xs text-[#171717] focus:outline-none focus:border-[#D9B061]"
           >
             <option value="created_at:desc">Newest First</option>
             <option value="risk_score:desc">Highest Risk First</option>
@@ -140,40 +140,40 @@ export default function ReturnsListPage() {
 
           <a
             href={exportUrl}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-[#FF2BD6]/40 bg-[#FF2BD6]/15 text-xs font-mono font-medium text-[#F8F5FF] hover:bg-[#FF2BD6]/25 transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-[#E5D1A8] bg-[#F8F8F4] text-xs font-mono font-medium text-[#171717] hover:border-[#D9B061] transition-colors"
           >
-            <Download className="h-3.5 w-3.5 text-[#FF2BD6]" />
+            <Download className="h-3.5 w-3.5 text-[#D9B061]" />
             EXPORT CSV
           </a>
         </div>
 
         {/* Table */}
-        <div className="neural-panel rounded-lg overflow-hidden">
+        <div className="luxury-panel rounded-lg overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
-              <thead className="bg-[#090611] border-b border-[#FF2BD6]/20 text-[#B7A9C8] uppercase tracking-wider font-mono text-[10px]">
+              <thead className="bg-[#F8F8F4] border-b border-[#E8EDE9] text-[#69716D] uppercase tracking-wider font-mono text-[10px]">
                 <tr>
                   <th className="py-3 px-4">Return ID</th>
                   <th className="py-3 px-4">Order / Customer</th>
                   <th className="py-3 px-4">Product</th>
                   <th className="py-3 px-4">Value</th>
                   <th className="py-3 px-4">Reason</th>
-                  <th className="py-3 px-4">Risk / P(abusive)</th>
+                  <th className="py-3 px-4">Risk / Conf.</th>
                   <th className="py-3 px-4">Decision</th>
                   <th className="py-3 px-4">Status</th>
                   <th className="py-3 px-4">Date</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5">
+              <tbody className="divide-y divide-[#E8EDE9]">
                 {!data ? (
                   <tr>
-                    <td colSpan={9} className="py-8 text-center text-[#766B87]">
+                    <td colSpan={9} className="py-8 text-center text-[#69716D]">
                       Loading return requests...
                     </td>
                   </tr>
                 ) : data.items.length === 0 ? (
                   <tr>
-                    <td colSpan={9} className="py-8 text-center text-[#766B87]">
+                    <td colSpan={9} className="py-8 text-center text-[#69716D]">
                       No return requests match your filters.
                     </td>
                   </tr>
@@ -185,42 +185,42 @@ export default function ReturnsListPage() {
                         key={row.request_code}
                         onClick={() => setSelectedRow(row)}
                         className={`cursor-pointer transition-colors ${
-                          isLocked ? "bg-[#FF2BD6]/10" : "hover:bg-[#1B122B]/80"
+                          isLocked ? "bg-[#F8F8F4]" : "hover:bg-[#F8F8F4]/70"
                         }`}
                       >
                         <td className="py-3 px-4 font-mono font-semibold">
                           <Link
                             href={`/returns/${row.request_code}`}
-                            className="text-[#FF2BD6] hover:underline"
+                            className="text-[#171717] underline decoration-[#D9B061] hover:text-[#B99552]"
                           >
                             {row.request_code}
                           </Link>
                         </td>
                         <td className="py-3 px-4">
-                          <div className="font-mono text-[#F8F5FF]">{row.order_id}</div>
-                          <div className="text-[11px] font-mono text-[#766B87]">{row.customer_code}</div>
+                          <div className="font-mono text-[#171717]">{row.order_id}</div>
+                          <div className="text-[11px] font-mono text-[#69716D]">{row.customer_code}</div>
                         </td>
                         <td className="py-3 px-4">
-                          <div className="font-medium text-[#F8F5FF]">{row.product_name}</div>
-                          <div className="text-[11px] text-[#766B87]">{row.category}</div>
+                          <div className="font-medium text-[#171717]">{row.product_name}</div>
+                          <div className="text-[11px] text-[#69716D]">{row.category}</div>
                         </td>
-                        <td className="py-3 px-4 font-mono font-medium text-[#F8F5FF]">
+                        <td className="py-3 px-4 font-mono font-medium text-[#171717]">
                           ₹{row.order_value.toLocaleString()}
                         </td>
-                        <td className="py-3 px-4 max-w-[230px] truncate text-[#B7A9C8]" title={row.reason_text}>
+                        <td className="py-3 px-4 max-w-[230px] truncate text-[#69716D]" title={row.reason_text}>
                           {row.reason_text}
                         </td>
                         <td className="py-3 px-4 font-mono">
-                          <span className="font-semibold text-[#F8F5FF]">{row.risk_score.toFixed(1)}</span>
-                          <span className="ml-1.5 text-[11px] text-[#766B87]">
+                          <span className="font-semibold text-[#171717]">{row.risk_score.toFixed(1)}</span>
+                          <span className="ml-1.5 text-[11px] text-[#69716D]">
                             ({row.confidence_score.toFixed(0)}%)
                           </span>
                         </td>
                         <td className="py-3 px-4">
                           <DecisionBadge decision={row.decision} />
                         </td>
-                        <td className="py-3 px-4 font-mono text-[#B7A9C8]">{row.review_status}</td>
-                        <td className="py-3 px-4 font-mono text-[#766B87]">{row.created_at.slice(0, 10)}</td>
+                        <td className="py-3 px-4 font-mono text-[#69716D]">{row.review_status}</td>
+                        <td className="py-3 px-4 font-mono text-[#69716D]">{row.created_at.slice(0, 10)}</td>
                       </tr>
                     );
                   })
@@ -230,7 +230,7 @@ export default function ReturnsListPage() {
           </div>
 
           {data && (
-            <div className="flex items-center justify-between px-4 py-3 border-t border-[#FF2BD6]/15 bg-[#090611] text-xs text-[#B7A9C8]">
+            <div className="flex items-center justify-between px-4 py-3 border-t border-[#E8EDE9] bg-[#F8F8F4] text-xs text-[#69716D]">
               <span className="font-mono">
                 Showing page {data.page} of {data.total_pages} ({data.total} total)
               </span>
@@ -238,14 +238,14 @@ export default function ReturnsListPage() {
                 <button
                   disabled={page <= 1}
                   onClick={() => setPage((p) => p - 1)}
-                  className="px-3 py-1 rounded border border-[#B026FF]/35 bg-[#130D20] text-[#F8F5FF] disabled:opacity-40 hover:border-[#FF2BD6]"
+                  className="px-3 py-1 rounded border border-[#E8EDE9] bg-[#FFFFFF] text-[#171717] disabled:opacity-40 hover:border-[#D9B061]"
                 >
                   Previous
                 </button>
                 <button
                   disabled={page >= data.total_pages}
                   onClick={() => setPage((p) => p + 1)}
-                  className="px-3 py-1 rounded border border-[#B026FF]/35 bg-[#130D20] text-[#F8F5FF] disabled:opacity-40 hover:border-[#FF2BD6]"
+                  className="px-3 py-1 rounded border border-[#E8EDE9] bg-[#FFFFFF] text-[#171717] disabled:opacity-40 hover:border-[#D9B061]"
                 >
                   Next
                 </button>

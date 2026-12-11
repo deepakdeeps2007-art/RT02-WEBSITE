@@ -147,36 +147,35 @@ export default function ReturnDetailPage({ params }: { params: Promise<{ id: str
 
   return (
     <AppShell
-      title={`RETURN INVESTIGATION // ${id}`}
-      subtitle="3D evidence constellation, calibrated P(abusive) risk gauge, explainable log-odds & human review"
+      title={`Return Investigation · ${id}`}
+      subtitle="3D evidence network, calibrated P(abusive) risk gauge, explainable log-odds & human review"
     >
       <div className="space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
             href="/returns"
-            className="inline-flex items-center gap-1.5 font-mono text-xs text-[#B7A9C8] hover:text-[#FF2BD6]"
+            className="inline-flex items-center gap-1.5 font-mono text-xs text-[#69716D] hover:text-[#171717]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Back to Return Scanner
           </Link>
           {data?.is_demo && (
-            <span className="font-mono text-[11px] px-3 py-1 rounded bg-[#FF2BD6]/15 border border-[#FF2BD6]/40 text-[#EDE7FF]">
+            <span className="font-mono text-[11px] px-3 py-1 rounded bg-[#F8F8F4] border border-[#E5D1A8] text-[#171717]">
               DEMO SCENARIO: {data.demo_scenario || data.request_code}
             </span>
           )}
         </div>
 
         {error && (
-          <div className="rounded-lg border border-[#FF426D]/40 bg-[#FF426D]/10 p-4 text-xs text-[#FF426D]">
+          <div className="rounded-lg border border-[#C34D4D]/40 bg-[#C34D4D]/10 p-4 text-xs text-[#C34D4D]">
             {error}
           </div>
         )}
 
         {loading || !data ? (
-          <div className="h-64 rounded-xl bg-[#130D20] border border-[#FF2BD6]/20 animate-pulse" />
+          <div className="h-64 rounded-xl bg-[#FFFFFF] border border-[#E8EDE9] animate-pulse" />
         ) : (
           <>
-            {/* 3D Evidence Constellation */}
             <EvidenceGraph3D
               requestCode={data.request_code}
               decision={data.effective_decision}
@@ -189,7 +188,6 @@ export default function ReturnDetailPage({ params }: { params: Promise<{ id: str
               reasonText={data.text_intelligence.original_text}
             />
 
-            {/* Top Decision + Risk Intelligence Panel */}
             <div className="grid lg:grid-cols-12 gap-6">
               <div className="lg:col-span-4">
                 <RiskGauge
@@ -198,45 +196,45 @@ export default function ReturnDetailPage({ params }: { params: Promise<{ id: str
                 />
               </div>
 
-              <div className="lg:col-span-8 neural-panel rounded-xl p-5 space-y-4">
+              <div className="lg:col-span-8 luxury-panel rounded-xl p-5 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-3">
-                    <span className="font-mono text-xs text-[#B7A9C8]">OPERATIONAL DECISION:</span>
+                    <span className="font-mono text-xs text-[#69716D]">OPERATIONAL DECISION:</span>
                     <DecisionBadge decision={data.effective_decision} />
                   </div>
-                  <span className="font-mono text-[11px] text-[#B026FF]">
+                  <span className="font-mono text-[11px] text-[#B99552]">
                     Model: {data.decision_engine.model_version || "v2.0-hybrid-logreg"} · Risk{" "}
                     {data.decision_engine.risk_score.toFixed(1)}/100
                   </span>
                 </div>
 
-                <p className="text-sm text-[#F8F5FF] leading-relaxed">
+                <p className="text-sm text-[#171717] leading-relaxed">
                   {data.decision_engine.explanation_summary}
                 </p>
 
                 <div className="grid sm:grid-cols-2 gap-3 text-xs">
-                  <div className="p-3.5 rounded-lg bg-[#090611] border border-[#32E6A1]/30 space-y-1.5">
-                    <div className="font-mono text-[10px] uppercase text-[#32E6A1]">Genuine Grievance Indicators</div>
+                  <div className="p-3.5 rounded-lg bg-[#F8F8F4] border border-[#278768]/30 space-y-1.5">
+                    <div className="font-mono text-[10px] uppercase text-[#278768] font-semibold">Genuine Grievance Indicators</div>
                     {data.decision_engine.genuine_factors.length === 0 ? (
-                      <div className="text-[#766B87]">None detected</div>
+                      <div className="text-[#69716D]">None detected</div>
                     ) : (
                       data.decision_engine.genuine_factors.map((f, i) => (
-                        <div key={i} className="text-[#F8F5FF] flex items-start gap-1.5">
-                          <CheckCircle2 className="h-3.5 w-3.5 text-[#32E6A1] shrink-0 mt-0.5" />
+                        <div key={i} className="text-[#171717] flex items-start gap-1.5">
+                          <CheckCircle2 className="h-3.5 w-3.5 text-[#278768] shrink-0 mt-0.5" />
                           <span>{f}</span>
                         </div>
                       ))
                     )}
                   </div>
 
-                  <div className="p-3.5 rounded-lg bg-[#090611] border border-[#FF426D]/30 space-y-1.5">
-                    <div className="font-mono text-[10px] uppercase text-[#FF426D]">Risk Contributing Signals</div>
+                  <div className="p-3.5 rounded-lg bg-[#F8F8F4] border border-[#C34D4D]/30 space-y-1.5">
+                    <div className="font-mono text-[10px] uppercase text-[#C34D4D] font-semibold">Risk Contributing Signals</div>
                     {data.decision_engine.risk_factors.length === 0 ? (
-                      <div className="text-[#766B87]">No elevated risk signals</div>
+                      <div className="text-[#69716D]">No elevated risk signals</div>
                     ) : (
                       data.decision_engine.risk_factors.map((f, i) => (
-                        <div key={i} className="text-[#F8F5FF] flex items-start gap-1.5">
-                          <AlertTriangle className="h-3.5 w-3.5 text-[#FFB547] shrink-0 mt-0.5" />
+                        <div key={i} className="text-[#171717] flex items-start gap-1.5">
+                          <AlertTriangle className="h-3.5 w-3.5 text-[#C18A35] shrink-0 mt-0.5" />
                           <span>{f}</span>
                         </div>
                       ))
@@ -246,10 +244,9 @@ export default function ReturnDetailPage({ params }: { params: Promise<{ id: str
               </div>
             </div>
 
-            {/* Customer, Product, and Text Intelligence */}
             <div className="grid lg:grid-cols-3 gap-5">
-              <div className="neural-panel rounded-xl p-5 space-y-3 text-xs">
-                <h3 className="font-display text-base font-semibold text-[#F8F5FF]">Customer Context</h3>
+              <div className="luxury-panel rounded-xl p-5 space-y-3 text-xs">
+                <h3 className="font-serif text-lg font-semibold text-[#171717]">Customer Context</h3>
                 <InfoRow label="Customer ID" value={data.customer.external_id} mono />
                 <InfoRow label="Tenure" value={`${data.customer.tenure_days} days (${data.customer.segment})`} />
                 <InfoRow label="Prior Orders" value={String(data.customer.prior_order_count)} mono />
@@ -260,8 +257,8 @@ export default function ReturnDetailPage({ params }: { params: Promise<{ id: str
                 />
               </div>
 
-              <div className="neural-panel rounded-xl p-5 space-y-3 text-xs">
-                <h3 className="font-display text-base font-semibold text-[#F8F5FF]">Order &amp; Product</h3>
+              <div className="luxury-panel rounded-xl p-5 space-y-3 text-xs">
+                <h3 className="font-serif text-lg font-semibold text-[#171717]">Order &amp; Product</h3>
                 <InfoRow label="Product" value={`${data.product.name} (${data.product.sku})`} />
                 <InfoRow label="Category" value={`${data.product.category} / ${data.product.sub_category}`} />
                 <InfoRow label="Order Value" value={`₹${data.order.order_value.toLocaleString()}`} mono />
@@ -271,9 +268,9 @@ export default function ReturnDetailPage({ params }: { params: Promise<{ id: str
                 />
               </div>
 
-              <div className="neural-panel rounded-xl p-5 space-y-3 text-xs">
-                <h3 className="font-display text-base font-semibold text-[#F8F5FF]">Multilingual NLP</h3>
-                <div className="p-3 rounded bg-[#090611] border border-[#FF2BD6]/25 italic text-[#EDE7FF]">
+              <div className="luxury-panel rounded-xl p-5 space-y-3 text-xs">
+                <h3 className="font-serif text-lg font-semibold text-[#171717]">Multilingual NLP</h3>
+                <div className="p-3 rounded bg-[#F8F8F4] border border-[#E5D1A8] italic text-[#171717]">
                   &ldquo;{data.text_intelligence.original_text}&rdquo;
                 </div>
                 <InfoRow label="Language" value={data.text_intelligence.detected_language} />
@@ -285,10 +282,9 @@ export default function ReturnDetailPage({ params }: { params: Promise<{ id: str
               </div>
             </div>
 
-            {/* Log-Odds Feature Contributions */}
             {data.decision_engine.feature_contributions.length > 0 && (
-              <div className="neural-panel rounded-xl p-5 space-y-3">
-                <h3 className="font-display text-base font-semibold text-[#F8F5FF]">
+              <div className="luxury-panel rounded-xl p-5 space-y-3">
+                <h3 className="font-serif text-lg font-semibold text-[#171717]">
                   Model Feature Contributions (Log-Odds Attribution)
                 </h3>
                 <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
@@ -297,15 +293,15 @@ export default function ReturnDetailPage({ params }: { params: Promise<{ id: str
                     return (
                       <div
                         key={fc.feature}
-                        className="p-3 rounded-lg bg-[#090611] border border-[#B026FF]/25 flex items-center justify-between gap-2"
+                        className="p-3 rounded-lg bg-[#F8F8F4] border border-[#E8EDE9] flex items-center justify-between gap-2"
                       >
                         <div>
-                          <div className="font-medium text-[#F8F5FF]">{fc.label}</div>
-                          <div className="font-mono text-[10px] text-[#766B87]">value: {fc.value}</div>
+                          <div className="font-medium text-[#171717]">{fc.label}</div>
+                          <div className="font-mono text-[10px] text-[#69716D]">value: {fc.value}</div>
                         </div>
                         <span
                           className={`font-mono font-semibold ${
-                            isRisk ? "text-[#FF426D]" : "text-[#32E6A1]"
+                            isRisk ? "text-[#C34D4D]" : "text-[#278768]"
                           }`}
                         >
                           {isRisk ? "+" : ""}
@@ -318,12 +314,11 @@ export default function ReturnDetailPage({ params }: { params: Promise<{ id: str
               </div>
             )}
 
-            {/* Human Review & Audit History */}
             <div className="grid lg:grid-cols-2 gap-6">
-              <div className="neural-panel rounded-xl p-5 space-y-4">
+              <div className="luxury-panel rounded-xl p-5 space-y-4">
                 <div className="flex items-center gap-2">
-                  <MessageSquare className="h-4 w-4 text-[#FF2BD6]" />
-                  <h3 className="font-display text-base font-semibold text-[#F8F5FF]">
+                  <MessageSquare className="h-4 w-4 text-[#D9B061]" />
+                  <h3 className="font-serif text-lg font-semibold text-[#171717]">
                     Human Review &amp; Override Controls
                   </h3>
                 </div>
@@ -332,13 +327,13 @@ export default function ReturnDetailPage({ params }: { params: Promise<{ id: str
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
                   placeholder="Enter analyst review note (original AI recommendation is preserved separately)..."
-                  className="w-full rounded-md bg-[#090611] border border-[#B026FF]/35 p-3 text-xs text-[#F8F5FF] placeholder:text-[#766B87] focus:outline-none focus:border-[#FF2BD6]"
+                  className="w-full rounded-md bg-[#F8F8F4] border border-[#E8EDE9] p-3 text-xs text-[#171717] placeholder:text-[#69716D] focus:outline-none focus:border-[#D9B061]"
                 />
                 <div className="flex flex-wrap gap-2">
                   <button
                     disabled={submitting}
                     onClick={() => handleReview("APPROVE_RETURN")}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md bg-[#32E6A1]/15 border border-[#32E6A1]/45 text-xs font-semibold text-[#32E6A1] hover:bg-[#32E6A1]/25 disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md bg-[#278768]/10 border border-[#278768]/35 text-xs font-semibold text-[#278768] hover:bg-[#278768]/20 disabled:opacity-50"
                   >
                     <ShieldCheck className="h-3.5 w-3.5" />
                     Approve Return
@@ -346,7 +341,7 @@ export default function ReturnDetailPage({ params }: { params: Promise<{ id: str
                   <button
                     disabled={submitting}
                     onClick={() => handleReview("SEND_TO_INSPECT")}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md bg-[#FFB547]/15 border border-[#FFB547]/45 text-xs font-semibold text-[#FFB547] hover:bg-[#FFB547]/25 disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md bg-[#C18A35]/10 border border-[#C18A35]/35 text-xs font-semibold text-[#C18A35] hover:bg-[#C18A35]/20 disabled:opacity-50"
                   >
                     <Eye className="h-3.5 w-3.5" />
                     Send to Inspect
@@ -354,30 +349,30 @@ export default function ReturnDetailPage({ params }: { params: Promise<{ id: str
                   <button
                     disabled={submitting}
                     onClick={() => handleReview("ESCALATE_REVIEW")}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md bg-[#FF426D]/15 border border-[#FF426D]/45 text-xs font-semibold text-[#FF426D] hover:bg-[#FF426D]/25 disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md bg-[#C34D4D]/10 border border-[#C34D4D]/35 text-xs font-semibold text-[#C34D4D] hover:bg-[#C34D4D]/20 disabled:opacity-50"
                   >
                     <ShieldAlert className="h-3.5 w-3.5" />
                     Escalate
                   </button>
                 </div>
-                {toast && <div className="text-xs font-mono text-[#32E6A1]">{toast}</div>}
+                {toast && <div className="text-xs font-mono text-[#278768]">{toast}</div>}
               </div>
 
-              <div className="neural-panel rounded-xl p-5 space-y-3">
-                <h3 className="font-display text-base font-semibold text-[#F8F5FF]">Audit &amp; Review History</h3>
+              <div className="luxury-panel rounded-xl p-5 space-y-3">
+                <h3 className="font-serif text-lg font-semibold text-[#171717]">Audit &amp; Review History</h3>
                 {data.reviews.length === 0 ? (
-                  <p className="text-xs text-[#766B87]">No manual reviews logged yet for this request.</p>
+                  <p className="text-xs text-[#69716D]">No manual reviews logged yet for this request.</p>
                 ) : (
                   <div className="space-y-2 text-xs">
                     {data.reviews.map((r) => (
-                      <div key={r.id} className="p-3 rounded-lg bg-[#090611] border border-[#B026FF]/25 space-y-1">
+                      <div key={r.id} className="p-3 rounded-lg bg-[#F8F8F4] border border-[#E8EDE9] space-y-1">
                         <div className="flex items-center justify-between">
-                          <span className="font-mono font-semibold text-[#FF2BD6]">
+                          <span className="font-mono font-semibold text-[#171717]">
                             {r.final_human_decision} {r.is_override ? "(OVERRIDE)" : ""}
                           </span>
-                          <span className="font-mono text-[#766B87]">{r.created_at.slice(0, 19).replace("T", " ")}</span>
+                          <span className="font-mono text-[#69716D]">{r.created_at.slice(0, 19).replace("T", " ")}</span>
                         </div>
-                        <div className="text-[#B7A9C8]">{r.review_note}</div>
+                        <div className="text-[#69716D]">{r.review_note}</div>
                       </div>
                     ))}
                   </div>
@@ -393,9 +388,9 @@ export default function ReturnDetailPage({ params }: { params: Promise<{ id: str
 
 function InfoRow({ label, value, mono = false }: { label: string; value: string; mono?: boolean }) {
   return (
-    <div className="flex justify-between gap-2 py-1 border-b border-white/5">
-      <span className="text-[#B7A9C8]">{label}</span>
-      <span className={`text-right text-[#F8F5FF] ${mono ? "font-mono" : ""}`}>{value}</span>
+    <div className="flex justify-between gap-2 py-1 border-b border-[#E8EDE9]">
+      <span className="text-[#69716D]">{label}</span>
+      <span className={`text-right text-[#171717] ${mono ? "font-mono" : ""}`}>{value}</span>
     </div>
   );
 }
