@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { StartupStoryProvider } from "@/components/StartupStoryProvider";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -47,7 +48,7 @@ export default function RootLayout({
       className={`${cormorant.variable} ${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
       <body className="min-h-screen bg-[#F1F6F4] text-[#20211F] antialiased font-sans selection:bg-[#D9B061]/30 selection:text-[#20211F]">
-        {children}
+        <StartupStoryProvider>{children}</StartupStoryProvider>
       </body>
     </html>
   );

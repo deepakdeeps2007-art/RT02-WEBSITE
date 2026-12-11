@@ -2,9 +2,10 @@
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { ArrowRight, ChevronDown, Database, Globe2, Layers, Scale, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight, ChevronDown, Database, Globe2, Layers, PlayCircle, Scale, ShieldCheck, Sparkles } from "lucide-react";
 import { NeuralFlowPipeline } from "@/components/NeuralFlowPipeline";
 import { ReturnIQBrandMark } from "@/components/AppShell";
+import { useReturnIQStory } from "@/components/StartupStoryProvider";
 
 const NeuralReactor3D = dynamic(
   () => import("@/components/three/NeuralReactor3D").then((m) => m.NeuralReactor3D),
@@ -19,6 +20,8 @@ const NeuralReactor3D = dynamic(
 );
 
 export default function LandingPage() {
+  const { openStory } = useReturnIQStory();
+
   return (
     <div className="min-h-screen bg-[#F1F6F4] text-[#20211F] relative overflow-x-hidden">
       <div className="fixed inset-0 luxury-grid pointer-events-none opacity-80" />
@@ -94,6 +97,14 @@ export default function LandingPage() {
             >
               VIEW COMMAND CENTRE
             </Link>
+            <button
+              type="button"
+              onClick={openStory}
+              className="inline-flex items-center gap-2 px-4 py-3 rounded-md text-xs font-semibold tracking-wider uppercase bg-[#F8F6F0] border border-[#E5E0D5] text-[#3A3028] hover:border-[#D9B061] transition-all cursor-pointer"
+            >
+              <PlayCircle className="h-4 w-4 text-[#B88A44]" />
+              WATCH 3D STORY
+            </button>
           </div>
 
           {/* Discreet Official Dataset Facts */}
