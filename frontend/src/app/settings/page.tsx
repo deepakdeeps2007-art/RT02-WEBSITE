@@ -105,7 +105,7 @@ export default function SettingsStatusPage() {
         )}
 
         {!health ? (
-          <div className="h-40 rounded-lg bg-[#FFFFFF] border border-[#E8EDE9] animate-pulse" />
+          <div className="h-40 rounded-lg bg-[#FFFFFF] border border-[#E7E2D8] animate-pulse" />
         ) : (
           <>
             <SystemCore3D modules={modules} />
@@ -127,7 +127,7 @@ export default function SettingsStatusPage() {
                 icon={<ShieldCheck className="h-5 w-5 text-[#D9B061]" />}
                 label="ML Model & Calibration"
                 value={health.model_trained && health.model_calibrated ? "Trained & Calibrated" : "Pending"}
-                accent="text-[#B99552]"
+                accent="text-[#5B4632]"
               />
               <StatusCard
                 icon={<CheckCircle2 className="h-5 w-5 text-[#C18A35]" />}
@@ -195,7 +195,7 @@ function StatusCard({
 
 function ConfigRow({ label, value }: { label: string; value: string }) {
   return (
-    <div className="p-3.5 rounded-lg bg-[#F8F8F4] border border-[#E8EDE9] flex justify-between gap-3">
+    <div className="p-3.5 rounded-lg bg-[#F8F8F4] border border-[#E7E2D8] flex justify-between gap-3">
       <span className="text-[#69716D]">{label}</span>
       <span className="font-mono font-semibold text-[#171717] text-right">{value}</span>
     </div>

@@ -52,7 +52,7 @@ export function DataUniverse3D({ entities }: { entities: DatasetEntity[] }) {
                 new THREE.Vector3(...entities[0].pos),
                 new THREE.Vector3(...ent.pos),
               ]);
-              g.add(new THREE.Line(lineGeo, new THREE.LineBasicMaterial({ color: 0xb99552, transparent: true, opacity: 0.65 })));
+              g.add(new THREE.Line(lineGeo, new THREE.LineBasicMaterial({ color: 0x5b4632, transparent: true, opacity: 0.6 })));
             }
           });
 

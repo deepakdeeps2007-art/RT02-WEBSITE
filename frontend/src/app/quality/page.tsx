@@ -65,14 +65,14 @@ export default function ProductQualityPage() {
               <h2 className="font-serif text-xl font-semibold text-[#171717]">
                 Official RT-02 Top-5 Size-Chart Correction Targets (Test Period Jul–Sep 2026)
               </h2>
-              <span className="font-mono text-xs px-2.5 py-1 rounded bg-[#F8F8F4] text-[#171717] border border-[#E5D1A8]">
+              <span className="font-mono text-xs px-2.5 py-1 rounded bg-[#F8F8F4] text-[#171717] border border-[#F4D9A0]">
                 R2_size_chart_top5.csv
               </span>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
               {top5.map((t) => (
-                <div key={t.product_id} className="p-3.5 rounded-lg bg-[#F8F8F4] border border-[#E5D1A8] flex flex-col gap-1">
-                  <span className="font-mono text-[10px] text-[#B99552] font-bold">RANK #{t.rank}</span>
+                <div key={t.product_id} className="p-3.5 rounded-lg bg-[#F8F8F4] border border-[#F4D9A0] flex flex-col gap-1">
+                  <span className="font-mono text-[10px] text-[#5B4632] font-bold">RANK #{t.rank}</span>
                   <span className="font-mono text-sm font-bold text-[#171717]">{t.product_id}</span>
                   <span className="text-[11px] text-[#69716D]">Highest predicted genuine fit burden</span>
                 </div>
@@ -82,10 +82,10 @@ export default function ProductQualityPage() {
         )}
 
         {!data ? (
-          <div className="h-48 rounded-lg bg-[#FFFFFF] border border-[#E8EDE9] animate-pulse" />
+          <div className="h-48 rounded-lg bg-[#FFFFFF] border border-[#E7E2D8] animate-pulse" />
         ) : (
           <>
-            <div className="rounded-lg border border-[#E5D1A8] bg-[#F8F8F4] p-4 text-xs text-[#69716D]">
+            <div className="rounded-lg border border-[#F4D9A0] bg-[#F8F8F4] p-4 text-xs text-[#69716D]">
               <strong className="text-[#171717]">Statistical Note:</strong> {data.disclaimer}
             </div>
 
@@ -111,13 +111,13 @@ export default function ProductQualityPage() {
             )}
 
             <div className="luxury-panel rounded-lg overflow-hidden">
-              <div className="p-4 border-b border-[#E8EDE9] flex items-center gap-2">
+              <div className="p-4 border-b border-[#E7E2D8] flex items-center gap-2">
                 <PackageCheck className="h-5 w-5 text-[#D9B061]" />
                 <h2 className="font-serif text-xl font-semibold text-[#171717]">Catalogue Return Breakdown (Synthetic Store)</h2>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
-                  <thead className="bg-[#F8F8F4] border-b border-[#E8EDE9] text-[#69716D] uppercase font-mono text-[10px]">
+                  <thead className="bg-[#F8F8F4] border-b border-[#E7E2D8] text-[#69716D] uppercase font-mono text-[10px]">
                     <tr>
                       <th className="py-3 px-4">Product (SKU)</th>
                       <th className="py-3 px-4">Category</th>
@@ -128,7 +128,7 @@ export default function ProductQualityPage() {
                       <th className="py-3 px-4">Recommended Action</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E8EDE9]">
+                  <tbody className="divide-y divide-[#E7E2D8]">
                     {data.products.map((p) => (
                       <tr key={p.sku} className="hover:bg-[#F8F8F4]">
                         <td className="py-3 px-4">

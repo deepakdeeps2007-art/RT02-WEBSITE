@@ -67,33 +67,33 @@ export function NeuralReactor3D() {
           const brainOuter = new THREE.Mesh(brainOuterGeo, brainOuterMat);
           chamber.add(brainOuter);
 
-          // Matte charcoal geometric core
+          // Charcoal black central core
           const brainInnerGeo = new THREE.OctahedronGeometry(0.72, 1);
           const brainInnerMat = new THREE.MeshStandardMaterial({
-            color: 0x252725,
-            roughness: 0.45,
+            color: 0x171717,
+            roughness: 0.4,
             metalness: 0.35,
             wireframe: true,
           });
           const brainInner = new THREE.Mesh(brainInnerGeo, brainInnerMat);
           chamber.add(brainInner);
 
-          // Fine champagne-gold interconnected vertices
+          // Mocha brown structural vertices
           const ptsGeo = new THREE.BufferGeometry();
           ptsGeo.setAttribute("position", brainOuterGeo.attributes.position.clone());
           const ptsMat = new THREE.PointsMaterial({
-            color: 0x171717,
+            color: 0x5b4632,
             size: isMobile ? 0.08 : 0.065,
             transparent: true,
-            opacity: 0.88,
+            opacity: 0.9,
           });
           chamber.add(new THREE.Points(ptsGeo, ptsMat));
 
-          // 3 Metallic orbital rings (Champagne Gold, Muted Gold, Dark Charcoal)
+          // 3 Metallic orbital rings (Pale Champagne, Mocha Brown, Champagne Gold)
           const ringSpecs = [
-            { r: 1.88, color: 0xd9b061, rx: 1.15, ry: 0.25, opacity: 0.85 },
-            { r: 2.15, color: 0x252725, rx: -0.78, ry: 0.72, opacity: 0.45 },
-            { r: 2.4, color: 0xb99552, rx: 0.42, ry: -1.05, opacity: 0.6 },
+            { r: 1.88, color: 0xf4d9a0, rx: 1.15, ry: 0.25, opacity: 0.9 },
+            { r: 2.15, color: 0x5b4632, rx: -0.78, ry: 0.72, opacity: 0.5 },
+            { r: 2.4, color: 0xd9b061, rx: 0.42, ry: -1.05, opacity: 0.75 },
           ];
           const rings: THREE.Mesh[] = [];
           ringSpecs.forEach((s) => {
@@ -128,7 +128,7 @@ export function NeuralReactor3D() {
             [-2.0, 0.5, 0.6],
             [0.3, -1.75, 0.8],
           ];
-          const nodeColors = [0x171717, 0xd9b061, 0xb99552, 0x278768];
+          const nodeColors = [0x171717, 0xd9b061, 0x5b4632, 0x278768];
           const nodeMeshes: THREE.Mesh[] = [];
 
           REACTOR_SUBSYSTEMS.forEach((sub, idx) => {
@@ -193,11 +193,11 @@ export function NeuralReactor3D() {
 
       <div className="luxury-panel rounded-lg p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">
         <div>
-          <span className="font-mono text-[#B99552] font-semibold">{active.label}</span>
+          <span className="font-mono text-[#5B4632] font-semibold">{active.label}</span>
           <span className="mx-2 text-[#69716D]">·</span>
           <span className="text-[#171717]">{active.desc}</span>
         </div>
-        <span className="font-mono text-[11px] px-2.5 py-0.5 rounded bg-[#F8F8F4] border border-[#E5D1A8] text-[#171717]">
+        <span className="font-mono text-[11px] px-2.5 py-0.5 rounded bg-[#F8F8F4] border border-[#F4D9A0] text-[#5B4632]">
           {active.metric}
         </span>
       </div>

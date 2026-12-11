@@ -35,7 +35,7 @@ export function FairnessLab3D({ stations }: { stations: FairnessStationData[] })
           const g = new THREE.Group();
           root.add(g);
 
-          const base = new THREE.GridHelper(6.6, 12, 0xd9b061, 0xd8dfd9);
+          const base = new THREE.GridHelper(6.6, 12, 0xd9b061, 0xe7e2d8);
           base.position.y = -1.25;
           g.add(base);
 
@@ -61,7 +61,7 @@ export function FairnessLab3D({ stations }: { stations: FairnessStationData[] })
 
             const barB = new THREE.Mesh(
               new THREE.BoxGeometry(0.5, hB, 0.5),
-              new THREE.MeshStandardMaterial({ color: 0x252725, roughness: 0.45, metalness: 0.3 })
+              new THREE.MeshStandardMaterial({ color: 0x5b4632, roughness: 0.4, metalness: 0.3 })
             );
             barB.position.set(0.32, -1.25 + hB / 2, 0);
             barB.userData.nodeId = st.id;

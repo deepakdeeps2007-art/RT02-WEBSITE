@@ -193,14 +193,14 @@ export default function EvaluationPage() {
                   Official RT-02 Chronological Validation ({official.official_model_version})
                 </h2>
               </div>
-              <span className="font-mono text-[11px] font-medium px-2.5 py-1 rounded border border-[#E5D1A8] bg-[#F8F8F4] text-[#171717]">
+              <span className="font-mono text-[11px] font-medium px-2.5 py-1 rounded border border-[#F4D9A0] bg-[#F8F8F4] text-[#171717]">
                 {official.official_dataset.validation_period}
               </span>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
               {stations.map((st) => (
-                <div key={st.id} className="p-3.5 rounded-lg bg-[#F8F8F4] border border-[#E8EDE9]">
+                <div key={st.id} className="p-3.5 rounded-lg bg-[#F8F8F4] border border-[#E7E2D8]">
                   <div className="font-mono text-[10px] uppercase tracking-wider text-[#69716D]">{st.label}</div>
                   <div className="mt-1 text-lg font-bold font-mono tabular-nums" style={{ color: st.hex }}>
                     {st.value}
@@ -218,7 +218,7 @@ export default function EvaluationPage() {
           </div>
         )}
 
-        <div className="rounded-lg border border-[#E5D1A8] bg-[#F8F8F4] p-3.5 text-xs text-[#252725]">
+        <div className="rounded-lg border border-[#F4D9A0] bg-[#F8F8F4] p-3.5 text-xs text-[#252725]">
           <strong className="text-[#C18A35]">Interactive Threshold Simulator (Synthetic Demo Split):</strong> Metrics
           below are computed on the local <strong className="font-mono">held-out synthetic test split</strong>. These
           are <strong>not</strong> real-world retailer results or the official 60,000-record dataset.
@@ -243,7 +243,7 @@ export default function EvaluationPage() {
                 setApproveThresh(0.22);
                 setEscalateThresh(0.58);
               }}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#E8EDE9] bg-[#F8F8F4] text-xs font-medium text-[#171717] hover:border-[#D9B061] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#E7E2D8] bg-[#F8F8F4] text-xs font-medium text-[#171717] hover:border-[#D9B061] transition-colors"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               Reset Defaults
@@ -251,7 +251,7 @@ export default function EvaluationPage() {
           </div>
 
           <div className="grid md:grid-cols-2 gap-6 pt-1">
-            <div className="p-3.5 rounded-lg bg-[#F8F8F4] border border-[#E8EDE9]">
+            <div className="p-3.5 rounded-lg bg-[#F8F8F4] border border-[#E7E2D8]">
               <div className="flex justify-between text-xs font-medium mb-2 text-[#171717]">
                 <span>Auto-Approve Ceiling</span>
                 <span className="font-mono text-[#278768] font-semibold">
@@ -269,7 +269,7 @@ export default function EvaluationPage() {
               />
             </div>
 
-            <div className="p-3.5 rounded-lg bg-[#F8F8F4] border border-[#E8EDE9]">
+            <div className="p-3.5 rounded-lg bg-[#F8F8F4] border border-[#E7E2D8]">
               <div className="flex justify-between text-xs font-medium mb-2 text-[#171717]">
                 <span>Escalate Floor</span>
                 <span className="font-mono text-[#C34D4D] font-semibold">
@@ -290,13 +290,13 @@ export default function EvaluationPage() {
         </div>
 
         {!data ? (
-          <div className="h-48 rounded-lg bg-[#FFFFFF] border border-[#E8EDE9] animate-pulse" />
+          <div className="h-48 rounded-lg bg-[#FFFFFF] border border-[#E7E2D8] animate-pulse" />
         ) : (
           <>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               <MetricBox label="Cost-Weighted Accuracy" value={`${(data.metrics.cost_weighted_accuracy * 100).toFixed(2)}%`} accent="text-[#278768]" />
               <MetricBox label="False-Positive Rate (Wrong Block)" value={`${(data.metrics.fpr * 100).toFixed(2)}%`} accent="text-[#278768]" />
-              <MetricBox label="ROC-AUC / PR-AUC" value={`${data.metrics.roc_auc.toFixed(3)} / ${data.metrics.pr_auc.toFixed(3)}`} accent="text-[#B99552]" />
+              <MetricBox label="ROC-AUC / PR-AUC" value={`${data.metrics.roc_auc.toFixed(3)} / ${data.metrics.pr_auc.toFixed(3)}`} accent="text-[#5B4632]" />
               <MetricBox label="Macro F1 Score" value={data.metrics.macro_f1.toFixed(4)} />
               <MetricBox label="Escalation Precision / Recall" value={`${(data.metrics.precision_abusive * 100).toFixed(1)}% / ${(data.metrics.recall_abusive * 100).toFixed(1)}%`} />
               <MetricBox label="Intercept Recall (w/ Inspect)" value={`${(data.metrics.recall_with_inspect * 100).toFixed(2)}%`} accent="text-[#C18A35]" />
@@ -311,7 +311,7 @@ export default function EvaluationPage() {
                 </h2>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs border-collapse">
-                    <thead className="bg-[#F8F8F4] border-b border-[#E8EDE9] font-mono text-[10px] text-[#69716D] uppercase">
+                    <thead className="bg-[#F8F8F4] border-b border-[#E7E2D8] font-mono text-[10px] text-[#69716D] uppercase">
                       <tr>
                         <th className="py-2.5 px-3">Language</th>
                         <th className="py-2.5 px-3">Samples</th>
@@ -321,14 +321,14 @@ export default function EvaluationPage() {
                         <th className="py-2.5 px-3">Macro F1</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#E8EDE9]">
+                    <tbody className="divide-y divide-[#E7E2D8]">
                       {data.language_segmented.map((row) => (
                         <tr key={row.language} className="hover:bg-[#F8F8F4]">
                           <td className="py-2.5 px-3 font-semibold text-[#171717]">{row.language}</td>
                           <td className="py-2.5 px-3 font-mono text-[#69716D]">{row.sample_count}</td>
                           <td className="py-2.5 px-3 font-mono font-semibold text-[#278768]">{(row.cost_weighted_accuracy * 100).toFixed(2)}%</td>
                           <td className="py-2.5 px-3 font-mono text-[#171717]">{(row.fpr * 100).toFixed(2)}%</td>
-                          <td className="py-2.5 px-3 font-mono text-[#B99552]">{(row.recall_with_inspect * 100).toFixed(1)}%</td>
+                          <td className="py-2.5 px-3 font-mono text-[#5B4632]">{(row.recall_with_inspect * 100).toFixed(1)}%</td>
                           <td className="py-2.5 px-3 font-mono text-[#171717]">{row.macro_f1.toFixed(4)}</td>
                         </tr>
                       ))}
@@ -342,13 +342,13 @@ export default function EvaluationPage() {
               <div className="luxury-panel rounded-xl p-5 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h2 className="font-serif text-xl font-semibold text-[#171717]">Model Comparison Benchmark</h2>
-                  <span className="font-mono text-[11px] px-2.5 py-0.5 rounded bg-[#F8F8F4] border border-[#E5D1A8] text-[#171717]">
+                  <span className="font-mono text-[11px] px-2.5 py-0.5 rounded bg-[#F8F8F4] border border-[#F4D9A0] text-[#171717]">
                     Active: {data.model_version || "v2.0-hybrid-logreg"}
                   </span>
                 </div>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs border-collapse">
-                    <thead className="bg-[#F8F8F4] border-b border-[#E8EDE9] font-mono text-[10px] text-[#69716D] uppercase">
+                    <thead className="bg-[#F8F8F4] border-b border-[#E7E2D8] font-mono text-[10px] text-[#69716D] uppercase">
                       <tr>
                         <th className="py-2.5 px-3">Model</th>
                         <th className="py-2.5 px-3">Cost-Weighted Acc</th>
@@ -359,7 +359,7 @@ export default function EvaluationPage() {
                         <th className="py-2.5 px-3">PR-AUC</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#E8EDE9]">
+                    <tbody className="divide-y divide-[#E7E2D8]">
                       {Object.entries(data.model_comparison).map(([name, m]) => (
                         <tr key={name} className="hover:bg-[#F8F8F4]">
                           <td className="py-2.5 px-3 font-semibold text-[#171717]">{name}</td>
@@ -367,7 +367,7 @@ export default function EvaluationPage() {
                           <td className="py-2.5 px-3 font-mono text-[#171717]">{(m.raw_accuracy * 100).toFixed(2)}%</td>
                           <td className="py-2.5 px-3 font-mono text-[#171717]">{(m.fpr * 100).toFixed(2)}%</td>
                           <td className="py-2.5 px-3 font-mono text-[#171717]">{m.macro_f1.toFixed(4)}</td>
-                          <td className="py-2.5 px-3 font-mono text-[#B99552]">{m.roc_auc.toFixed(4)}</td>
+                          <td className="py-2.5 px-3 font-mono text-[#5B4632]">{m.roc_auc.toFixed(4)}</td>
                           <td className="py-2.5 px-3 font-mono text-[#252725]">{m.pr_auc.toFixed(4)}</td>
                         </tr>
                       ))}
@@ -397,7 +397,7 @@ export default function EvaluationPage() {
                       {data.metrics.confusion_matrix.inspect_genuine} / {data.metrics.confusion_matrix.inspect_abusive}
                     </div>
                   </div>
-                  <div className="p-3.5 rounded-lg bg-[#F8F8F4] border border-[#E5D1A8]">
+                  <div className="p-3.5 rounded-lg bg-[#F8F8F4] border border-[#F4D9A0]">
                     <div className="text-[#69716D]">Abusive → ESCALATE / Missed</div>
                     <div className="mt-1 text-xl font-bold font-mono text-[#171717]">
                       {data.metrics.confusion_matrix.true_positive_escalate} / {data.metrics.confusion_matrix.false_negative_missed_fraud}
@@ -417,13 +417,13 @@ export default function EvaluationPage() {
                 <div className="h-56">
                   <ResponsiveContainer width="100%" height="100%">
                     <LineChart data={data.metrics.calibration_bins}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#E8EDE9" />
+                      <CartesianGrid strokeDasharray="3 3" stroke="#E7E2D8" />
                       <XAxis dataKey="bin" tick={{ fontSize: 11, fill: "#69716D" }} />
                       <YAxis tick={{ fontSize: 11, fill: "#69716D" }} domain={[0, 1]} />
                       <Tooltip
                         contentStyle={{
                           backgroundColor: "#FFFFFF",
-                          border: "1px solid #E5D1A8",
+                          border: "1px solid #F4D9A0",
                           borderRadius: "8px",
                           color: "#171717",
                           fontSize: "12px",

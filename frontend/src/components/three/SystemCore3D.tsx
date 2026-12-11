@@ -63,7 +63,7 @@ export function SystemCore3D({ modules }: { modules: SystemModuleInfo[] }) {
               new THREE.Vector3(0, 0, 0),
               new THREE.Vector3(x, y, z),
             ]);
-            g.add(new THREE.Line(lineGeo, new THREE.LineBasicMaterial({ color: 0x69716d, transparent: true, opacity: 0.5 })));
+            g.add(new THREE.Line(lineGeo, new THREE.LineBasicMaterial({ color: 0x5b4632, transparent: true, opacity: 0.5 })));
           });
 
           return {

@@ -105,7 +105,7 @@ const DECISION_COLORS: Record<string, string> = {
 
 const TOOLTIP_STYLE = {
   backgroundColor: "#FFFFFF",
-  border: "1px solid #E5D1A8",
+  border: "1px solid #F4D9A0",
   borderRadius: "8px",
   color: "#171717",
   fontSize: "12px",
@@ -183,12 +183,12 @@ export default function DashboardPage() {
               DB: <strong className="text-[#171717]">{health?.database_dialect?.toUpperCase() || "SQLITE"}</strong>
             </span>
             {official?.validation_score && (
-              <span className="font-mono text-[#B99552]">
+              <span className="font-mono text-[#5B4632]">
                 Official Val Primary Score: <strong className="text-[#171717]">{official.validation_score.primary_score.toFixed(4)}</strong> (Savings: {(official.validation_score.components.savings * 100).toFixed(1)}%)
               </span>
             )}
           </div>
-          <Link href="/evaluation" className="font-mono text-[11px] text-[#B99552] hover:text-[#171717] inline-flex items-center gap-1">
+          <Link href="/evaluation" className="font-mono text-[11px] text-[#5B4632] hover:text-[#171717] inline-flex items-center gap-1">
             Official Benchmarks <ArrowRight className="h-3 w-3" />
           </Link>
         </div>
@@ -253,7 +253,7 @@ export default function DashboardPage() {
         {loading || !data ? (
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             {Array.from({ length: 8 }).map((_, i) => (
-              <div key={i} className="h-24 rounded-lg bg-[#FFFFFF] border border-[#E8EDE9] animate-pulse" />
+              <div key={i} className="h-24 rounded-lg bg-[#FFFFFF] border border-[#E7E2D8] animate-pulse" />
             ))}
           </div>
         ) : (
@@ -266,7 +266,7 @@ export default function DashboardPage() {
               <KpiCard icon={<ShieldAlert className="h-4 w-4 text-[#C34D4D]" />} label="Escalated for Review" value={(data.kpis.escalated ?? 0).toLocaleString()} sub="High calibrated risk" accent="#C34D4D" />
               <KpiCard icon={<Activity className="h-4 w-4 text-[#252725]" />} label="Potentially Abusive" value={(data.kpis.potentially_abusive ?? 0).toLocaleString()} sub="Flagged for human check" accent="#252725" />
               <KpiCard icon={<ShieldCheck className="h-4 w-4 text-[#278768]" />} label="Genuine Grievance Rate" value={`${(data.kpis.genuine_grievance_rate ?? 0).toFixed(1)}%`} accent="#278768" />
-              <KpiCard icon={<Clock className="h-4 w-4 text-[#B99552]" />} label="Avg Review Time" value={`${data.kpis.avg_review_time_sec ?? 0}s`} accent="#B99552" />
+              <KpiCard icon={<Clock className="h-4 w-4 text-[#5B4632]" />} label="Avg Review Time" value={`${data.kpis.avg_review_time_sec ?? 0}s`} accent="#B99552" />
               <KpiCard icon={<ShieldCheck className="h-4 w-4 text-[#D9B061]" />} label="False-Positive Monitor" value={`${(data.kpis.false_positive_rate_pct ?? 0).toFixed(2)}%`} sub="10:1 cost safeguard" accent="#D9B061" />
             </div>
 
@@ -277,7 +277,7 @@ export default function DashboardPage() {
                 <div className="h-64">
                   <ResponsiveContainer width="100%" height="100%">
                     <LineChart data={data.daily_trend || []}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#E8EDE9" />
+                      <CartesianGrid strokeDasharray="3 3" stroke="#E7E2D8" />
                       <XAxis dataKey="date" tick={{ fontSize: 11, fill: "#69716D" }} tickFormatter={(v) => String(v).slice(5)} />
                       <YAxis tick={{ fontSize: 11, fill: "#69716D" }} />
                       <Tooltip contentStyle={TOOLTIP_STYLE} />
@@ -313,7 +313,7 @@ export default function DashboardPage() {
                 <div className="h-64">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={data.category_patterns || []}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#E8EDE9" />
+                      <CartesianGrid strokeDasharray="3 3" stroke="#E7E2D8" />
                       <XAxis dataKey="category" tick={{ fontSize: 11, fill: "#69716D" }} />
                       <YAxis tick={{ fontSize: 11, fill: "#69716D" }} />
                       <Tooltip contentStyle={TOOLTIP_STYLE} />
@@ -328,7 +328,7 @@ export default function DashboardPage() {
                 <div className="h-64">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={data.risk_distribution || []}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#E8EDE9" />
+                      <CartesianGrid strokeDasharray="3 3" stroke="#E7E2D8" />
                       <XAxis dataKey="bucket" tick={{ fontSize: 11, fill: "#69716D" }} />
                       <YAxis tick={{ fontSize: 11, fill: "#69716D" }} />
                       <Tooltip contentStyle={TOOLTIP_STYLE} />
@@ -345,9 +345,9 @@ export default function DashboardPage() {
                 <h2 className="font-heading text-base font-semibold text-[#171717]">Grievance Categories</h2>
                 <div className="space-y-2">
                   {(data.reason_distribution || []).map((g) => (
-                    <div key={g.key} className="flex items-center justify-between text-xs p-2.5 rounded bg-[#F8F8F4] border border-[#E8EDE9]">
+                    <div key={g.key} className="flex items-center justify-between text-xs p-2.5 rounded bg-[#F8F8F4] border border-[#E7E2D8]">
                       <span className="text-[#171717]">{g.reason}</span>
-                      <span className="font-mono font-semibold text-[#B99552]">{g.count}</span>
+                      <span className="font-mono font-semibold text-[#5B4632]">{g.count}</span>
                     </div>
                   ))}
                 </div>
@@ -357,7 +357,7 @@ export default function DashboardPage() {
                 <h2 className="font-heading text-base font-semibold text-[#171717]">Complaint Language Mix</h2>
                 <div className="space-y-2">
                   {(data.language_distribution || []).map((lang) => (
-                    <div key={lang.language} className="flex items-center justify-between text-xs p-2.5 rounded bg-[#F8F8F4] border border-[#E8EDE9]">
+                    <div key={lang.language} className="flex items-center justify-between text-xs p-2.5 rounded bg-[#F8F8F4] border border-[#E7E2D8]">
                       <span className="text-[#171717]">{lang.language}</span>
                       <span className="font-mono font-semibold text-[#252725]">{lang.count}</span>
                     </div>
@@ -368,7 +368,7 @@ export default function DashboardPage() {
               <div className="luxury-panel rounded-lg p-5 space-y-3">
                 <div className="flex items-center justify-between">
                   <h2 className="font-heading text-base font-semibold text-[#171717]">Pending Inspections</h2>
-                  <Link href="/returns?decision=INSPECT" className="font-mono text-[11px] text-[#B99552] hover:text-[#171717]">
+                  <Link href="/returns?decision=INSPECT" className="font-mono text-[11px] text-[#5B4632] hover:text-[#171717]">
                     View all
                   </Link>
                 </div>
@@ -377,7 +377,7 @@ export default function DashboardPage() {
                     <Link
                       key={item.request_code}
                       href={`/returns/${item.request_code}`}
-                      className="flex items-center justify-between text-xs p-2.5 rounded bg-[#F8F8F4] border border-[#E8EDE9] hover:border-[#D9B061] transition-colors"
+                      className="flex items-center justify-between text-xs p-2.5 rounded bg-[#F8F8F4] border border-[#E7E2D8] hover:border-[#D9B061] transition-colors"
                     >
                       <div>
                         <span className="font-mono font-semibold text-[#171717]">{item.request_code}</span>
@@ -399,7 +399,7 @@ export default function DashboardPage() {
                     Select any benchmark scenario below to inspect multilingual NLP, calibrated P(abusive), and 3-way routing.
                   </p>
                 </div>
-                <Link href="/analysis" className="font-mono text-xs text-[#B99552] hover:text-[#171717] inline-flex items-center gap-1">
+                <Link href="/analysis" className="font-mono text-xs text-[#5B4632] hover:text-[#171717] inline-flex items-center gap-1">
                   Open Live Analyzer <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
@@ -408,17 +408,17 @@ export default function DashboardPage() {
                   <Link
                     key={d.request_code}
                     href={`/returns/${d.request_code}`}
-                    className="rounded-lg bg-[#F8F8F4] border border-[#E8EDE9] p-4 hover:border-[#D9B061] transition-all flex flex-col justify-between gap-3"
+                    className="rounded-lg bg-[#F8F8F4] border border-[#E7E2D8] p-4 hover:border-[#D9B061] transition-all flex flex-col justify-between gap-3"
                   >
                     <div className="space-y-1.5">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono text-[10px] text-[#B99552] font-semibold">{d.request_code}</span>
+                        <span className="font-mono text-[10px] text-[#5B4632] font-semibold">{d.request_code}</span>
                         <DecisionBadge decision={d.decision} />
                       </div>
                       <div className="text-sm font-semibold text-[#171717]">{d.demo_scenario}</div>
                       <p className="text-xs text-[#69716D] italic line-clamp-2">&ldquo;{d.reason_text}&rdquo;</p>
                     </div>
-                    <div className="flex items-center justify-between text-[11px] font-mono text-[#69716D] pt-2 border-t border-[#E8EDE9]">
+                    <div className="flex items-center justify-between text-[11px] font-mono text-[#69716D] pt-2 border-t border-[#E7E2D8]">
                       <span className="truncate">{d.detected_language}</span>
                       <span className="text-[#171717] font-semibold shrink-0">{(d.calibrated_probability * 100).toFixed(1)}% P(abusive)</span>
                     </div>
@@ -478,7 +478,7 @@ function FilterSelect({
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full rounded-md bg-[#F8F8F4] border border-[#E8EDE9] px-2.5 py-1.5 text-xs text-[#171717] focus:outline-none focus:border-[#D9B061]"
+        className="w-full rounded-md bg-[#F8F8F4] border border-[#E7E2D8] px-2.5 py-1.5 text-xs text-[#171717] focus:outline-none focus:border-[#D9B061]"
       >
         {options.map(([val, text]) => (
           <option key={val} value={val}>

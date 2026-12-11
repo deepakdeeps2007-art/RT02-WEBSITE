@@ -24,7 +24,7 @@ const STAGES = [
     id: "engineering",
     title: "3. Feature Engineering",
     icon: Sliders,
-    color: "#B99552",
+    color: "#5B4632",
     summary: "Combines 11+ structured behavioural signals with multilingual grievance patterns.",
     detail: "Constructs interaction features (e.g., high value + COD + prior return rate) while guarding new customers.",
   },
@@ -62,14 +62,14 @@ export function NeuralFlowPipeline() {
     <div className="luxury-panel rounded-xl p-5 sm:p-6 space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <span className="font-mono text-[11px] uppercase tracking-widest text-[#B99552]">
+          <span className="font-mono text-[11px] uppercase tracking-widest text-[#5B4632]">
             Interactive Architecture Flow
           </span>
           <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#171717] mt-1">
             Return Intelligence Pipeline
           </h3>
         </div>
-        <span className="font-mono text-[11px] text-[#252725] bg-[#F8F8F4] border border-[#E5D1A8] px-3 py-1 rounded-full">
+        <span className="font-mono text-[11px] text-[#5B4632] bg-[#F8F8F4] border border-[#F4D9A0] px-3 py-1 rounded-full">
           Click any node to inspect
         </span>
       </div>
@@ -85,8 +85,8 @@ export function NeuralFlowPipeline() {
                 onClick={() => setActiveId(stage.id)}
                 className={`w-full text-left rounded-lg p-3.5 transition-all border flex flex-col justify-between cursor-pointer ${
                   isSelected
-                    ? "bg-[#F8F8F4] border-[#D9B061] shadow-[0_4px_16px_rgba(217,176,97,0.16)]"
-                    : "bg-[#FFFFFF] border-[#E8EDE9] hover:border-[#E5D1A8]"
+                    ? "bg-[#F8F8F4] border-[#D9B061] shadow-[0_4px_16px_rgba(91,70,50,0.1)]"
+                    : "bg-[#FFFFFF] border-[#E7E2D8] hover:border-[#F4D9A0]"
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
@@ -115,14 +115,14 @@ export function NeuralFlowPipeline() {
                 </div>
               </button>
               {idx < STAGES.length - 1 && (
-                <ArrowRight className="hidden lg:block h-4 w-4 text-[#B99552] shrink-0 self-center -mx-2 z-10" />
+                <ArrowRight className="hidden lg:block h-4 w-4 text-[#5B4632] shrink-0 self-center -mx-2 z-10" />
               )}
             </div>
           );
         })}
       </div>
 
-      <div className="rounded-lg bg-[#F8F8F4] border border-[#E5D1A8] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="rounded-lg bg-[#F8F8F4] border border-[#F4D9A0] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <div className="font-mono text-xs uppercase tracking-wider font-semibold" style={{ color: active.color }}>
             ACTIVE NODE // {active.title}

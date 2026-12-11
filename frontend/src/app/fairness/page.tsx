@@ -110,8 +110,8 @@ export default function FairnessPage() {
             </div>
             <div className="grid md:grid-cols-3 gap-4 text-xs">
               {Object.entries(official.validation_score.fairness).map(([k, v]) => (
-                <div key={k} className="p-3.5 rounded bg-[#F8F8F4] border border-[#E8EDE9] space-y-1.5">
-                  <div className="font-mono text-[11px] text-[#B99552] font-semibold uppercase">{k.replace(/_/g, " ")}</div>
+                <div key={k} className="p-3.5 rounded bg-[#F8F8F4] border border-[#E7E2D8] space-y-1.5">
+                  <div className="font-mono text-[11px] text-[#5B4632] font-semibold uppercase">{k.replace(/_/g, " ")}</div>
                   <div className="text-[#171717]">
                     {v.group_a}: <strong>{(v.flag_rate_a * 100).toFixed(2)}%</strong> ({v.flagged_a}/{v.n_genuine_a})
                   </div>
@@ -128,7 +128,7 @@ export default function FairnessPage() {
         )}
 
         {!data ? (
-          <div className="h-48 rounded-lg bg-[#FFFFFF] border border-[#E8EDE9] animate-pulse" />
+          <div className="h-48 rounded-lg bg-[#FFFFFF] border border-[#E7E2D8] animate-pulse" />
         ) : (
           <>
             <div className="luxury-panel rounded-lg p-5 space-y-3">
@@ -157,13 +157,13 @@ export default function FairnessPage() {
               <div className="h-64">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={chartData}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#E8EDE9" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#E7E2D8" />
                     <XAxis dataKey="group" tick={{ fontSize: 10, fill: "#69716D" }} />
                     <YAxis tick={{ fontSize: 11, fill: "#69716D" }} domain={[0, 10]} />
                     <Tooltip
                       contentStyle={{
                         backgroundColor: "#FFFFFF",
-                        border: "1px solid #E5D1A8",
+                        border: "1px solid #F4D9A0",
                         borderRadius: "8px",
                         color: "#171717",
                         fontSize: "12px",
@@ -199,7 +199,7 @@ function GroupCard({ title, groups }: { title: string; groups: FairnessGroup[] }
       <h3 className="font-serif text-lg font-semibold text-[#171717]">{title}</h3>
       <div className="space-y-2.5">
         {groups.map((g) => (
-          <div key={g.group} className="p-3 rounded-lg bg-[#F8F8F4] border border-[#E8EDE9] text-xs space-y-1.5">
+          <div key={g.group} className="p-3 rounded-lg bg-[#F8F8F4] border border-[#E7E2D8] text-xs space-y-1.5">
             <div className="flex justify-between font-semibold text-[#171717]">
               <span>{g.group}</span>
               <span className="font-mono text-[#69716D]">n={g.count}</span>
@@ -207,7 +207,7 @@ function GroupCard({ title, groups }: { title: string; groups: FairnessGroup[] }
             <div className="grid grid-cols-3 gap-2 text-[11px] font-mono">
               <div>FPR: <strong className="text-[#278768]">{(g.fpr * 100).toFixed(1)}%</strong></div>
               <div>Prec: <strong className="text-[#171717]">{(g.precision * 100).toFixed(0)}%</strong></div>
-              <div>Rec: <strong className="text-[#B99552]">{(g.recall * 100).toFixed(0)}%</strong></div>
+              <div>Rec: <strong className="text-[#5B4632]">{(g.recall * 100).toFixed(0)}%</strong></div>
             </div>
           </div>
         ))}

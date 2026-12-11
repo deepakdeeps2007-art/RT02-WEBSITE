@@ -90,7 +90,7 @@ export default function ReturnsListPage() {
                 setPage(1);
               }}
               placeholder="Search Return ID, Customer, Product, or Reason..."
-              className="w-full pl-9 pr-3 py-2 text-xs bg-[#F8F8F4] border border-[#E8EDE9] rounded-md text-[#171717] placeholder:text-[#69716D] focus:outline-none focus:border-[#D9B061]"
+              className="w-full pl-9 pr-3 py-2 text-xs bg-[#F8F8F4] border border-[#E7E2D8] rounded-md text-[#171717] placeholder:text-[#69716D] focus:outline-none focus:border-[#D9B061]"
             />
           </div>
 
@@ -100,7 +100,7 @@ export default function ReturnsListPage() {
               setDecision(e.target.value);
               setPage(1);
             }}
-            className="bg-[#F8F8F4] border border-[#E8EDE9] rounded-md px-3 py-2 text-xs text-[#171717] focus:outline-none focus:border-[#D9B061]"
+            className="bg-[#F8F8F4] border border-[#E7E2D8] rounded-md px-3 py-2 text-xs text-[#171717] focus:outline-none focus:border-[#D9B061]"
           >
             <option value="ALL">All Decisions</option>
             <option value="AUTO-APPROVE">AUTO-APPROVE</option>
@@ -114,7 +114,7 @@ export default function ReturnsListPage() {
               setCategory(e.target.value);
               setPage(1);
             }}
-            className="bg-[#F8F8F4] border border-[#E8EDE9] rounded-md px-3 py-2 text-xs text-[#171717] focus:outline-none focus:border-[#D9B061]"
+            className="bg-[#F8F8F4] border border-[#E7E2D8] rounded-md px-3 py-2 text-xs text-[#171717] focus:outline-none focus:border-[#D9B061]"
           >
             <option value="ALL">All Categories</option>
             <option value="Apparel">Apparel</option>
@@ -131,7 +131,7 @@ export default function ReturnsListPage() {
               setSortBy(sb);
               setSortDir(sd);
             }}
-            className="bg-[#F8F8F4] border border-[#E8EDE9] rounded-md px-3 py-2 text-xs text-[#171717] focus:outline-none focus:border-[#D9B061]"
+            className="bg-[#F8F8F4] border border-[#E7E2D8] rounded-md px-3 py-2 text-xs text-[#171717] focus:outline-none focus:border-[#D9B061]"
           >
             <option value="created_at:desc">Newest First</option>
             <option value="risk_score:desc">Highest Risk First</option>
@@ -140,7 +140,7 @@ export default function ReturnsListPage() {
 
           <a
             href={exportUrl}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-[#E5D1A8] bg-[#F8F8F4] text-xs font-mono font-medium text-[#171717] hover:border-[#D9B061] transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-[#F4D9A0] bg-[#F8F8F4] text-xs font-mono font-medium text-[#171717] hover:border-[#D9B061] transition-colors"
           >
             <Download className="h-3.5 w-3.5 text-[#D9B061]" />
             EXPORT CSV
@@ -151,7 +151,7 @@ export default function ReturnsListPage() {
         <div className="luxury-panel rounded-lg overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
-              <thead className="bg-[#F8F8F4] border-b border-[#E8EDE9] text-[#69716D] uppercase tracking-wider font-mono text-[10px]">
+              <thead className="bg-[#F8F8F4] border-b border-[#E7E2D8] text-[#69716D] uppercase tracking-wider font-mono text-[10px]">
                 <tr>
                   <th className="py-3 px-4">Return ID</th>
                   <th className="py-3 px-4">Order / Customer</th>
@@ -164,7 +164,7 @@ export default function ReturnsListPage() {
                   <th className="py-3 px-4">Date</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E8EDE9]">
+              <tbody className="divide-y divide-[#E7E2D8]">
                 {!data ? (
                   <tr>
                     <td colSpan={9} className="py-8 text-center text-[#69716D]">
@@ -191,7 +191,7 @@ export default function ReturnsListPage() {
                         <td className="py-3 px-4 font-mono font-semibold">
                           <Link
                             href={`/returns/${row.request_code}`}
-                            className="text-[#171717] underline decoration-[#D9B061] hover:text-[#B99552]"
+                            className="text-[#171717] underline decoration-[#D9B061] hover:text-[#5B4632]"
                           >
                             {row.request_code}
                           </Link>
@@ -230,7 +230,7 @@ export default function ReturnsListPage() {
           </div>
 
           {data && (
-            <div className="flex items-center justify-between px-4 py-3 border-t border-[#E8EDE9] bg-[#F8F8F4] text-xs text-[#69716D]">
+            <div className="flex items-center justify-between px-4 py-3 border-t border-[#E7E2D8] bg-[#F8F8F4] text-xs text-[#69716D]">
               <span className="font-mono">
                 Showing page {data.page} of {data.total_pages} ({data.total} total)
               </span>
@@ -238,14 +238,14 @@ export default function ReturnsListPage() {
                 <button
                   disabled={page <= 1}
                   onClick={() => setPage((p) => p - 1)}
-                  className="px-3 py-1 rounded border border-[#E8EDE9] bg-[#FFFFFF] text-[#171717] disabled:opacity-40 hover:border-[#D9B061]"
+                  className="px-3 py-1 rounded border border-[#E7E2D8] bg-[#FFFFFF] text-[#171717] disabled:opacity-40 hover:border-[#D9B061]"
                 >
                   Previous
                 </button>
                 <button
                   disabled={page >= data.total_pages}
                   onClick={() => setPage((p) => p + 1)}
-                  className="px-3 py-1 rounded border border-[#E8EDE9] bg-[#FFFFFF] text-[#171717] disabled:opacity-40 hover:border-[#D9B061]"
+                  className="px-3 py-1 rounded border border-[#E7E2D8] bg-[#FFFFFF] text-[#171717] disabled:opacity-40 hover:border-[#D9B061]"
                 >
                   Next
                 </button>

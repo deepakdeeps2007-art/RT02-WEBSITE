@@ -4,14 +4,14 @@
   --bg-arctic: #F1F6F4;
   --bg-ivory: #F8F8F4;
   --bg-white: #FFFFFF;
-  --bg-warm-grey: #E8EDE9;
+  --bg-warm-stone: #E7E2D8;
 
   --gold-champagne: #D9B061;
-  --gold-muted: #B99552;
-  --border-gold: #E5D1A8;
+  --gold-pale: #F4D9A0;
+  --mocha-brown: #5B4632;
 
-  --ink-black: #171717;
-  --ink-charcoal: #252725;
+  --ink-charcoal: #171717;
+  --ink-dark: #252725;
   --ink-secondary: #69716D;
 
   --status-approve: #278768;
@@ -22,7 +22,7 @@
 @layer base {
   body {
     background-color: var(--bg-arctic);
-    color: var(--ink-black);
+    color: var(--ink-charcoal);
     font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
   }
 }
@@ -44,22 +44,22 @@
 .luxury-grid,
 .cyber-grid {
   background-image:
-    linear-gradient(to right, rgba(23, 23, 23, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(23, 23, 23, 0.03) 1px, transparent 1px);
+    linear-gradient(to right, rgba(91, 70, 50, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(91, 70, 50, 0.035) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
-/* Refined white/ivory card surface */
+/* Refined white/ivory card surface with warm stone border */
 .luxury-panel,
 .neural-panel {
   background-color: #FFFFFF;
-  border: 1px solid #E8EDE9;
-  box-shadow: 0 4px 20px rgba(23, 23, 23, 0.04);
+  border: 1px solid #E7E2D8;
+  box-shadow: 0 6px 24px rgba(23, 23, 23, 0.045);
 }
 
 .luxury-panel:hover,
 .neural-panel:hover {
-  border-color: #E5D1A8;
+  border-color: #D9B061;
 }
 
 .gold-accent-btn {
@@ -70,9 +70,9 @@
 }
 
 .gold-accent-btn:hover {
-  background-color: #252725;
+  background-color: #5B4632;
   border-color: #D9B061;
-  box-shadow: 0 6px 20px rgba(217, 176, 97, 0.22);
+  box-shadow: 0 6px 20px rgba(91, 70, 50, 0.18);
 }
 
 @media (prefers-reduced-motion: reduce) {

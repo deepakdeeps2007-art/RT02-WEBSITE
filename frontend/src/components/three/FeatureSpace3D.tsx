@@ -39,7 +39,7 @@ export function FeatureSpace3D({
           const g = new THREE.Group();
           root.add(g);
 
-          const axes = new THREE.GridHelper(5, 10, 0xd9b061, 0xd8dfd9);
+          const axes = new THREE.GridHelper(5, 10, 0xd9b061, 0xe7e2d8);
           axes.position.y = -1.2;
           g.add(axes);
 

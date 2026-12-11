@@ -193,7 +193,7 @@ export default function DataManagementPage() {
           </div>
         )}
 
-        <div className="rounded-lg border border-[#E5D1A8] bg-[#F8F8F4] p-4 text-xs text-[#252725] flex items-center justify-between gap-4 flex-wrap">
+        <div className="rounded-lg border border-[#F4D9A0] bg-[#F8F8F4] p-4 text-xs text-[#252725] flex items-center justify-between gap-4 flex-wrap">
           <div className="max-w-3xl">
             <strong className="text-[#C18A35]">Synthetic Demonstration Mode:</strong> Pre-loaded operational records in
             the live console are synthetic demonstration data modeled on the official RT-02 schema. Uploaded CSVs are
@@ -201,7 +201,7 @@ export default function DataManagementPage() {
           </div>
           <button
             onClick={downloadSampleCsv}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#FFFFFF] border border-[#E5D1A8] text-[#171717] font-medium hover:border-[#D9B061]"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#FFFFFF] border border-[#F4D9A0] text-[#171717] font-medium hover:border-[#D9B061]"
           >
             <FileSpreadsheet className="h-3.5 w-3.5 text-[#D9B061]" />
             Download Sample CSV
@@ -227,7 +227,7 @@ export default function DataManagementPage() {
               type="file"
               accept=".csv"
               onChange={(e) => setFile(e.target.files?.[0] || null)}
-              className="text-xs text-[#69716D] file:mr-3 file:py-2 file:px-3.5 file:rounded-md file:border file:border-[#E5D1A8] file:text-xs file:font-semibold file:bg-[#F8F8F4] file:text-[#171717] file:cursor-pointer"
+              className="text-xs text-[#69716D] file:mr-3 file:py-2 file:px-3.5 file:rounded-md file:border file:border-[#F4D9A0] file:text-xs file:font-semibold file:bg-[#F8F8F4] file:text-[#171717] file:cursor-pointer"
             />
             <button
               type="submit"
@@ -254,7 +254,7 @@ export default function DataManagementPage() {
               </div>
               <a
                 href={`${API_BASE}/api/data/download`}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#E5D1A8] bg-[#F8F8F4] text-xs font-semibold text-[#171717]"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#F4D9A0] bg-[#F8F8F4] text-xs font-semibold text-[#171717]"
               >
                 <Download className="h-3.5 w-3.5 text-[#D9B061]" />
                 Download Processed Results
@@ -274,7 +274,7 @@ export default function DataManagementPage() {
 
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
-                <thead className="bg-[#F8F8F4] border-b border-[#E8EDE9] font-mono text-[10px] text-[#69716D] uppercase">
+                <thead className="bg-[#F8F8F4] border-b border-[#E7E2D8] font-mono text-[10px] text-[#69716D] uppercase">
                   <tr>
                     <th className="py-2.5 px-3">Row</th>
                     <th className="py-2.5 px-3">ID</th>
@@ -284,7 +284,7 @@ export default function DataManagementPage() {
                     <th className="py-2.5 px-3">Decision</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E8EDE9]">
+                <tbody className="divide-y divide-[#E7E2D8]">
                   {uploadResult.preview.map((row) => (
                     <tr key={row.row_index}>
                       <td className="py-2.5 px-3 font-mono text-[#69716D]">{row.row_index}</td>
@@ -311,11 +311,11 @@ export default function DataManagementPage() {
               <div className="text-[#69716D] py-3">No audit events recorded yet.</div>
             ) : (
               logs.map((l) => (
-                <div key={l.id} className="flex flex-wrap justify-between gap-2 p-2.5 rounded-lg bg-[#F8F8F4] border border-[#E8EDE9]">
+                <div key={l.id} className="flex flex-wrap justify-between gap-2 p-2.5 rounded-lg bg-[#F8F8F4] border border-[#E7E2D8]">
                   <div>
                     <span className="font-mono font-semibold text-[#171717]">{l.entity_id}</span>{" "}
                     <span className="text-[#69716D]">·</span>{" "}
-                    <span className="text-[#B99552] font-semibold">{l.action}</span>{" "}
+                    <span className="text-[#5B4632] font-semibold">{l.action}</span>{" "}
                     <span className="text-[#69716D]">·</span>{" "}
                     <span className="text-[#69716D]">by {l.actor}</span>
                   </div>
@@ -332,7 +332,7 @@ export default function DataManagementPage() {
 
 function DataStat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="p-3 rounded-lg bg-[#F8F8F4] border border-[#E8EDE9]">
+    <div className="p-3 rounded-lg bg-[#F8F8F4] border border-[#E7E2D8]">
       <div className="font-mono text-[10px] uppercase tracking-wider text-[#69716D]">{label}</div>
       <div className="mt-1 text-base font-bold font-mono tabular-nums text-[#171717]">{value}</div>
     </div>

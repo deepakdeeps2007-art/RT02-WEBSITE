@@ -102,11 +102,14 @@ export function CyberSceneCanvas({
       camera.position.set(0, 0.35, baseCamZ);
 
       // Warm studio lighting for luxury architectural sculptures
-      const ambient = new THREE.AmbientLight(0xfffaf0, 0.85);
+      const ambient = new THREE.AmbientLight(0xfffaf0, 0.9);
       scene.add(ambient);
-      const keyLight = new THREE.DirectionalLight(0xffe6b8, 1.1);
+      const keyLight = new THREE.DirectionalLight(0xf4d9a0, 1.15);
       keyLight.position.set(4, 6, 5);
       scene.add(keyLight);
+      const rimLight = new THREE.DirectionalLight(0x5b4632, 0.45);
+      rimLight.position.set(-4, -3, -4);
+      scene.add(rimLight);
 
       renderer = new THREE.WebGLRenderer({
         alpha: true,
@@ -239,7 +242,7 @@ export function CyberSceneCanvas({
     <div className="luxury-panel rounded-xl p-4 sm:p-5 space-y-3 relative overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <div className="font-mono text-[10px] uppercase tracking-widest text-[#B99552] font-semibold">
+          <div className="font-mono text-[10px] uppercase tracking-widest text-[#5B4632] font-semibold">
             {title}
           </div>
           {subtitle && (
@@ -255,7 +258,7 @@ export function CyberSceneCanvas({
           <button
             type="button"
             onClick={() => setZoomScale((z) => Math.min(1.6, Number((z + 0.15).toFixed(2))))}
-            className="p-1.5 rounded bg-[#F8F8F4] border border-[#E8EDE9] text-[#252725] hover:border-[#D9B061] hover:text-[#171717]"
+            className="p-1.5 rounded bg-[#F8F8F4] border border-[#E7E2D8] text-[#5B4632] hover:border-[#D9B061] hover:text-[#171717]"
             aria-label="Zoom in 3D view"
           >
             <ZoomIn className="h-3.5 w-3.5" />
@@ -263,7 +266,7 @@ export function CyberSceneCanvas({
           <button
             type="button"
             onClick={() => setZoomScale((z) => Math.max(0.7, Number((z - 0.15).toFixed(2))))}
-            className="p-1.5 rounded bg-[#F8F8F4] border border-[#E8EDE9] text-[#252725] hover:border-[#D9B061] hover:text-[#171717]"
+            className="p-1.5 rounded bg-[#F8F8F4] border border-[#E7E2D8] text-[#5B4632] hover:border-[#D9B061] hover:text-[#171717]"
             aria-label="Zoom out 3D view"
           >
             <ZoomOut className="h-3.5 w-3.5" />
@@ -274,7 +277,7 @@ export function CyberSceneCanvas({
               setZoomScale(1);
               dragOffsetRef.current = { rx: 0, ry: 0 };
             }}
-            className="p-1.5 rounded bg-[#F8F8F4] border border-[#E8EDE9] text-[#252725] hover:border-[#D9B061] hover:text-[#171717]"
+            className="p-1.5 rounded bg-[#F8F8F4] border border-[#E7E2D8] text-[#5B4632] hover:border-[#D9B061] hover:text-[#171717]"
             aria-label="Reset 3D camera"
           >
             <RotateCcw className="h-3.5 w-3.5" />
@@ -298,7 +301,7 @@ export function CyberSceneCanvas({
       ) : (
         <div
           ref={containerRef}
-          className={`w-full ${heightClass} rounded-lg bg-gradient-to-b from-[#F8F8F4] to-[#F1F6F4] border border-[#E5D1A8]/80 overflow-hidden select-none`}
+          className={`w-full ${heightClass} rounded-lg bg-gradient-to-b from-[#F8F8F4] to-[#E7E2D8]/55 border border-[#E7E2D8] overflow-hidden select-none`}
           aria-label={title}
         />
       )}
@@ -317,8 +320,8 @@ export function CyberSceneCanvas({
                 onClick={() => onSelect?.(c.id)}
                 className={`px-2.5 py-1 rounded font-mono text-[11px] transition-all border cursor-pointer ${
                   active
-                    ? "bg-[#171717] border-[#D9B061] text-[#FFFFFF] shadow-[0_2px_10px_rgba(217,176,97,0.22)]"
-                    : "bg-[#F8F8F4] border-[#E8EDE9] text-[#252725] hover:border-[#D9B061]"
+                    ? "bg-[#171717] border-[#D9B061] text-[#FFFFFF] shadow-[0_2px_10px_rgba(91,70,50,0.18)]"
+                    : "bg-[#F8F8F4] border-[#E7E2D8] text-[#5B4632] hover:border-[#D9B061] hover:text-[#171717]"
                 }`}
               >
                 {c.label}

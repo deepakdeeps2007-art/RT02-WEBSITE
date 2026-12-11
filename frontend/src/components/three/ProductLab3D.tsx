@@ -30,7 +30,7 @@ export function ProductLab3D({ products }: { products: TopProductRank[] }) {
           const g = new THREE.Group();
           root.add(g);
 
-          const platColors = [0xd9b061, 0xb99552, 0x252725, 0x69716d, 0x171717];
+          const platColors = [0xd9b061, 0x5b4632, 0x171717, 0xf4d9a0, 0x69716d];
           const holos: THREE.Mesh[] = [];
 
           products.slice(0, 5).forEach((prod, idx) => {

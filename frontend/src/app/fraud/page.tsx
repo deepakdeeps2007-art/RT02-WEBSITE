@@ -51,7 +51,7 @@ export default function FraudPatternsPage() {
     >
       <div className="space-y-6">
         {!data ? (
-          <div className="h-48 rounded-lg bg-[#FFFFFF] border border-[#E8EDE9] animate-pulse" />
+          <div className="h-48 rounded-lg bg-[#FFFFFF] border border-[#E7E2D8] animate-pulse" />
         ) : (
           <>
             <RiskConstellation3D
@@ -70,9 +70,9 @@ export default function FraudPatternsPage() {
                 </p>
                 <div className="space-y-2">
                   {data.repeated_templates.map((t, idx) => (
-                    <div key={idx} className="flex items-center justify-between gap-3 p-2.5 rounded bg-[#F8F8F4] border border-[#E8EDE9] text-xs">
+                    <div key={idx} className="flex items-center justify-between gap-3 p-2.5 rounded bg-[#F8F8F4] border border-[#E7E2D8] text-xs">
                       <span className="text-[#171717] truncate">&ldquo;{t.reason_text}&rdquo;</span>
-                      <span className="shrink-0 font-mono font-semibold text-[#171717] bg-[#FFFFFF] px-2 py-0.5 rounded border border-[#E5D1A8]">
+                      <span className="shrink-0 font-mono font-semibold text-[#171717] bg-[#FFFFFF] px-2 py-0.5 rounded border border-[#F4D9A0]">
                         {t.occurrences}x
                       </span>
                     </div>
@@ -84,7 +84,7 @@ export default function FraudPatternsPage() {
                 <h2 className="font-serif text-xl font-semibold text-[#171717]">Category-Level Risk Distribution</h2>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs border-collapse">
-                    <thead className="bg-[#F8F8F4] border-b border-[#E8EDE9] text-[#69716D] uppercase font-mono text-[10px]">
+                    <thead className="bg-[#F8F8F4] border-b border-[#E7E2D8] text-[#69716D] uppercase font-mono text-[10px]">
                       <tr>
                         <th className="py-2 px-3">Category</th>
                         <th className="py-2 px-3">Total</th>
@@ -93,7 +93,7 @@ export default function FraudPatternsPage() {
                         <th className="py-2 px-3">Esc. Rate</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#E8EDE9]">
+                    <tbody className="divide-y divide-[#E7E2D8]">
                       {data.category_risk_patterns.map((c) => (
                         <tr key={c.category}>
                           <td className="py-2.5 px-3 font-medium text-[#171717]">{c.category}</td>
@@ -116,7 +116,7 @@ export default function FraudPatternsPage() {
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
-                  <thead className="bg-[#F8F8F4] border-b border-[#E8EDE9] text-[#69716D] uppercase font-mono text-[10px]">
+                  <thead className="bg-[#F8F8F4] border-b border-[#E7E2D8] text-[#69716D] uppercase font-mono text-[10px]">
                     <tr>
                       <th className="py-2.5 px-3">Return ID</th>
                       <th className="py-2.5 px-3">Risk</th>
@@ -126,11 +126,11 @@ export default function FraudPatternsPage() {
                       <th className="py-2.5 px-3">Status</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E8EDE9]">
+                  <tbody className="divide-y divide-[#E7E2D8]">
                     {data.alert_queue.map((a) => (
                       <tr key={a.request_code} className="hover:bg-[#F8F8F4]">
                         <td className="py-2.5 px-3 font-mono font-semibold">
-                          <Link href={`/returns/${a.request_code}`} className="text-[#171717] underline decoration-[#D9B061] hover:text-[#B99552]">
+                          <Link href={`/returns/${a.request_code}`} className="text-[#171717] underline decoration-[#D9B061] hover:text-[#5B4632]">
                             {a.request_code}
                           </Link>
                         </td>
