@@ -1,90 +1,76 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { ReturnIQLoadingScreen } from "./loading/ReturnIQLoadingScreen";
+import { PageTransition } from "./loading/PageTransition";
 import { API_BASE } from "@/lib/api";
-
-interface StoryContextValue {
-  openStory: () => void;
-}
-
-const StoryContext = createContext<StoryContextValue>({ openStory: () => {} });
-
-export function useReturnIQStory() {
-  return useContext(StoryContext);
-}
 
 export function StartupStoryProvider({ children }: { children: React.ReactNode }) {
   const [visible, setVisible] = useState(false);
-  const [progress, setProgress] = useState(25);
+  const [settling, setSettling] = useState(false);
   const [status, setStatus] = useState("Preparing RETURNIQ...");
 
   useEffect(() => {
-    const seen = sessionStorage.getItem("returniq_story_seen");
+    const seen = sessionStorage.getItem("returniq_init_seen");
     if (seen) return;
 
-    // Show brief non-blocking startup initialization story once per session
     setVisible(true);
-    setProgress(35);
     setStatus("Connecting to intelligence services...");
 
     let cancelled = false;
     const controller = new AbortController();
-    const minTimer = setTimeout(() => {
-      if (!cancelled) {
-        setProgress(75);
-        setStatus("Initialising the analysis environment...");
-      }
-    }, 450);
+
+    const finish = () => {
+      if (cancelled) return;
+      setStatus("Preparing your workspace...");
+      setSettling(true);
+      setTimeout(() => {
+        if (!cancelled) {
+          sessionStorage.setItem("returniq_init_seen", "1");
+          setVisible(false);
+        }
+      }, 420);
+    };
+
+    // Genuine backend readiness check with strict non-blocking 1.1s upper bound
+    const maxTimer = setTimeout(finish, 1100);
 
     fetch(`${API_BASE}/api/health`, { signal: controller.signal })
+      .then(() => {
+        if (!cancelled) setStatus("Loading application components...");
+      })
       .catch(() => {})
       .finally(() => {
         if (!cancelled) {
-          setProgress(100);
-          setStatus("Loading application components...");
+          clearTimeout(maxTimer);
+          setTimeout(finish, 450);
         }
       });
-
-    // Never block the user: auto-dismiss gracefully after 1.6s on fast loads
-    const doneTimer = setTimeout(() => {
-      if (!cancelled) {
-        sessionStorage.setItem("returniq_story_seen", "1");
-        setVisible(false);
-      }
-    }, 1600);
 
     return () => {
       cancelled = true;
       controller.abort();
-      clearTimeout(minTimer);
-      clearTimeout(doneTimer);
+      clearTimeout(maxTimer);
     };
   }, []);
 
   const dismiss = () => {
-    sessionStorage.setItem("returniq_story_seen", "1");
+    sessionStorage.setItem("returniq_init_seen", "1");
     setVisible(false);
   };
 
-  const openStory = () => {
-    setProgress(100);
-    setStatus("Interactive Return Story · Ready");
-    setVisible(true);
-  };
-
   return (
-    <StoryContext.Provider value={{ openStory }}>
+    <>
+      <PageTransition />
       {visible && (
         <ReturnIQLoadingScreen
           variant="fullscreen"
-          progress={progress}
           statusMessage={status}
+          settling={settling}
           onDismiss={dismiss}
-          autoAdvance
         />
       )}
       {children}
-    </StoryContext.Provider>
+    </>
   );
 }

@@ -4,8 +4,7 @@ export default function RouteLoading() {
   return (
     <ReturnIQLoadingScreen
       variant="compact"
-      statusMessage="Loading intelligence workspace..."
-      autoAdvance={false}
+      statusMessage="Loading application components..."
     />
   );
 }
