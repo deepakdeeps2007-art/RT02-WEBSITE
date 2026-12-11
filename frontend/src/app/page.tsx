@@ -1,22 +1,10 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import Link from "next/link";
 import { ArrowRight, ChevronDown, Database, Globe2, Layers, Scale, ShieldCheck, Sparkles } from "lucide-react";
 import { NeuralFlowPipeline } from "@/components/NeuralFlowPipeline";
 import { ReturnIQBrandMark } from "@/components/AppShell";
-
-const NeuralReactor3D = dynamic(
-  () => import("@/components/three/NeuralReactor3D").then((m) => m.NeuralReactor3D),
-  {
-    ssr: false,
-    loading: () => (
-      <div className="w-full h-[380px] rounded-xl bg-[#FFFFFF] border border-[#B4A58F] flex items-center justify-center">
-        <span className="font-mono text-xs text-[#3A3028] animate-pulse">INITIALIZING 3D INTELLIGENCE CORE...</span>
-      </div>
-    ),
-  }
-);
+import { ReturnJourneyAnimation } from "@/components/hero-story/ReturnJourneyAnimation";
 
 export default function LandingPage() {
   return (
@@ -117,9 +105,9 @@ export default function LandingPage() {
           </div>
         </div>
 
-        {/* 3D Architectural Intelligence Core */}
+        {/* Animated Customer Return Story */}
         <div className="lg:col-span-6 min-w-0">
-          <NeuralReactor3D />
+          <ReturnJourneyAnimation />
         </div>
       </section>
 
