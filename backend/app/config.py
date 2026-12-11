@@ -17,8 +17,8 @@ class Settings(BaseModel):
     ).split(",")
     wrong_block_cost: float = float(os.getenv("WRONG_BLOCK_COST", "10.0"))
     missed_fraud_cost: float = float(os.getenv("MISSED_FRAUD_COST", "1.0"))
-    auto_approve_threshold: float = float(os.getenv("AUTO_APPROVE_THRESHOLD", "0.22"))
-    escalate_threshold: float = float(os.getenv("ESCALATE_THRESHOLD", "0.58"))
+    auto_approve_threshold: float = float(os.getenv("AUTO_APPROVE_THRESHOLD", "0.4167"))
+    escalate_threshold: float = float(os.getenv("ESCALATE_THRESHOLD", "0.9694"))
     demo_mode: bool = os.getenv("DEMO_MODE", "true").lower() == "true"
 
 
