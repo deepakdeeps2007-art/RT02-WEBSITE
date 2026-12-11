@@ -30,7 +30,7 @@ const STAGES = [
   },
   {
     id: "model",
-    title: "4. Hybrid ML Ensemble",
+    title: "4. Hybrid-Feature Logistic Regression",
     icon: Cpu,
     color: "#D9B061",
     summary: "Trained & validated on official RT-02 corpus (43,068 train / 14,062 chronological validation rows).",

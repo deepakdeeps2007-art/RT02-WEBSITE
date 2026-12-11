@@ -153,6 +153,12 @@ export function ReturnJourneyAnimation() {
         </span>
       </div>
 
+      {/* Static fallback when JavaScript is disabled */}
+      <noscript>
+        <div className="mb-2 rounded-lg border border-[#E5E0D5] bg-[#F8F6F0] p-3 text-xs text-[#202724]">
+          <strong>RETURNIQ 7-Stage Return Intelligence:</strong> Order Placed → Packed &amp; Dispatched → Courier Delivery → Genuine Grievance vs. Potential Policy Misuse → Structured + Multilingual NLP Analysis → Calibrated P(abusive) &amp; 10:1 Cost-Sensitive Routing (AUTO-APPROVE / INSPECT / ESCALATE).
+        </div>
+      </noscript>
       {/* Main 2.5D Animated Stage */}
       <div className="relative flex-1 flex items-center justify-center my-2 min-h-[250px] sm:min-h-[300px]">
         <svg
