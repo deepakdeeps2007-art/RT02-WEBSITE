@@ -1,32 +1,32 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { Orbitron, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
+const orbitron = Orbitron({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-display",
+  variable: "--font-orbitron",
+  weight: ["500", "600", "700", "800"],
   display: "swap",
 });
 
 const inter = Inter({
   subsets: ["latin"],
+  variable: "--font-inter",
   weight: ["400", "500", "600", "700"],
-  variable: "--font-sans",
   display: "swap",
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
   variable: "--font-mono",
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "RETURNIQ | Cyber Neural Return Intelligence",
+  title: "RETURNIQ — Full Cyberpunk AI Return Intelligence | ZENITH'26 RT-02",
   description:
-    "ZENITH'26 RT-02 (ZE2K26152) — AI-powered retail return-risk intelligence platform by UV ENGINEERS.",
+    "The Future of Retail Return Intelligence. Explainable, cost-sensitive, multilingual AI platform by UV ENGINEERS (ZE2K26152).",
 };
 
 export default function RootLayout({
@@ -37,9 +37,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} dark`}
+      className={`${orbitron.variable} ${inter.variable} ${jetbrainsMono.variable} dark`}
     >
-      <body className="min-h-screen bg-[#060810] text-[#F8FAFC] font-sans antialiased selection:bg-[#00E5FF]/30 selection:text-[#F8FAFC]">
+      <body className="min-h-screen bg-[#05030A] text-[#F8F5FF] antialiased font-sans selection:bg-[#FF2BD6]/30 selection:text-[#F8F5FF]">
         {children}
       </body>
     </html>

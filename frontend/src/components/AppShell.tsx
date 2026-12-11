@@ -2,35 +2,61 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
 import {
   Activity,
   BarChart3,
-  BrainCircuit,
   Cpu,
   Database,
   FileSearch,
   Home,
   LayoutDashboard,
   Menu,
-  PackageCheck,
+  PackageSearch,
   Scale,
   Settings,
   ShieldAlert,
   X,
 } from "lucide-react";
+import { useState } from "react";
 
 const NAV_ITEMS = [
   { href: "/dashboard", label: "Command Centre", icon: LayoutDashboard },
   { href: "/returns", label: "Returns", icon: FileSearch },
-  { href: "/analysis", label: "Analysis", icon: BrainCircuit },
-  { href: "/fraud", label: "Risk Signals", icon: ShieldAlert },
-  { href: "/fairness", label: "Fairness", icon: Scale },
-  { href: "/quality", label: "Product Quality", icon: PackageCheck },
+  { href: "/analysis", label: "Live Analysis", icon: Cpu },
+  { href: "/fraud", label: "Risk Intelligence", icon: ShieldAlert },
+  { href: "/fairness", label: "Fairness Lab", icon: Scale },
+  { href: "/quality", label: "Product Quality", icon: PackageSearch },
   { href: "/evaluation", label: "Evaluation", icon: BarChart3 },
-  { href: "/data", label: "Data & CSV", icon: Database },
-  { href: "/settings", label: "System Status", icon: Settings },
+  { href: "/data", label: "Data Universe", icon: Database },
+  { href: "/settings", label: "System Control", icon: Settings },
 ];
+
+export function ReturnIQBrandMark({ className = "h-8 w-8" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 40 40" className={className} fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="rqCyberGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#FF2BD6" />
+          <stop offset="55%" stopColor="#B026FF" />
+          <stop offset="100%" stopColor="#2675FF" />
+        </linearGradient>
+      </defs>
+      <polygon
+        points="20,2 36,11 36,29 20,38 4,29 4,11"
+        stroke="url(#rqCyberGrad)"
+        strokeWidth="1.8"
+        fill="#130D20"
+      />
+      <circle cx="20" cy="20" r="6.5" stroke="#FF2BD6" strokeWidth="1.5" fill="#B026FF" fillOpacity="0.2" />
+      <circle cx="20" cy="10" r="2" fill="#EDE7FF" />
+      <circle cx="29" cy="25" r="2" fill="#FF2BD6" />
+      <circle cx="11" cy="25" r="2" fill="#2675FF" />
+      <line x1="20" y1="12" x2="20" y2="14" stroke="#EDE7FF" strokeWidth="1.3" />
+      <line x1="25.5" y1="23.2" x2="27.5" y2="24.3" stroke="#FF2BD6" strokeWidth="1.3" />
+      <line x1="14.5" y1="23.2" x2="12.5" y2="24.3" stroke="#2675FF" strokeWidth="1.3" />
+    </svg>
+  );
+}
 
 export function AppShell({
   title,
@@ -45,19 +71,20 @@ export function AppShell({
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <div className="min-h-screen flex bg-[#060810] text-[#F8FAFC] cyber-grid">
+    <div className="min-h-screen flex bg-[#05030A] text-[#F8F5FF] relative">
+      {/* Subtle Cyber Grid */}
+      <div className="fixed inset-0 cyber-grid pointer-events-none opacity-65" />
+
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 bg-[#090D18]/95 backdrop-blur border-r border-[#00E5FF]/15">
-        <div className="flex items-center justify-between h-16 px-5 border-b border-[#00E5FF]/15">
-          <Link href="/" className="flex items-center gap-2.5 group">
-            <div className="h-8 w-8 rounded-md bg-[#111B2C] border border-[#00E5FF]/50 flex items-center justify-center text-[#00E5FF] shadow-[0_0_14px_rgba(0,229,255,0.22)]">
-              <Cpu className="h-4 w-4" />
-            </div>
+      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 bg-[#090611]/95 backdrop-blur-md border-r border-[#FF2BD6]/20 z-30">
+        <div className="flex items-center justify-between h-16 px-5 border-b border-[#FF2BD6]/20">
+          <Link href="/" className="flex items-center gap-3 group">
+            <ReturnIQBrandMark className="h-9 w-9 shrink-0 drop-shadow-[0_0_12px_rgba(255,43,214,0.4)]" />
             <div>
-              <div className="font-display font-bold text-[#F8FAFC] tracking-wide text-base leading-none">
+              <div className="font-display font-bold text-base tracking-wider text-[#F8F5FF] leading-none">
                 RETURNIQ
               </div>
-              <div className="font-mono text-[10px] text-[#00E5FF] tracking-wider uppercase mt-0.5">
+              <div className="font-mono text-[10px] text-[#FF2BD6] tracking-wider uppercase mt-1">
                 ZENITH&apos;26 · RT-02
               </div>
             </div>
@@ -74,38 +101,38 @@ export function AppShell({
               <Link
                 key={item.href}
                 href={item.href}
-                className={`relative flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium transition-all focus:outline-none focus:ring-2 focus:ring-[#00E5FF] ${
+                className={`relative flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium transition-all focus:outline-none focus:ring-2 focus:ring-[#FF2BD6] ${
                   active
-                    ? "bg-[#172238] text-[#00E5FF] border border-[#00E5FF]/40 shadow-[0_0_16px_rgba(0,229,255,0.12)]"
-                    : "text-[#94A3B8] hover:bg-[#111B2C] hover:text-[#F8FAFC] border border-transparent"
+                    ? "bg-[#1B122B] text-[#F8F5FF] border border-[#FF2BD6]/50 shadow-[0_0_18px_rgba(255,43,214,0.18)]"
+                    : "text-[#B7A9C8] hover:bg-[#130D20] hover:text-[#F8F5FF] border border-transparent"
                 }`}
               >
                 {active && (
-                  <span className="absolute left-0 top-1.5 bottom-1.5 w-0.5 bg-[#00E5FF] rounded-r" />
+                  <span className="absolute left-0 top-1.5 bottom-1.5 w-0.5 bg-gradient-to-b from-[#FF2BD6] to-[#B026FF] rounded-r" />
                 )}
-                <Icon className={`h-4 w-4 shrink-0 ${active ? "text-[#00E5FF]" : ""}`} />
+                <Icon className={`h-4 w-4 shrink-0 ${active ? "text-[#FF2BD6]" : "text-[#766B87]"}`} />
                 <span>{item.label}</span>
               </Link>
             );
           })}
         </nav>
 
-        <div className="p-4 border-t border-[#00E5FF]/15 space-y-2">
-          <div className="rounded-md bg-[#111B2C] border border-[#8B5CF6]/30 p-3">
-            <div className="flex items-center gap-2 font-mono text-[11px] font-semibold text-[#67E8F9]">
-              <Activity className="h-3.5 w-3.5 text-[#00E5FF]" />
+        <div className="p-4 border-t border-[#FF2BD6]/20 space-y-2">
+          <div className="rounded-md bg-[#130D20] border border-[#B026FF]/35 p-3">
+            <div className="flex items-center gap-2 font-mono text-[11px] font-semibold text-[#EDE7FF]">
+              <Activity className="h-3.5 w-3.5 text-[#FF2BD6]" />
               <span>10:1 COST POLICY</span>
             </div>
-            <p className="mt-1 text-[11px] text-[#94A3B8] leading-relaxed">
-              Wrong block = 10x missed fraud. Calibrated 3-way neural triage active.
+            <p className="mt-1 text-[11px] text-[#B7A9C8] leading-relaxed">
+              Wrong block = 10x missed fraud. Calibrated 3-way cyberpunk triage active.
             </p>
           </div>
           <Link
             href="/"
-            className="flex items-center gap-2 px-3 py-2 rounded-md text-xs text-[#94A3B8] hover:text-[#00E5FF] hover:bg-[#111B2C]"
+            className="flex items-center gap-2 px-3 py-2 rounded-md text-xs text-[#B7A9C8] hover:text-[#FF2BD6] hover:bg-[#130D20] transition-colors"
           >
             <Home className="h-3.5 w-3.5" />
-            <span>Overview / 3D Core</span>
+            <span>Neural Reactor Home</span>
           </Link>
         </div>
       </aside>
@@ -114,15 +141,18 @@ export function AppShell({
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div
-            className="fixed inset-0 bg-black/70 backdrop-blur-sm"
+            className="fixed inset-0 bg-black/75 backdrop-blur-sm"
             onClick={() => setMobileOpen(false)}
           />
-          <aside className="relative w-64 max-w-xs bg-[#090D18] border-r border-[#00E5FF]/20 flex flex-col z-10">
-            <div className="flex items-center justify-between h-16 px-5 border-b border-[#00E5FF]/15">
-              <span className="font-display font-bold text-lg text-[#00E5FF]">RETURNIQ</span>
+          <aside className="relative w-64 max-w-xs bg-[#090611] border-r border-[#FF2BD6]/30 flex flex-col z-10">
+            <div className="flex items-center justify-between h-16 px-5 border-b border-[#FF2BD6]/20">
+              <div className="flex items-center gap-2.5">
+                <ReturnIQBrandMark className="h-7 w-7" />
+                <span className="font-display font-bold text-base text-[#F8F5FF]">RETURNIQ</span>
+              </div>
               <button
                 onClick={() => setMobileOpen(false)}
-                className="p-1 text-[#94A3B8] hover:text-[#F8FAFC]"
+                className="p-1 text-[#B7A9C8] hover:text-[#FF2BD6]"
                 aria-label="Close navigation"
               >
                 <X className="h-5 w-5" />
@@ -131,7 +161,9 @@ export function AppShell({
             <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
               {NAV_ITEMS.map((item) => {
                 const Icon = item.icon;
-                const active = pathname === item.href;
+                const active =
+                  pathname === item.href ||
+                  (item.href === "/returns" && pathname?.startsWith("/returns/"));
                 return (
                   <Link
                     key={item.href}
@@ -139,52 +171,60 @@ export function AppShell({
                     onClick={() => setMobileOpen(false)}
                     className={`flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium ${
                       active
-                        ? "bg-[#172238] text-[#00E5FF] border border-[#00E5FF]/40"
-                        : "text-[#94A3B8] hover:bg-[#111B2C]"
+                        ? "bg-[#1B122B] text-[#F8F5FF] border border-[#FF2BD6]/50"
+                        : "text-[#B7A9C8] hover:bg-[#130D20]"
                     }`}
                   >
-                    <Icon className="h-4 w-4" />
+                    <Icon className={`h-4 w-4 ${active ? "text-[#FF2BD6]" : "text-[#766B87]"}`} />
                     <span>{item.label}</span>
                   </Link>
                 );
               })}
+              <Link
+                href="/"
+                onClick={() => setMobileOpen(false)}
+                className="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium text-[#B7A9C8] hover:bg-[#130D20]"
+              >
+                <Home className="h-4 w-4 text-[#766B87]" />
+                <span>Neural Reactor Home</span>
+              </Link>
             </nav>
           </aside>
         </div>
       )}
 
       {/* Main Content */}
-      <div className="flex-1 lg:pl-64 flex flex-col min-w-0">
-        <header className="sticky top-0 z-30 bg-[#090D18]/90 backdrop-blur-md border-b border-[#00E5FF]/15 px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div className="flex-1 lg:pl-64 flex flex-col min-w-0 relative z-10">
+        <header className="sticky top-0 z-30 bg-[#090611]/90 backdrop-blur-md border-b border-[#FF2BD6]/20 px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <button
               onClick={() => setMobileOpen(true)}
-              className="lg:hidden p-2 rounded-md text-[#94A3B8] hover:bg-[#111B2C] hover:text-[#00E5FF]"
+              className="lg:hidden p-2 rounded-md text-[#B7A9C8] hover:bg-[#130D20] hover:text-[#FF2BD6]"
               aria-label="Open navigation"
             >
               <Menu className="h-5 w-5" />
             </button>
             <div className="min-w-0">
-              <h1 className="font-display text-lg sm:text-xl font-semibold text-[#F8FAFC] truncate leading-tight">
+              <h1 className="font-display text-base sm:text-lg font-semibold text-[#F8F5FF] truncate leading-tight tracking-wide">
                 {title}
               </h1>
               {subtitle && (
-                <p className="text-xs text-[#94A3B8] truncate">{subtitle}</p>
+                <p className="text-xs text-[#B7A9C8] truncate">{subtitle}</p>
               )}
             </div>
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            <span className="hidden sm:inline-flex items-center gap-1.5 rounded-md border border-[#20C997]/35 bg-[#20C997]/10 px-2.5 py-1 font-mono text-[11px] font-medium text-[#20C997]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#20C997] animate-pulse" />
-              MODEL ONLINE
+            <span className="hidden sm:inline-flex items-center gap-1.5 rounded-md border border-[#32E6A1]/40 bg-[#32E6A1]/10 px-2.5 py-1 font-mono text-[11px] font-medium text-[#32E6A1]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#32E6A1] animate-pulse" />
+              NEURAL ONLINE
             </span>
-            <span className="hidden md:inline-flex items-center rounded-md border border-[#00E5FF]/30 bg-[#111B2C] px-2.5 py-1 font-mono text-[11px] font-medium text-[#67E8F9]">
+            <span className="hidden md:inline-flex items-center rounded-md border border-[#B026FF]/40 bg-[#130D20] px-2.5 py-1 font-mono text-[11px] font-medium text-[#EDE7FF]">
               UV ENGINEERS · ZE2K26152
             </span>
             <Link
               href="/settings"
-              className="p-2 rounded-md border border-[#00E5FF]/20 bg-[#111B2C] text-[#94A3B8] hover:text-[#00E5FF] hover:border-[#00E5FF]/50"
+              className="p-2 rounded-md border border-[#FF2BD6]/25 bg-[#130D20] text-[#B7A9C8] hover:text-[#FF2BD6] hover:border-[#FF2BD6]/60 transition-colors"
               aria-label="System Status and Settings"
             >
               <Settings className="h-4 w-4" />

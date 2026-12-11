@@ -1,9 +1,15 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import { AlertTriangle, PackageCheck } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { apiFetch } from "@/lib/api";
+
+const ProductLab3D = dynamic(
+  () => import("@/components/three/ProductLab3D").then((m) => m.ProductLab3D),
+  { ssr: false }
+);
 
 interface ProductQualityRow {
   sku: string;
@@ -47,28 +53,28 @@ export default function ProductQualityPage() {
 
   return (
     <AppShell
-      title="PRODUCT QUALITY // SIZE-CHART INTELLIGENCE"
-      subtitle="Official Top-5 size-chart correction targets and SKU-level fit/quality analytics"
+      title="PRODUCT QUALITY // 3D SIZE-CHART LAB"
+      subtitle="Holographic top-5 size-chart correction targets & genuine fit-return intelligence"
     >
       <div className="space-y-6">
+        {top5.length > 0 && <ProductLab3D products={top5} />}
+
         {top5.length > 0 && (
-          <div className="neural-panel rounded-xl p-5 space-y-4 border-l-4 border-l-[#00E5FF]">
+          <div className="neural-panel rounded-lg p-5 space-y-3 border-l-4 border-l-[#FF2BD6]">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-display text-lg font-semibold text-[#F8FAFC]">
-                Official RT-02 Top-5 Size-Chart Correction Targets (43,068 Training Requests)
+              <h2 className="font-display text-lg font-semibold text-[#F8F5FF]">
+                Official RT-02 Top-5 Size-Chart Correction Targets (Test Period Jul–Sep 2026)
               </h2>
-              <span className="font-mono text-[11px] text-[#00E5FF] bg-[#00E5FF]/10 border border-[#00E5FF]/30 px-2.5 py-1 rounded">
-                RANKED BY GENUINE FIT RETURNS
+              <span className="font-mono text-xs px-2.5 py-1 rounded bg-[#FF2BD6]/15 text-[#EDE7FF] border border-[#FF2BD6]/40">
+                R2_size_chart_top5.csv
               </span>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
-              {top5.map((row) => (
-                <div
-                  key={row.product_id}
-                  className="p-3.5 rounded-lg bg-[#090D18] border border-[#00E5FF]/30 text-center shadow-[0_0_14px_rgba(0,229,255,0.08)]"
-                >
-                  <div className="font-mono text-xs font-bold text-[#00E5FF]">RANK #{row.rank}</div>
-                  <div className="font-mono text-sm font-bold text-[#F8FAFC] mt-1">{row.product_id}</div>
+              {top5.map((t) => (
+                <div key={t.product_id} className="p-3.5 rounded-lg bg-[#090611] border border-[#B026FF]/35 flex flex-col gap-1">
+                  <span className="font-mono text-[10px] text-[#FF2BD6] font-bold">RANK #{t.rank}</span>
+                  <span className="font-mono text-sm font-bold text-[#F8F5FF]">{t.product_id}</span>
+                  <span className="text-[11px] text-[#B7A9C8]">Highest predicted genuine fit burden</span>
                 </div>
               ))}
             </div>
@@ -76,64 +82,75 @@ export default function ProductQualityPage() {
         )}
 
         {!data ? (
-          <div className="h-48 rounded-lg bg-[#111B2C] border border-[#00E5FF]/15 animate-pulse" />
+          <div className="h-48 rounded-lg bg-[#130D20] border border-[#FF2BD6]/20 animate-pulse" />
         ) : (
           <>
-            <div className="grid md:grid-cols-2 gap-4">
-              {data.alerts.map((al, i) => (
-                <div key={i} className="neural-panel rounded-lg p-4 space-y-2 border-l-2 border-l-[#F5B942]">
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs font-semibold text-[#F5B942] flex items-center gap-1.5">
-                      <AlertTriangle className="h-4 w-4" />
-                      {al.alert_type} · {al.severity}
-                    </span>
-                    <span className="text-xs font-mono text-[#94A3B8]">{al.sku}</span>
-                  </div>
-                  <div className="font-display text-base font-semibold text-[#F8FAFC]">{al.product_name}</div>
-                  <p className="text-xs text-[#94A3B8]">{al.detail}</p>
-                  <div className="text-xs font-medium text-[#20C997] bg-[#20C997]/10 border border-[#20C997]/25 rounded px-2.5 py-1.5">
-                    Action: {al.recommendation}
-                  </div>
-                </div>
-              ))}
+            <div className="rounded-lg border border-[#B026FF]/35 bg-[#130D20] p-4 text-xs text-[#B7A9C8]">
+              <strong className="text-[#F8F5FF]">Statistical Note:</strong> {data.disclaimer}
             </div>
 
+            {data.alerts.length > 0 && (
+              <div className="neural-panel rounded-lg p-5 space-y-3">
+                <h2 className="font-display text-lg font-semibold text-[#F8F5FF]">Product Quality &amp; Sizing Alerts</h2>
+                <div className="grid md:grid-cols-2 gap-4">
+                  {data.alerts.map((a, idx) => (
+                    <div key={idx} className="p-4 rounded-lg bg-[#090611] border border-[#FFB547]/40 space-y-1.5">
+                      <div className="flex items-center justify-between">
+                        <span className="font-semibold text-sm text-[#F8F5FF]">{a.product_name}</span>
+                        <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-[#FFB547]">
+                          <AlertTriangle className="h-3.5 w-3.5" />
+                          {a.alert_type}
+                        </span>
+                      </div>
+                      <p className="text-xs text-[#B7A9C8]">{a.detail}</p>
+                      <p className="text-xs font-medium text-[#32E6A1]">{a.recommendation}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
             <div className="neural-panel rounded-lg overflow-hidden">
-              <div className="p-4 border-b border-[#00E5FF]/15 flex items-center gap-2">
-                <PackageCheck className="h-4 w-4 text-[#00E5FF]" />
-                <h2 className="font-display text-lg font-semibold text-[#F8FAFC]">Catalogue Return &amp; Size-Chart Breakdown</h2>
+              <div className="p-4 border-b border-[#FF2BD6]/20 flex items-center gap-2">
+                <PackageCheck className="h-5 w-5 text-[#FF2BD6]" />
+                <h2 className="font-display text-lg font-semibold text-[#F8F5FF]">Catalogue Return Breakdown (Synthetic Store)</h2>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
-                  <thead className="bg-[#090D18] border-b border-[#00E5FF]/20 text-[#94A3B8] font-mono uppercase">
+                  <thead className="bg-[#090611] border-b border-[#FF2BD6]/20 text-[#B7A9C8] uppercase font-mono text-[10px]">
                     <tr>
-                      <th className="py-2.5 px-4">SKU</th>
-                      <th className="py-2.5 px-4">Product</th>
-                      <th className="py-2.5 px-4">Category</th>
-                      <th className="py-2.5 px-4">Returns</th>
-                      <th className="py-2.5 px-4">Fit Share</th>
-                      <th className="py-2.5 px-4">Quality Share</th>
-                      <th className="py-2.5 px-4">Size-Chart / QC Insight</th>
+                      <th className="py-3 px-4">Product (SKU)</th>
+                      <th className="py-3 px-4">Category</th>
+                      <th className="py-3 px-4">Returns</th>
+                      <th className="py-3 px-4">Fit Issues</th>
+                      <th className="py-3 px-4">Quality Issues</th>
+                      <th className="py-3 px-4">Wrong Item</th>
+                      <th className="py-3 px-4">Recommended Action</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#00E5FF]/10">
+                  <tbody className="divide-y divide-white/5">
                     {data.products.map((p) => (
-                      <tr key={p.sku} className="hover:bg-[#172238]/60">
-                        <td className="py-3 px-4 font-mono text-[#00E5FF]">{p.sku}</td>
-                        <td className="py-3 px-4 font-semibold text-[#F8FAFC]">{p.name}</td>
-                        <td className="py-3 px-4 text-[#94A3B8]">{p.category}</td>
-                        <td className="py-3 px-4 font-mono text-[#F8FAFC]">{p.total_returns}</td>
-                        <td className="py-3 px-4 font-mono font-semibold text-[#8B5CF6]">{p.fit_share_pct}%</td>
-                        <td className="py-3 px-4 font-mono font-semibold text-[#F5B942]">{p.quality_share_pct}%</td>
-                        <td className="py-3 px-4 text-[#94A3B8]">{p.recommended_action}</td>
+                      <tr key={p.sku} className="hover:bg-[#1B122B]/80">
+                        <td className="py-3 px-4">
+                          <div className="font-semibold text-[#F8F5FF]">{p.name}</div>
+                          <div className="text-[11px] font-mono text-[#766B87]">{p.sku}</div>
+                        </td>
+                        <td className="py-3 px-4 text-[#B7A9C8]">{p.category}</td>
+                        <td className="py-3 px-4 font-mono font-semibold text-[#F8F5FF]">{p.total_returns}</td>
+                        <td className="py-3 px-4 font-mono text-[#FFB547] font-semibold">
+                          {p.fit_returns} ({p.fit_share_pct}%)
+                        </td>
+                        <td className="py-3 px-4 font-mono text-[#FF426D] font-semibold">
+                          {p.quality_returns} ({p.quality_share_pct}%)
+                        </td>
+                        <td className="py-3 px-4 font-mono text-[#B7A9C8]">{p.wrong_item_returns}</td>
+                        <td className="py-3 px-4 text-[#B7A9C8] max-w-xs">{p.recommended_action}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
             </div>
-
-            <p className="text-xs text-[#94A3B8]">{data.disclaimer}</p>
           </>
         )}
       </div>

@@ -1,43 +1,61 @@
 "use client";
 
-export function RiskGauge({ probability, decision }: { probability: number; decision: string }) {
+export function RiskGauge({
+  probability,
+  decision,
+}: {
+  probability: number; // 0..1
+  decision: string;
+}) {
   const pct = Math.max(0, Math.min(100, probability * 100));
-  const r = 46;
-  const circ = 2 * Math.PI * r;
-  const offset = circ - (pct / 100) * circ;
+  const radius = 52;
+  const circumference = 2 * Math.PI * radius;
+  const offset = circumference - (pct / 100) * circumference;
 
-  const color =
-    decision.toUpperCase() === "ESCALATE"
-      ? "#F05268"
-      : decision.toUpperCase() === "INSPECT"
-      ? "#F5B942"
-      : "#20C997";
+  const norm = decision.toUpperCase().replace(/_/g, "-");
+  const strokeColor =
+    norm === "ESCALATE"
+      ? "#FF426D"
+      : norm === "INSPECT"
+        ? "#FFB547"
+        : "#32E6A1";
 
   return (
-    <div className="flex flex-col items-center justify-center p-4 rounded-lg bg-[#090D18] border border-[#00E5FF]/20">
-      <div className="relative h-28 w-28 flex items-center justify-center">
-        <svg className="h-28 w-28 -rotate-90" viewBox="0 0 112 112" aria-label={`Abuse probability ${pct.toFixed(1)}%`}>
-          <circle cx="56" cy="56" r={r} fill="none" stroke="#172238" strokeWidth="8" />
+    <div className="flex flex-col items-center justify-center p-4 rounded-xl bg-[#090611] border border-[#FF2BD6]/25">
+      <div className="relative w-36 h-36 flex items-center justify-center">
+        <svg className="w-36 h-36 -rotate-90" viewBox="0 0 128 128" aria-label="Calibrated abuse probability gauge">
           <circle
-            cx="56"
-            cy="56"
-            r={r}
+            cx="64"
+            cy="64"
+            r={radius}
             fill="none"
-            stroke={color}
-            strokeWidth="8"
+            stroke="#1B122B"
+            strokeWidth="10"
+          />
+          <circle
+            cx="64"
+            cy="64"
+            r={radius}
+            fill="none"
+            stroke={strokeColor}
+            strokeWidth="10"
             strokeLinecap="round"
-            strokeDasharray={circ}
+            strokeDasharray={circumference}
             strokeDashoffset={offset}
-            style={{ transition: "stroke-dashoffset 0.6s ease" }}
+            style={{ transition: "stroke-dashoffset 0.5s ease" }}
           />
         </svg>
-        <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <span className="font-mono text-lg font-bold text-[#F8FAFC]">{pct.toFixed(1)}%</span>
-          <span className="font-mono text-[9px] uppercase tracking-wider text-[#94A3B8]">P(abusive)</span>
+        <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
+          <span className="font-mono text-2xl font-bold tabular-nums text-[#F8F5FF]">
+            {pct.toFixed(1)}%
+          </span>
+          <span className="font-mono text-[10px] tracking-wider uppercase text-[#B7A9C8]">
+            P(abusive)
+          </span>
         </div>
       </div>
-      <p className="mt-2 text-[10px] text-center text-[#94A3B8]">
-        Calibrated estimate, not proof of abuse.
+      <p className="mt-2 text-[11px] text-center text-[#766B87] leading-snug max-w-[230px]">
+        Calibrated probability estimate, not proof of abuse. Routed via 10:1 cost policy.
       </p>
     </div>
   );

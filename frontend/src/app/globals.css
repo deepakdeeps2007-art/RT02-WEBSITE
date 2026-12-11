@@ -1,76 +1,93 @@
 @import "tailwindcss";
 
-@theme inline {
-  --font-display: var(--font-display), "Space Grotesk", sans-serif;
-  --font-sans: var(--font-sans), "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: var(--font-mono), "JetBrains Mono", monospace;
-}
-
 :root {
-  --bg-obsidian: #060810;
-  --bg-space: #090d18;
-  --bg-midnight: #0d1424;
-  --bg-panel: #111b2c;
-  --bg-elevated: #172238;
-  --cyan-electric: #00e5ff;
-  --neural-blue: #2675ff;
-  --cyber-violet: #8b5cf6;
-  --neural-purple: #a855f7;
-  --accent-magenta: #ec4899;
-  --soft-cyan: #67e8f9;
-  --text-white: #f8fafc;
-  --text-muted: #94a3b8;
-  --status-approve: #20c997;
-  --status-inspect: #f5b942;
-  --status-escalate: #f05268;
+  --bg-void: #05030A;
+  --bg-cyber: #090611;
+  --bg-purple-dark: #10091B;
+  --bg-panel: #130D20;
+  --bg-elevated: #1B122B;
+
+  --neon-pink: #FF2BD6;
+  --neon-magenta: #F000FF;
+  --neon-violet: #B026FF;
+  --electric-purple: #673BFF;
+  --electric-blue: #2675FF;
+  --cyber-red: #FF315A;
+  --neon-orange: #FF9F43;
+  --holo-white: #EDE7FF;
+
+  --text-primary: #F8F5FF;
+  --text-secondary: #B7A9C8;
+  --text-muted: #766B87;
+
+  --status-approve: #32E6A1;
+  --status-inspect: #FFB547;
+  --status-escalate: #FF426D;
 }
 
-body {
-  background-color: var(--bg-obsidian);
-  color: var(--text-white);
-  font-family: var(--font-sans);
+@layer base {
+  body {
+    background-color: var(--bg-void);
+    color: var(--text-primary);
+    font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  }
 }
 
-h1, h2, h3, .font-display {
-  font-family: var(--font-display);
-  letter-spacing: -0.02em;
+.font-display,
+.font-heading {
+  font-family: var(--font-orbitron), var(--font-inter), system-ui, sans-serif;
 }
 
-code, pre, .font-mono {
-  font-family: var(--font-mono);
+.font-mono {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
+/* Cyberpunk technical grid */
 .cyber-grid {
   background-image:
-    linear-gradient(to right, rgba(0, 229, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 229, 255, 0.04) 1px, transparent 1px);
-  background-size: 36px 36px;
+    linear-gradient(to right, rgba(255, 43, 214, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(176, 38, 255, 0.06) 1px, transparent 1px);
+  background-size: 42px 42px;
 }
 
+/* Holographic glass panel */
 .neural-panel {
-  background: linear-gradient(160deg, rgba(17, 27, 44, 0.92), rgba(9, 13, 24, 0.96));
-  border: 1px solid rgba(0, 229, 255, 0.14);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+  background: linear-gradient(145deg, rgba(19, 13, 32, 0.92), rgba(16, 9, 27, 0.86));
+  border: 1px solid rgba(255, 43, 214, 0.22);
+  box-shadow:
+    0 12px 36px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(237, 231, 255, 0.06);
+  backdrop-filter: blur(12px);
 }
 
 .neural-panel:hover {
-  border-color: rgba(0, 229, 255, 0.28);
+  border-color: rgba(255, 43, 214, 0.36);
 }
 
+.cyber-glow-btn {
+  background: linear-gradient(90deg, #FF2BD6 0%, #B026FF 55%, #673BFF 100%);
+  box-shadow: 0 0 24px rgba(255, 43, 214, 0.38);
+}
+
+.cyber-glow-btn:hover {
+  box-shadow: 0 0 32px rgba(240, 0, 255, 0.55);
+}
+
+/* Subtle scanline overlay */
 .scanline-overlay {
   background: repeating-linear-gradient(
     to bottom,
-    transparent,
-    transparent 3px,
-    rgba(0, 229, 255, 0.015) 4px
+    rgba(255, 43, 214, 0.025) 0px,
+    rgba(255, 43, 214, 0.025) 1px,
+    transparent 1px,
+    transparent 4px
   );
-  pointer-events: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
+  .scanline-overlay,
+  .animate-pulse,
+  .animate-spin {
+    animation: none !important;
   }
 }
