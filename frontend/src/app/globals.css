@@ -1,30 +1,76 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-serif: var(--font-serif), "Cormorant Garamond", Georgia, serif;
-  --font-sans: var(--font-sans), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: var(--font-display), "Space Grotesk", sans-serif;
+  --font-sans: var(--font-sans), "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--font-mono), "JetBrains Mono", monospace;
 }
 
 :root {
-  --champagne-gold: #d9b061;
-  --arctic-powder: #f1f6f4;
-  --deep-charcoal: #202724;
-  --muted-grey: #68736f;
-  --surface-white: #ffffff;
-  --soft-border: #dce5e1;
-  --success-green: #25845a;
-  --warning-amber: #c58a32;
-  --critical-red: #c65353;
-  --info-slate: #647f91;
+  --bg-obsidian: #060810;
+  --bg-space: #090d18;
+  --bg-midnight: #0d1424;
+  --bg-panel: #111b2c;
+  --bg-elevated: #172238;
+  --cyan-electric: #00e5ff;
+  --neural-blue: #2675ff;
+  --cyber-violet: #8b5cf6;
+  --neural-purple: #a855f7;
+  --accent-magenta: #ec4899;
+  --soft-cyan: #67e8f9;
+  --text-white: #f8fafc;
+  --text-muted: #94a3b8;
+  --status-approve: #20c997;
+  --status-inspect: #f5b942;
+  --status-escalate: #f05268;
 }
 
 body {
-  background-color: #f1f6f4;
-  color: #202724;
-  font-family: var(--font-sans), "Inter", sans-serif;
+  background-color: var(--bg-obsidian);
+  color: var(--text-white);
+  font-family: var(--font-sans);
 }
 
-h1, h2, .font-editorial {
-  font-family: var(--font-serif), "Cormorant Garamond", Georgia, serif;
-  letter-spacing: -0.015em;
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+code, pre, .font-mono {
+  font-family: var(--font-mono);
+}
+
+.cyber-grid {
+  background-image:
+    linear-gradient(to right, rgba(0, 229, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 229, 255, 0.04) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.neural-panel {
+  background: linear-gradient(160deg, rgba(17, 27, 44, 0.92), rgba(9, 13, 24, 0.96));
+  border: 1px solid rgba(0, 229, 255, 0.14);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+}
+
+.neural-panel:hover {
+  border-color: rgba(0, 229, 255, 0.28);
+}
+
+.scanline-overlay {
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 3px,
+    rgba(0, 229, 255, 0.015) 4px
+  );
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
 }

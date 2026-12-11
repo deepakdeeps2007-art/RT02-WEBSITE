@@ -1,5 +1,7 @@
 # Live Judge Demo Script (`DEMO_SCRIPT.md`)
 
+**Team:** UV ENGINEERS (`ZE2K26152`) · **Problem:** RT-02
+
 1. **Landing (`/`):** Highlight *"Intelligent Return Decisions. Fairer Customer Experiences"* and click **Launch Dashboard**.
 2. **Dashboard (`/dashboard`):** Show 1,000 synthetic requests, Decision/Category/Language distributions, and click **RET-DEMO-A**.
 3. **Scenario A (`RET-DEMO-A`):** *"Kapda phata hua aaya hai sleeve ke paas."* → Hinglish normalized → `AUTO-APPROVE` (calibrated risk ~1.1%).

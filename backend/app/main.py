@@ -811,3 +811,29 @@ def get_audit_logs(limit: int = Query(default=50, ge=1, le=200), db: Session = D
             for l in logs
         ]
     }
+
+
+@app.get("/api/official/summary")
+def get_official_summary():
+    from pathlib import Path
+    artifacts_dir = Path(__file__).resolve().parent.parent / "artifacts"
+    sub_dir = Path(__file__).resolve().parent.parent.parent / "submission"
+    val_score_path = artifacts_dir / "official_val_score.json"
+    top5_path = sub_dir / "R2_size_chart_top5.csv"
+    val_score = json.loads(val_score_path.read_text(encoding="utf-8")) if val_score_path.exists() else None
+    top5 = pd.read_csv(top5_path).to_dict(orient="records") if top5_path.exists() else []
+    return {
+        "official_dataset": {
+            "train_rows": 43068,
+            "test_rows": 16932,
+            "products": 975,
+            "size_charts": 321,
+            "customers": 20205,
+            "train_period": "2025-10-01 to 2026-06-30",
+            "test_period": "2026-07-01 to 2026-09-30",
+            "validation_period": "2026-04-01 to 2026-06-30 (n=14,062)",
+        },
+        "official_model_version": "v3.0-official-hybrid",
+        "validation_score": val_score,
+        "size_chart_top5": top5,
+    }

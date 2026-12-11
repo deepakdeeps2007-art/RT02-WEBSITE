@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Inter } from "next/font/google";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   weight: ["500", "600", "700"],
-  variable: "--font-serif",
+  variable: "--font-display",
   display: "swap",
 });
 
@@ -16,10 +16,17 @@ const inter = Inter({
   display: "swap",
 });
 
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "RETURNIQ | Intelligent Return Decisions",
+  title: "RETURNIQ | Cyber Neural Return Intelligence",
   description:
-    "ZENITH'26 RT-02 — Explainable, cost-sensitive retail return intelligence platform by UV Engineers.",
+    "ZENITH'26 RT-02 (ZE2K26152) — AI-powered retail return-risk intelligence platform by UV ENGINEERS.",
 };
 
 export default function RootLayout({
@@ -28,8 +35,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${inter.variable}`}>
-      <body className="min-h-screen bg-[#F1F6F4] text-[#202724] font-sans antialiased">
+    <html
+      lang="en"
+      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} dark`}
+    >
+      <body className="min-h-screen bg-[#060810] text-[#F8FAFC] font-sans antialiased selection:bg-[#00E5FF]/30 selection:text-[#F8FAFC]">
         {children}
       </body>
     </html>

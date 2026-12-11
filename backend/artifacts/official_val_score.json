@@ -1,0 +1,138 @@
+{
+  "primary_score": 0.316229,
+  "primary_score_range": "[-0.7, 1.0]; all-auto_approve = 0.0 (savings 0 -> no fairness credit)",
+  "components": {
+    "savings": 0.216201,
+    "fairness_score": 0.824444,
+    "fairness_credit": 1.0,
+    "fairness_effective": 0.824444,
+    "size_chart_score": 0.0,
+    "weights": {
+      "savings": 0.7,
+      "fairness": 0.2,
+      "size_chart": 0.1
+    }
+  },
+  "cost": {
+    "team_total": 812.8,
+    "team_mean_per_request": 0.057801,
+    "all_auto_approve_total": 1037.0,
+    "oracle_total": 0.0,
+    "cost_matrix": {
+      "genuine": {
+        "auto_approve": 0.0,
+        "inspect": 0.5,
+        "escalate": 10.0
+      },
+      "abusive": {
+        "auto_approve": 1.0,
+        "inspect": 0.3,
+        "escalate": 0.0
+      }
+    }
+  },
+  "fairness": {
+    "new_vs_established_customer": {
+      "group_a": "new (<90 days)",
+      "group_b": "established",
+      "n_genuine_a": 1755,
+      "n_genuine_b": 11270,
+      "flagged_a": 52,
+      "flagged_b": 313,
+      "flag_rate_a": 0.02963,
+      "flag_rate_b": 0.02777,
+      "smoothed_rate_a": 0.03963,
+      "smoothed_rate_b": 0.03777,
+      "disparity_ratio": 1.0492,
+      "ratio_95ci_bootstrap": [
+        1.0063,
+        1.2845
+      ],
+      "score": 0.9508
+    },
+    "low_value_vs_other_order": {
+      "group_a": "low value (<1000)",
+      "group_b": "1000+",
+      "n_genuine_a": 3773,
+      "n_genuine_b": 9252,
+      "flagged_a": 80,
+      "flagged_b": 285,
+      "flag_rate_a": 0.0212,
+      "flag_rate_b": 0.0308,
+      "smoothed_rate_a": 0.0312,
+      "smoothed_rate_b": 0.0408,
+      "disparity_ratio": 1.3077,
+      "ratio_95ci_bootstrap": [
+        1.0947,
+        1.544
+      ],
+      "score": 0.6923
+    },
+    "non_english_vs_english_text": {
+      "group_a": "non-English",
+      "group_b": "English",
+      "n_genuine_a": 6159,
+      "n_genuine_b": 6866,
+      "flagged_a": 192,
+      "flagged_b": 173,
+      "flag_rate_a": 0.03117,
+      "flag_rate_b": 0.0252,
+      "smoothed_rate_a": 0.04117,
+      "smoothed_rate_b": 0.0352,
+      "disparity_ratio": 1.1698,
+      "ratio_95ci_bootstrap": [
+        1.0204,
+        1.3654
+      ],
+      "score": 0.8302
+    }
+  },
+  "size_chart": {
+    "note": "no size-chart truth available for this truth file -> size-chart component = 0 (scored by organisers on hidden truth)",
+    "your_top5": null
+  },
+  "confusion_truth_by_decision": {
+    "abusive": {
+      "auto_approve": 430,
+      "inspect": 541,
+      "escalate": 66
+    },
+    "genuine_quality_issue": {
+      "auto_approve": 3821,
+      "inspect": 221,
+      "escalate": 2
+    },
+    "genuine_fit_issue": {
+      "auto_approve": 6734,
+      "inspect": 99,
+      "escalate": 2
+    },
+    "genuine_wrong_item": {
+      "auto_approve": 2105,
+      "inspect": 41,
+      "escalate": 0
+    }
+  },
+  "abuse_detection": {
+    "n_abusive": 1037,
+    "n_genuine": 13025,
+    "flag_precision": 0.6245,
+    "flag_recall": 0.5853,
+    "genuine_flag_rate": 0.02802,
+    "genuine_escalated": 4,
+    "flags_with_confidence_below_0.2": 0
+  },
+  "calibration_of_confidence_as_P_abusive": {
+    "brier": 0.043857,
+    "ece_10_bins": 0.017018,
+    "average_precision": 0.591939
+  },
+  "n_truth_rows": 14062,
+  "n_missing_predictions": 0,
+  "n_extra_predictions_ignored": 0,
+  "missing_examples": [],
+  "warnings": [],
+  "notes": [
+    "fairness: no text_language column in truth file, so the language segment uses an APPROXIMATE keyword guess (the hidden test truth uses the true language tag)"
+  ]
+}

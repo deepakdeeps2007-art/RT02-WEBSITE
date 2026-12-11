@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, BrainCircuit } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { DecisionBadge } from "@/components/DecisionBadge";
+import { RiskGauge } from "@/components/RiskGauge";
 import { apiFetch } from "@/lib/api";
 
 interface DemoScenario {
@@ -33,7 +34,6 @@ interface AdhocResponse {
     explanation_summary: string;
     genuine_factors: string[];
     risk_factors: string[];
-    recommended_checks: string[];
     suggested_resolution_message: string;
   };
 }
@@ -96,13 +96,12 @@ export default function AnalysisWorkbenchPage() {
 
   return (
     <AppShell
-      title="Return Analysis & Live Inference"
-      subtitle="Inspect demo scenarios or evaluate any multilingual return request in real time"
+      title="NEURAL ANALYSIS // LIVE INFERENCE"
+      subtitle="Inspect demonstration scenarios or run real-time multilingual return scoring"
     >
       <div className="space-y-6">
-        {/* 4 Demo Scenarios */}
         <div className="space-y-3">
-          <h2 className="font-serif text-xl font-semibold text-[#202724]">
+          <h2 className="font-display text-lg font-semibold text-[#F8FAFC]">
             Demonstration Scenarios (Synthetic Illustrative Records)
           </h2>
           <div className="grid md:grid-cols-2 gap-4">
@@ -110,22 +109,22 @@ export default function AnalysisWorkbenchPage() {
               <Link
                 key={sc.request_code}
                 href={`/returns/${sc.request_code}`}
-                className="bg-white border border-[#DCE5E1] rounded-lg p-4 hover:border-[#D9B061] transition-colors flex flex-col justify-between gap-3"
+                className="neural-panel rounded-lg p-4 transition-all flex flex-col justify-between gap-3"
               >
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-semibold text-[#B0883D]">{sc.demo_scenario}</span>
+                    <span className="font-mono text-xs font-semibold text-[#00E5FF]">{sc.demo_scenario}</span>
                     <DecisionBadge decision={sc.decision} />
                   </div>
-                  <div className="text-xs font-medium text-[#202724]">
-                    {sc.product_name} · ₹{sc.order_value.toLocaleString()}
+                  <div className="text-xs font-medium text-[#F8FAFC]">
+                    {sc.product_name} · <span className="font-mono">₹{sc.order_value.toLocaleString()}</span>
                   </div>
-                  <p className="text-xs text-[#68736F] italic">&ldquo;{sc.reason_text}&rdquo;</p>
+                  <p className="text-xs text-[#94A3B8] italic">&ldquo;{sc.reason_text}&rdquo;</p>
                 </div>
-                <div className="flex items-center justify-between text-xs text-[#68736F] pt-2 border-t border-[#DCE5E1]">
-                  <span>Risk Score: {sc.risk_score.toFixed(1)}/100</span>
-                  <span className="inline-flex items-center gap-1 text-[#202724] font-semibold">
-                    Inspect Full Analysis <ArrowRight className="h-3.5 w-3.5 text-[#D9B061]" />
+                <div className="flex items-center justify-between text-xs text-[#94A3B8] pt-2 border-t border-[#00E5FF]/10">
+                  <span className="font-mono">Risk Score: {sc.risk_score.toFixed(1)}/100</span>
+                  <span className="inline-flex items-center gap-1 font-mono text-[#00E5FF]">
+                    Inspect <ArrowRight className="h-3.5 w-3.5" />
                   </span>
                 </div>
               </Link>
@@ -133,12 +132,11 @@ export default function AnalysisWorkbenchPage() {
           </div>
         </div>
 
-        {/* Live Ad-Hoc Inference Form */}
-        <div className="bg-white border border-[#DCE5E1] rounded-lg p-6 space-y-5">
+        <div className="neural-panel rounded-lg p-6 space-y-5">
           <div className="flex items-center justify-between flex-wrap gap-2">
             <div className="flex items-center gap-2">
-              <BrainCircuit className="h-5 w-5 text-[#D9B061]" />
-              <h2 className="font-serif text-xl font-semibold text-[#202724]">Live Return-Risk Analysis Form</h2>
+              <BrainCircuit className="h-5 w-5 text-[#00E5FF]" />
+              <h2 className="font-display text-lg font-semibold text-[#F8FAFC]">Live Return-Risk Analyzer</h2>
             </div>
             <div className="flex flex-wrap gap-1.5">
               {SAMPLE_COMPLAINTS.map((s) => (
@@ -146,7 +144,7 @@ export default function AnalysisWorkbenchPage() {
                   key={s.label}
                   type="button"
                   onClick={() => setReasonText(s.text)}
-                  className="px-2.5 py-1 rounded border border-[#DCE5E1] bg-[#F1F6F4] text-[11px] font-medium text-[#202724] hover:border-[#D9B061]"
+                  className="px-2.5 py-1 rounded border border-[#00E5FF]/25 bg-[#090D18] font-mono text-[11px] text-[#67E8F9] hover:border-[#00E5FF]"
                 >
                   {s.label}
                 </button>
@@ -155,61 +153,17 @@ export default function AnalysisWorkbenchPage() {
           </div>
 
           <form onSubmit={runAnalysis} className="grid md:grid-cols-4 gap-4">
+            <DarkInput label="Customer ID" value={customerId} onChange={setCustomerId} />
+            <DarkInput label="Customer Tenure (Days)" type="number" value={String(tenureDays)} onChange={(v) => setTenureDays(Number(v))} />
+            <DarkInput label="Previous Return Count" type="number" value={String(priorReturnCount)} onChange={(v) => setPriorReturnCount(Number(v))} />
+            <DarkInput label="Historical Return Rate (0–1)" type="number" step="0.05" value={String(priorReturnRate)} onChange={(v) => setPriorReturnRate(Number(v))} />
+            <DarkInput label="Order ID" value={orderId} onChange={setOrderId} />
             <div>
-              <label className="block text-xs font-medium text-[#68736F] mb-1">Customer ID</label>
-              <input
-                type="text"
-                value={customerId}
-                onChange={(e) => setCustomerId(e.target.value)}
-                className="w-full rounded-md border border-[#DCE5E1] px-3 py-2 text-xs text-[#202724]"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-medium text-[#68736F] mb-1">Customer Tenure (Days)</label>
-              <input
-                type="number"
-                value={tenureDays}
-                onChange={(e) => setTenureDays(Number(e.target.value))}
-                className="w-full rounded-md border border-[#DCE5E1] px-3 py-2 text-xs text-[#202724]"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-medium text-[#68736F] mb-1">Previous Return Count</label>
-              <input
-                type="number"
-                value={priorReturnCount}
-                onChange={(e) => setPriorReturnCount(Number(e.target.value))}
-                className="w-full rounded-md border border-[#DCE5E1] px-3 py-2 text-xs text-[#202724]"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-medium text-[#68736F] mb-1">Historical Return Rate (0–1)</label>
-              <input
-                type="number"
-                step="0.05"
-                min="0"
-                max="1"
-                value={priorReturnRate}
-                onChange={(e) => setPriorReturnRate(Number(e.target.value))}
-                className="w-full rounded-md border border-[#DCE5E1] px-3 py-2 text-xs text-[#202724]"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-medium text-[#68736F] mb-1">Order ID</label>
-              <input
-                type="text"
-                value={orderId}
-                onChange={(e) => setOrderId(e.target.value)}
-                className="w-full rounded-md border border-[#DCE5E1] px-3 py-2 text-xs text-[#202724]"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-medium text-[#68736F] mb-1">Product Category</label>
+              <label className="block font-mono text-[10px] text-[#94A3B8] uppercase mb-1">Product Category</label>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full rounded-md border border-[#DCE5E1] px-3 py-2 text-xs bg-white text-[#202724]"
+                className="w-full rounded-md border border-[#00E5FF]/25 bg-[#090D18] px-3 py-2 text-xs text-[#F8FAFC]"
               >
                 <option value="Apparel">Apparel</option>
                 <option value="Ethnic Wear">Ethnic Wear</option>
@@ -218,21 +172,13 @@ export default function AnalysisWorkbenchPage() {
                 <option value="Accessories">Accessories</option>
               </select>
             </div>
+            <DarkInput label="Order Value (₹)" type="number" value={String(orderValue)} onChange={(v) => setOrderValue(Number(v))} />
             <div>
-              <label className="block text-xs font-medium text-[#68736F] mb-1">Order Value (₹)</label>
-              <input
-                type="number"
-                value={orderValue}
-                onChange={(e) => setOrderValue(Number(e.target.value))}
-                className="w-full rounded-md border border-[#DCE5E1] px-3 py-2 text-xs text-[#202724]"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-medium text-[#68736F] mb-1">Payment Method</label>
+              <label className="block font-mono text-[10px] text-[#94A3B8] uppercase mb-1">Payment Method</label>
               <select
                 value={paymentMethod}
                 onChange={(e) => setPaymentMethod(e.target.value)}
-                className="w-full rounded-md border border-[#DCE5E1] px-3 py-2 text-xs bg-white text-[#202724]"
+                className="w-full rounded-md border border-[#00E5FF]/25 bg-[#090D18] px-3 py-2 text-xs text-[#F8FAFC]"
               >
                 <option value="UPI">UPI</option>
                 <option value="Card">Card</option>
@@ -240,42 +186,14 @@ export default function AnalysisWorkbenchPage() {
                 <option value="NetBanking">NetBanking</option>
               </select>
             </div>
-
-            <div>
-              <label className="block text-xs font-medium text-[#68736F] mb-1">Discount (%)</label>
-              <input
-                type="number"
-                min="0"
-                max="90"
-                value={discountPct}
-                onChange={(e) => setDiscountPct(Number(e.target.value))}
-                className="w-full rounded-md border border-[#DCE5E1] px-3 py-2 text-xs text-[#202724]"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-medium text-[#68736F] mb-1">Delivery Time (Days)</label>
-              <input
-                type="number"
-                min="1"
-                max="30"
-                value={deliveryDays}
-                onChange={(e) => setDeliveryDays(Number(e.target.value))}
-                className="w-full rounded-md border border-[#DCE5E1] px-3 py-2 text-xs text-[#202724]"
-              />
-            </div>
+            <DarkInput label="Discount (%)" type="number" value={String(discountPct)} onChange={(v) => setDiscountPct(Number(v))} />
+            <DarkInput label="Delivery Time (Days)" type="number" value={String(deliveryDays)} onChange={(v) => setDeliveryDays(Number(v))} />
             <div className="md:col-span-2">
-              <label className="block text-xs font-medium text-[#68736F] mb-1">Optional Analyst Notes</label>
-              <input
-                type="text"
-                value={notes}
-                onChange={(e) => setNotes(e.target.value)}
-                placeholder="Internal context (not sent to risk model)"
-                className="w-full rounded-md border border-[#DCE5E1] px-3 py-2 text-xs text-[#202724]"
-              />
+              <DarkInput label="Analyst Notes (Optional)" value={notes} onChange={setNotes} placeholder="Internal context..." />
             </div>
 
             <div className="md:col-span-3">
-              <label className="block text-xs font-medium text-[#68736F] mb-1">
+              <label className="block font-mono text-[10px] text-[#94A3B8] uppercase mb-1">
                 Customer Return Reason (English, Hinglish, or Transliterated Hindi)
               </label>
               <input
@@ -283,56 +201,86 @@ export default function AnalysisWorkbenchPage() {
                 required
                 value={reasonText}
                 onChange={(e) => setReasonText(e.target.value)}
-                className="w-full rounded-md border border-[#DCE5E1] px-3 py-2 text-xs text-[#202724]"
+                className="w-full rounded-md border border-[#00E5FF]/25 bg-[#090D18] px-3 py-2 text-xs text-[#F8FAFC] focus:outline-none focus:border-[#00E5FF]"
               />
             </div>
             <div className="flex items-end">
               <button
                 type="submit"
                 disabled={running}
-                className="w-full px-4 py-2 rounded-md bg-[#D9B061] text-[#202724] text-xs font-semibold hover:bg-[#c99e4e] disabled:opacity-50"
+                className="w-full px-4 py-2 rounded-md bg-[#00E5FF] text-[#060810] font-mono text-xs font-semibold hover:bg-[#67E8F9] disabled:opacity-50 shadow-[0_0_16px_rgba(0,229,255,0.25)]"
               >
-                {running ? "Analyzing..." : "Run AI Decision Engine"}
+                {running ? "ANALYZING..." : "RUN INFERENCE"}
               </button>
             </div>
           </form>
 
           {result && (
-            <div className="mt-4 p-5 rounded-lg bg-[#F1F6F4] border border-[#DCE5E1] space-y-3 text-xs">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-3 flex-wrap">
-                  <DecisionBadge decision={result.prediction.decision} />
-                  <span className="font-semibold text-[#202724]">Risk Score: {result.prediction.risk_score}/100</span>
-                  <span className="text-[#68736F]">
-                    Calibrated Prob: {(result.prediction.calibrated_probability * 100).toFixed(1)}% · Confidence: {result.prediction.confidence_score}%
+            <div className="mt-4 p-5 rounded-lg bg-[#090D18] border border-[#00E5FF]/30 grid lg:grid-cols-12 gap-5 items-center text-xs">
+              <div className="lg:col-span-3">
+                <RiskGauge probability={result.prediction.calibrated_probability} decision={result.prediction.decision} />
+              </div>
+              <div className="lg:col-span-9 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-3 flex-wrap">
+                    <DecisionBadge decision={result.prediction.decision} />
+                    <span className="font-mono text-[#00E5FF] font-semibold">Risk: {result.prediction.risk_score}/100</span>
+                    <span className="font-mono text-[#94A3B8]">Confidence: {result.prediction.confidence_score}%</span>
+                  </div>
+                  <span className="px-2.5 py-1 rounded bg-[#111B2C] border border-[#8B5CF6]/35 font-mono text-[11px] text-[#A855F7]">
+                    {result.text_intelligence.detected_language} · {result.text_intelligence.predicted_grievance.replace(/_/g, " ")}
                   </span>
                 </div>
-                <span className="px-2.5 py-1 rounded bg-white border border-[#DCE5E1] text-[#202724] font-medium">
-                  {result.text_intelligence.detected_language} · {result.text_intelligence.predicted_grievance.replace(/_/g, " ")}
-                </span>
-              </div>
-              <p className="text-[#202724] font-medium">{result.prediction.explanation_summary}</p>
-              <div className="grid md:grid-cols-2 gap-3 pt-1">
-                <div className="bg-white border border-[#DCE5E1] rounded p-3">
-                  <div className="font-semibold text-[#25845A] mb-1">Genuine / Protective Signals</div>
-                  <ul className="list-disc pl-4 space-y-0.5 text-[#68736F]">
-                    {result.prediction.genuine_factors.map((g, i) => <li key={i}>{g}</li>)}
-                  </ul>
+                <p className="text-[#F8FAFC] font-medium">{result.prediction.explanation_summary}</p>
+                <div className="grid md:grid-cols-2 gap-3">
+                  <div className="bg-[#111B2C] border border-[#20C997]/25 rounded p-3">
+                    <div className="font-mono text-[11px] font-semibold text-[#20C997] mb-1">GENUINE / PROTECTIVE SIGNALS</div>
+                    <ul className="list-disc pl-4 space-y-0.5 text-[#94A3B8]">
+                      {result.prediction.genuine_factors.map((g, i) => <li key={i}>{g}</li>)}
+                    </ul>
+                  </div>
+                  <div className="bg-[#111B2C] border border-[#F05268]/25 rounded p-3">
+                    <div className="font-mono text-[11px] font-semibold text-[#F05268] mb-1">RISK / VERIFICATION SIGNALS</div>
+                    <ul className="list-disc pl-4 space-y-0.5 text-[#94A3B8]">
+                      {result.prediction.risk_factors.length ? result.prediction.risk_factors.map((r, i) => <li key={i}>{r}</li>) : <li>None triggered</li>}
+                    </ul>
+                  </div>
                 </div>
-                <div className="bg-white border border-[#DCE5E1] rounded p-3">
-                  <div className="font-semibold text-[#C65353] mb-1">Risk / Verification Signals</div>
-                  <ul className="list-disc pl-4 space-y-0.5 text-[#68736F]">
-                    {result.prediction.risk_factors.length ? result.prediction.risk_factors.map((r, i) => <li key={i}>{r}</li>) : <li>None triggered</li>}
-                  </ul>
-                </div>
-              </div>
-              <div className="text-[#68736F]">
-                <strong className="text-[#202724]">Suggested Resolution:</strong> {result.prediction.suggested_resolution_message}
               </div>
             </div>
           )}
         </div>
       </div>
     </AppShell>
+  );
+}
+
+function DarkInput({
+  label,
+  value,
+  onChange,
+  type = "text",
+  step,
+  placeholder,
+}: {
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+  type?: string;
+  step?: string;
+  placeholder?: string;
+}) {
+  return (
+    <div>
+      <label className="block font-mono text-[10px] text-[#94A3B8] uppercase mb-1">{label}</label>
+      <input
+        type={type}
+        step={step}
+        value={value}
+        placeholder={placeholder}
+        onChange={(e) => onChange(e.target.value)}
+        className="w-full rounded-md border border-[#00E5FF]/25 bg-[#090D18] px-3 py-2 text-xs text-[#F8FAFC] focus:outline-none focus:border-[#00E5FF]"
+      />
+    </div>
   );
 }

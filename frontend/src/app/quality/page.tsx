@@ -36,48 +36,76 @@ interface QualityData {
 
 export default function ProductQualityPage() {
   const [data, setData] = useState<QualityData | null>(null);
+  const [top5, setTop5] = useState<{ rank: number; product_id: string }[]>([]);
 
   useEffect(() => {
     apiFetch<QualityData>("/api/quality").then(setData).catch(() => {});
+    apiFetch<{ size_chart_top5: { rank: number; product_id: string }[] }>("/api/official/summary")
+      .then((res) => setTop5(res.size_chart_top5 || []))
+      .catch(() => {});
   }, []);
 
   return (
     <AppShell
-      title="Product Size & Quality Intelligence"
-      subtitle="Identifying SKUs with repeated fit or quality complaints to guide size-chart updates"
+      title="PRODUCT QUALITY // SIZE-CHART INTELLIGENCE"
+      subtitle="Official Top-5 size-chart correction targets and SKU-level fit/quality analytics"
     >
       <div className="space-y-6">
+        {top5.length > 0 && (
+          <div className="neural-panel rounded-xl p-5 space-y-4 border-l-4 border-l-[#00E5FF]">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="font-display text-lg font-semibold text-[#F8FAFC]">
+                Official RT-02 Top-5 Size-Chart Correction Targets (43,068 Training Requests)
+              </h2>
+              <span className="font-mono text-[11px] text-[#00E5FF] bg-[#00E5FF]/10 border border-[#00E5FF]/30 px-2.5 py-1 rounded">
+                RANKED BY GENUINE FIT RETURNS
+              </span>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
+              {top5.map((row) => (
+                <div
+                  key={row.product_id}
+                  className="p-3.5 rounded-lg bg-[#090D18] border border-[#00E5FF]/30 text-center shadow-[0_0_14px_rgba(0,229,255,0.08)]"
+                >
+                  <div className="font-mono text-xs font-bold text-[#00E5FF]">RANK #{row.rank}</div>
+                  <div className="font-mono text-sm font-bold text-[#F8FAFC] mt-1">{row.product_id}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
         {!data ? (
-          <div className="h-48 rounded-lg bg-white border border-[#DCE5E1] animate-pulse" />
+          <div className="h-48 rounded-lg bg-[#111B2C] border border-[#00E5FF]/15 animate-pulse" />
         ) : (
           <>
             <div className="grid md:grid-cols-2 gap-4">
               {data.alerts.map((al, i) => (
-                <div key={i} className="bg-white border border-[#C58A32]/40 rounded-lg p-4 space-y-2">
+                <div key={i} className="neural-panel rounded-lg p-4 space-y-2 border-l-2 border-l-[#F5B942]">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold text-[#C58A32] flex items-center gap-1.5">
+                    <span className="font-mono text-xs font-semibold text-[#F5B942] flex items-center gap-1.5">
                       <AlertTriangle className="h-4 w-4" />
                       {al.alert_type} · {al.severity}
                     </span>
-                    <span className="text-xs font-mono text-[#68736F]">{al.sku}</span>
+                    <span className="text-xs font-mono text-[#94A3B8]">{al.sku}</span>
                   </div>
-                  <div className="font-serif text-lg font-semibold text-[#202724]">{al.product_name}</div>
-                  <p className="text-xs text-[#68736F]">{al.detail}</p>
-                  <div className="text-xs font-medium text-[#25845A] bg-[#25845A]/10 border border-[#25845A]/25 rounded px-2.5 py-1.5">
+                  <div className="font-display text-base font-semibold text-[#F8FAFC]">{al.product_name}</div>
+                  <p className="text-xs text-[#94A3B8]">{al.detail}</p>
+                  <div className="text-xs font-medium text-[#20C997] bg-[#20C997]/10 border border-[#20C997]/25 rounded px-2.5 py-1.5">
                     Action: {al.recommendation}
                   </div>
                 </div>
               ))}
             </div>
 
-            <div className="bg-white border border-[#DCE5E1] rounded-lg overflow-hidden">
-              <div className="p-4 border-b border-[#DCE5E1] flex items-center gap-2">
-                <PackageCheck className="h-4 w-4 text-[#D9B061]" />
-                <h2 className="font-serif text-xl font-semibold text-[#202724]">Catalogue Return &amp; Size-Chart Breakdown</h2>
+            <div className="neural-panel rounded-lg overflow-hidden">
+              <div className="p-4 border-b border-[#00E5FF]/15 flex items-center gap-2">
+                <PackageCheck className="h-4 w-4 text-[#00E5FF]" />
+                <h2 className="font-display text-lg font-semibold text-[#F8FAFC]">Catalogue Return &amp; Size-Chart Breakdown</h2>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
-                  <thead className="bg-[#F1F6F4] border-b border-[#DCE5E1] text-[#68736F] uppercase">
+                  <thead className="bg-[#090D18] border-b border-[#00E5FF]/20 text-[#94A3B8] font-mono uppercase">
                     <tr>
                       <th className="py-2.5 px-4">SKU</th>
                       <th className="py-2.5 px-4">Product</th>
@@ -88,16 +116,16 @@ export default function ProductQualityPage() {
                       <th className="py-2.5 px-4">Size-Chart / QC Insight</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#DCE5E1]/70">
+                  <tbody className="divide-y divide-[#00E5FF]/10">
                     {data.products.map((p) => (
-                      <tr key={p.sku} className="hover:bg-[#F1F6F4]">
-                        <td className="py-3 px-4 font-mono text-[#68736F]">{p.sku}</td>
-                        <td className="py-3 px-4 font-semibold text-[#202724]">{p.name}</td>
-                        <td className="py-3 px-4 text-[#68736F]">{p.category}</td>
-                        <td className="py-3 px-4 text-[#202724]">{p.total_returns}</td>
-                        <td className="py-3 px-4 font-semibold text-[#B0883D]">{p.fit_share_pct}%</td>
-                        <td className="py-3 px-4 font-semibold text-[#C58A32]">{p.quality_share_pct}%</td>
-                        <td className="py-3 px-4 text-[#202724]">{p.recommended_action}</td>
+                      <tr key={p.sku} className="hover:bg-[#172238]/60">
+                        <td className="py-3 px-4 font-mono text-[#00E5FF]">{p.sku}</td>
+                        <td className="py-3 px-4 font-semibold text-[#F8FAFC]">{p.name}</td>
+                        <td className="py-3 px-4 text-[#94A3B8]">{p.category}</td>
+                        <td className="py-3 px-4 font-mono text-[#F8FAFC]">{p.total_returns}</td>
+                        <td className="py-3 px-4 font-mono font-semibold text-[#8B5CF6]">{p.fit_share_pct}%</td>
+                        <td className="py-3 px-4 font-mono font-semibold text-[#F5B942]">{p.quality_share_pct}%</td>
+                        <td className="py-3 px-4 text-[#94A3B8]">{p.recommended_action}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -105,7 +133,7 @@ export default function ProductQualityPage() {
               </div>
             </div>
 
-            <p className="text-xs text-[#68736F]">{data.disclaimer}</p>
+            <p className="text-xs text-[#94A3B8]">{data.disclaimer}</p>
           </>
         )}
       </div>
